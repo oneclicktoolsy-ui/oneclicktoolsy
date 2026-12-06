@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneClickToolsy - Free Online Exam, Legal, Finance & Global Utility Tools</title>
+  <meta name="description" content="OneClickToolsy offers 22 free online tools for Sarkari Exams, Bank & Legal PDFs, Loan EMI, SIP, Income Tax, Mortgage, Salary, Currency, Image Compressor, QR Code & BMI." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 2.5rem 1rem 3rem;
+      text-align: center;
+    }
+    .nav {
+      max-width: 1150px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; margin-left: 1.2rem; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    header h1 { font-size: 2.1rem; max-width: 750px; margin: 0 auto 0.6rem; }
+    header p { color: #dbeafe; max-width: 650px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+    .search-box { max-width: 550px; margin: 0 auto; position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      outline: none;
+    }
+    .container { max-width: 1150px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot {
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+    }
+    .category { margin-bottom: 2.8rem; }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .cat-header h2 { font-size: 1.35rem; color: #1e293b; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+    }
+    .badge.global { background: #dcfce7; color: #166534; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-color: var(--primary);
+    }
+    .card-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 0.4rem; color: #0f172a; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+    .card-cta { font-size: 0.85rem; font-weight: 600; color: var(--primary); }
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2.5rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    .footer-links { margin-bottom: 1rem; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; margin: 0 0.8rem; font-size: 0.9rem; }
+    .footer-links a:hover { color: #fff; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.6rem; }
+      .nav { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </div>
+  </div>
+  <h1>22 Free Online Tools in One Click</h1>
+  <p>Fast, accurate & 100% free calculators, PDF generators, image resizers & utility tools for India & Global users.</p>
+  <div class="search-box">
+    <input type="text" id="toolSearch" placeholder="Search any tool (e.g., Photo Resizer, EMI, Tax, Mortgage, QR)..." onkeyup="filterTools()" />
+  </div>
+</header>
+
+<div class="container">
+  <div class="ad-slot">Advertisement Space (Google AdSense Ready)</div>
+
+  <!-- Category 1 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>1. Sarkari Exam & Student Tools</h2>
+      <span class="badge">India</span>
+    </div>
+    <div class="grid">
+      <a href="photo-resizer.html" class="card" data-name="photo signature kb resizer ssc up police ctet">
+        <div>
+          <div class="card-icon">🖼️</div>
+          <h3>Photo & Signature KB Resizer</h3>
+          <p>Resize exam photo & signature to exact 20KB–50KB for SSC, UP Police, CTET & Railway.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="age-calculator.html" class="card" data-name="sarkari exam age calculator cutoff date">
+        <div>
+          <div class="card-icon">📅</div>
+          <h3>Sarkari Exam Age Calculator</h3>
+          <p>Calculate exact age in Years, Months & Days as on exam notification cutoff date.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="marks-calculator.html" class="card" data-name="percentage cgpa marks calculator grade">
+        <div>
+          <div class="card-icon">🎓</div>
+          <h3>Percentage & CGPA Calculator</h3>
+          <p>Convert board marks to percentage and university CGPA to exact percentage.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Category 2 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>2. Bank & Legal PDF Generators</h2>
+      <span class="badge">India</span>
+    </div>
+    <div class="grid">
+      <a href="bank-application.html" class="card" data-name="bank application pdf maker mobile change cheque kyc">
+        <div>
+          <div class="card-icon">🏦</div>
+          <h3>Bank Application PDF Maker</h3>
+          <p>Generate ready-to-print bank applications for Mobile Change, Cheque Book & KYC.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="rent-agreement.html" class="card" data-name="rent agreement generator house shop lease">
+        <div>
+          <div class="card-icon">🏠</div>
+          <h3>Rent Agreement Generator</h3>
+          <p>Create a complete house or shop rent agreement format ready to print & sign.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="affidavit-maker.html" class="card" data-name="general affidavit self declaration maker pdf">
+        <div>
+          <div class="card-icon">📜</div>
+          <h3>Affidavit & Self-Declaration Maker</h3>
+          <p>Draft instant self-declaration & general affidavit formats for official verification.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Category 3 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>3. Loan, EMI & Tax Calculators</h2>
+      <span class="badge">India + Global</span>
+    </div>
+    <div class="grid">
+      <a href="loan-emi-calculator.html" class="card" data-name="loan emi calculator home car personal mudra">
+        <div>
+          <div class="card-icon">💳</div>
+          <h3>All-in-One Loan EMI Calculator</h3>
+          <p>Calculate monthly EMI, total interest & payable amount for Home, Car & Personal loans.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="loan-eligibility.html" class="card" data-name="loan eligibility prepayment calculator">
+        <div>
+          <div class="card-icon">📊</div>
+          <h3>Loan Eligibility & Prepayment</h3>
+          <p>Check maximum loan eligibility based on income & calculate interest saved via prepayment.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="vat-tax-calculator.html" class="card" data-name="gst vat tax calculator inclusive exclusive">
+        <div>
+          <div class="card-icon">🧾</div>
+          <h3>GST & VAT Tax Calculator</h3>
+          <p>Add or remove GST (India) and VAT (UK/EU) rates in one click with net & tax breakdown.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Category 4 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>4. Finance, Tax & Savings</h2>
+      <span class="badge">India</span>
+    </div>
+    <div class="grid">
+      <a href="sip-calculator.html" class="card" data-name="sip mutual fund calculator wealth">
+        <div>
+          <div class="card-icon">📈</div>
+          <h3>SIP & Mutual Fund Calculator</h3>
+          <p>Estimate future wealth and returns on your monthly SIP investments.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="fd-rd-calculator.html" class="card" data-name="fd rd return calculator fixed recurring deposit">
+        <div>
+          <div class="card-icon">💰</div>
+          <h3>FD & RD Return Calculator</h3>
+          <p>Calculate exact maturity value and interest earned on Bank FD & RD schemes.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="ev-calculator.html" class="card" data-name="petrol vs ev scooter savings calculator electric">
+        <div>
+          <div class="card-icon">🛵</div>
+          <h3>Petrol vs EV Scooter Savings</h3>
+          <p>Compare daily fuel cost vs electric charging and see your yearly savings.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="income-tax-calculator.html" class="card" data-name="indian income tax calculator new vs old regime">
+        <div>
+          <div class="card-icon">🏛️</div>
+          <h3>Indian Income Tax Calculator</h3>
+          <p>Compare New Tax Regime vs Old Tax Regime and find out which saves you more tax.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Category 5 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>5. Global Finance & Work Tools</h2>
+      <span class="badge global">USA • UK • Canada • UAE</span>
+    </div>
+    <div class="grid">
+      <a href="mortgage-calculator.html" class="card" data-name="us mortgage auto loan calculator dollar pound euro">
+        <div>
+          <div class="card-icon">🏡</div>
+          <h3>US Mortgage & Auto Loan Calc</h3>
+          <p>Calculate monthly home mortgage & auto payments in USD ($), GBP (£), and EUR (€).</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="salary-calculator.html" class="card" data-name="salary hourly wage calculator annual weekly">
+        <div>
+          <div class="card-icon">💵</div>
+          <h3>Salary & Hourly Wage Calculator</h3>
+          <p>Convert hourly pay rate into weekly, bi-weekly, monthly, and annual salary.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="currency-converter.html" class="card" data-name="usd to inr currency converter exchange rate">
+        <div>
+          <div class="card-icon">💱</div>
+          <h3>USD to INR & Currency Converter</h3>
+          <p>Quickly convert USD, EUR, GBP & AED to INR and other major currencies.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="discount-tip-calculator.html" class="card" data-name="discount tip calculator bill split">
+        <div>
+          <div class="card-icon">🏷️</div>
+          <h3>Discount & Tip Calculator</h3>
+          <p>Calculate sale discounts, final price, restaurant tips, and split bills easily.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Category 6 -->
+  <section class="category">
+    <div class="cat-header">
+      <h2>6. Global Daily Utility & Health</h2>
+      <span class="badge global">Worldwide</span>
+    </div>
+    <div class="grid">
+      <a href="image-compressor.html" class="card" data-name="global image compressor kb mb reduce size">
+        <div>
+          <div class="card-icon">🗜️</div>
+          <h3>Global Image Compressor</h3>
+          <p>Compress JPG, PNG & WebP photos to smaller KB/MB size without losing clarity.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="word-counter.html" class="card" data-name="word counter text case converter uppercase lowercase">
+        <div>
+          <div class="card-icon">✍️</div>
+          <h3>Word Counter & Case Converter</h3>
+          <p>Count words, characters, sentences & convert text to UPPERCASE or Title Case.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="qr-password-tool.html" class="card" data-name="password generator qr code maker">
+        <div>
+          <div class="card-icon">🔐</div>
+          <h3>Password & QR Code Generator</h3>
+          <p>Generate unbreakable random passwords and create instant downloadable QR codes.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="bmi-calculator.html" class="card" data-name="bmi daily calorie calculator health fitness">
+        <div>
+          <div class="card-icon">⚖️</div>
+          <h3>BMI & Daily Calorie Calculator</h3>
+          <p>Check your Body Mass Index (BMI) and daily calorie needs for weight loss or gain.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+      <a href="date-calculator.html" class="card" data-name="age date difference calculator days between">
+        <div>
+          <div class="card-icon">⏳</div>
+          <h3>Date & Age Difference Calculator</h3>
+          <p>Find exact number of days, weeks, months, and years between any two dates.</p>
+        </div>
+        <span class="card-cta">Open Tool →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="ad-slot">Bottom Advertisement Space (Google AdSense Ready)</div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+  <p>© 2026 OneClickToolsy. All Rights Reserved. Built for Fast & Free Online Utility.</p>
+</footer>
+
+<script>
+  function filterTools() {
+    const query = document.getElementById('toolSearch').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      const text = (card.innerText + ' ' + card.getAttribute('data-name')).toLowerCase();
+      card.style.display = text.includes(query) ? 'flex' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>

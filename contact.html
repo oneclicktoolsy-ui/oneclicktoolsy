@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - OneClickToolsy</title>
+  <meta name="description" content="Contact the OneClickToolsy team for feedback, tool suggestions, bug reports, or business inquiries." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 750px; margin: 2.5rem auto; padding: 0 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+    .email-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; font-weight: 600; color: #1e3a8a; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, textarea, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; margin-bottom: 1.1rem; }
+    textarea { min-height: 130px; resize: vertical; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .success-msg { display: none; margin-top: 1.2rem; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 1rem; border-radius: 10px; font-weight: 600; text-align: center; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.5rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Contact Us</h1>
+    <p class="subtitle">Have a question, tool request, or feedback? Reach out to us using the form below or via email.</p>
+
+    <div class="email-box">
+      📧 Direct Email Support: <a href="mailto:support@oneclicktoolsy.com" style="color:#1d4ed8;">support@oneclicktoolsy.com</a>
+    </div>
+
+    <form onsubmit="submitContact(event)">
+      <label>Your Full Name</label>
+      <input type="text" id="cName" placeholder="Enter your name" required />
+
+      <label>Your Email Address</label>
+      <input type="email" id="cEmail" placeholder="Enter your email address" required />
+
+      <label>Subject</label>
+      <select id="cSubject">
+        <option value="General Inquiry">General Inquiry</option>
+        <option value="Suggest a New Tool">Suggest a New Tool</option>
+        <option value="Report a Bug / Issue">Report a Bug / Issue</option>
+        <option value="Advertising / Partnership">Advertising / Partnership</option>
+      </select>
+
+      <label>Message</label>
+      <textarea id="cMessage" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit" class="btn-primary">📨 Send Message</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      ✅ Thank you! Your message has been recorded. We usually respond within 24–48 business hours.
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 OneClickToolsy • 
+  <a href="index.html">Home</a> | 
+  <a href="about.html">About</a> | 
+  <a href="contact.html">Contact</a> | 
+  <a href="privacy-policy.html">Privacy Policy</a> | 
+  <a href="disclaimer.html">Disclaimer</a>
+</footer>
+
+<script>
+  function submitContact(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>

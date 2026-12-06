@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST & VAT Calculator (Inclusive & Exclusive Tax) - OneClickToolsy</title>
+  <meta name="description" content="Calculate GST (5%, 12%, 18%, 28%) with CGST/SGST split and Global VAT/Sales Tax online for free. Add or remove tax from any amount in one click." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+    .preset-btn { background: #e2e8f0; border: none; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1e293b; }
+    .preset-btn:hover { background: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.25rem; color: #0f172a; }
+    .split-note { text-align: center; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: #1e40af; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🧾 GST & VAT Tax Calculator</h1>
+    <p class="subtitle">Instantly calculate GST (India) or VAT / Sales Tax (Global) — add tax to base price or extract pre-tax amount from MRP/invoice.</p>
+
+    <div class="presets">
+      <button class="preset-btn" onclick="setRate(5)">5% GST / UAE VAT</button>
+      <button class="preset-btn" onclick="setRate(12)">12% GST</button>
+      <button class="preset-btn" onclick="setRate(18)">18% Standard GST</button>
+      <button class="preset-btn" onclick="setRate(28)">28% Luxury GST</button>
+      <button class="preset-btn" onclick="setRate(20)">20% UK / EU VAT</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Amount (₹ / \$ / £ / €)</label>
+        <input type="number" id="amount" value="10000" min="0" step="0.01" />
+      </div>
+      <div>
+        <label>Tax Rate (%)</label>
+        <input type="number" id="taxRate" value="18" min="0" max="100" step="0.1" />
+      </div>
+      <div>
+        <label>Calculation Type</label>
+        <select id="calcType">
+          <option value="exclusive">Add Tax (GST / VAT Exclusive)</option>
+          <option value="inclusive">Remove Tax (GST / VAT Inclusive)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateTax()">⚡ Calculate Tax & Final Amount</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="stats-grid">
+        <div class="stat-card"><span>Net Base Amount</span><strong id="netAmt">0.00</strong></div>
+        <div class="stat-card"><span>Total Tax (GST / VAT)</span><strong id="taxAmt" style="color:#dc2626;">0.00</strong></div>
+        <div class="stat-card"><span>Gross Total Amount</span><strong id="grossAmt" style="color:#15803d;">0.00</strong></div>
+      </div>
+      <div class="split-note" id="cgstSplit"></div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>GST & VAT Calculation Formulas</h2>
+    <ul>
+      <li><strong>Add Tax (Exclusive):</strong> <code>Tax = Original Amount × (Rate / 100)</code>. Gross Total = Original Amount + Tax.</li>
+      <li><strong>Remove Tax (Inclusive):</strong> <code>Base Price = Gross Amount ÷ (1 + Rate / 100)</code>. Helpful for checking exact base cost and tax on MRP bills.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function setRate(r) {
+    document.getElementById('taxRate').value = r;
+    calculateTax();
+  }
+
+  function calculateTax() {
+    const amt

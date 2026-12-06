@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary & Hourly Paycheck Calculator (Take-Home Pay) - OneClickToolsy</title>
+  <meta name="description" content="Convert hourly wage to annual salary or annual package to monthly, bi-weekly, weekly, and hourly take-home pay online for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
+    .sal-main { text-align: center; margin-bottom: 1.2rem; }
+    .sal-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
+    .sal-main strong { font-size: 2.1rem; color: #15803d; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.12rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>💼 Salary & Hourly Paycheck Calculator</h1>
+    <p class="subtitle">Convert between Hourly Rate, Monthly Salary, and Annual Package—with instant take-home pay breakdown after tax/deductions.</p>
+
+    <div class="grid">
+      <div>
+        <label>Pay Amount ($ / ₹ / £ / €)</label>
+        <input type="number" id="payInput" value="35" min="1" step="0.5" />
+      </div>
+      <div>
+        <label>Pay Frequency</label>
+        <select id="payFreq">
+          <option value="hourly">Per Hour (Hourly Rate)</option>
+          <option value="monthly">Per Month (Monthly Salary)</option>
+          <option value="annual">Per Year (Annual CTC / Salary)</option>
+        </select>
+      </div>
+      <div>
+        <label>Working Hours per Week</label>
+        <input type="number" id="hoursWeek" value="40" min="1" max="100" />
+      </div>
+      <div>
+        <label>Estimated Tax / PF Deduction (%)</label>
+        <input type="number" id="taxDedPct" value="15" min="0" max="60" step="0.5" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calcSalary()">⚡ Calculate Take-Home Salary</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="sal-main">
+        <span>Estimated Monthly Take-Home Pay (Net)</span>
+        <strong id="netMonthlyOut">0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Net Annual Income</span><strong id="netAnnualOut">0</strong></div>
+        <div class="stat-card"><span>Gross Annual Income</span><strong id="grossAnnualOut">0</strong></div>
+        <div class="stat-card"><span>Net Bi-Weekly (2 Wks)</span><strong id="netBiWeeklyOut">0</strong></div>
+        <div class="stat-card"><span>Net Hourly Rate</span><strong id="netHourlyOut">0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How Annual & Hourly Salary Conversion Works</h2>
+    <ul>
+      <li><strong>Standard 52-Week Year:</strong> At 40 hours per week across 52 weeks (2,080 working hours/year), an hourly rate of <strong>$35/hr</strong> equals <strong>$72,800/year</strong> gross.</li>
+      <li><strong>Remote & Freelance Planning:</strong> Use the tax/deduction percentage field to estimate net in-hand pay after income tax, PF, or self-employment deductions.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function calcSalary() {
+    const amt = parseFloat(document.getElementById('payInput').value);
+    const freq = document.getElementById('payFreq').value;
+    const hrs = parseFloat(document.getElementById('hoursWeek').value) || 40;
+    const taxPct = parseFloat(document.getElementById('taxDedPct').value) || 0;
+
+    if (!amt || amt <= 0) {
+      alert("Please enter a valid Pay Amount!");
+      return;
+    }
+
+    let grossAnnual = 0;
+    if (freq === 'hourly') grossAnnual = amt * hrs * 52;
+    else if (freq === 'monthly') grossAnnual = amt * 12;
+    else grossAnnual = amt;
+
+    const netAnnual = grossAnnual * (1 - taxPct / 100);
+    const netMonthly = netAnnual / 12;
+    const netBiWeekly = netAnnual / 26;
+    const netHourly = netAnnual / (hrs * 52);
+
+    const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    document.getElementById('netMonthlyOut').innerText = fmt(netMonthly);
+    document.getElementById('netAnnualOut').innerText = fmt(netAnnual);
+    document.getElementById('grossAnnualOut').innerText = fmt(grossAnnual);
+    document.getElementById('netBiWeeklyOut').innerText = fmt(netBiWeekly);
+    document.getElementById('netHourlyOut').innerText = fmt(netHourly) + "/hr";
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

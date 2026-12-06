@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV vs Petrol Savings Calculator (Electric Car & Bike Cost) - OneClickToolsy</title>
+  <meta name="description" content="Compare Electric Vehicle (EV) running cost vs Petrol car or scooter. Calculate monthly and 5-year fuel savings in one click." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+    .preset-btn { background: #e2e8f0; border: none; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1e293b; }
+    .preset-btn:hover { background: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
+    .save-main { text-align: center; margin-bottom: 1.2rem; }
+    .save-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
+    .save-main strong { font-size: 2.1rem; color: #15803d; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.12rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>⚡ EV vs Petrol Fuel Savings Calculator</h1>
+    <p class="subtitle">Compare daily, monthly, and 5-year running costs between an Electric Vehicle (EV) and a Petrol vehicle.</p>
+
+    <div class="presets">
+      <button class="preset-btn" onclick="setVehicle(40, 96, 16, 8, 8)">EV Car vs Petrol Car (40 km/day)</button>
+      <button class="preset-btn" onclick="setVehicle(35, 96, 45, 8, 32)">EV Scooter vs Petrol Scooter (35 km/day)</button>
+      <button class="preset-btn" onclick="setVehicle(80, 96, 15, 8, 7.5)">High Usage SUV / Cab (80 km/day)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Daily Driving Distance (km)</label>
+        <input type="number" id="dailyKm" value="40" min="1" />
+      </div>
+      <div>
+        <label>Petrol Price (₹ / $ per Liter)</label>
+        <input type="number" id="petrolPrice" value="96" step="0.5" min="1" />
+      </div>
+      <div>
+        <label>Petrol Vehicle Mileage (km/L)</label>
+        <input type="number" id="petrolMileage" value="16" step="0.5" min="1" />
+      </div>
+      <div>
+        <label>Electricity Rate (₹ / $ per kWh Unit)</label>
+        <input type="number" id="elecRate" value="8" step="0.5" min="0.1" />
+      </div>
+      <div>
+        <label>EV Efficiency (km per kWh Unit)</label>
+        <input type="number" id="evEfficiency" value="8" step="0.5" min="1" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calcEV()">⚡ Calculate EV Fuel Savings</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="save-main">
+        <span>Estimated 5-Year Fuel Savings with EV</span>
+        <strong id="fiveYrSave">₹0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Petrol Cost / km</span><strong id="petrolPerKm" style="color:#dc2626;">₹0</strong></div>
+        <div class="stat-card"><span>EV Cost / km</span><strong id="evPerKm" style="color:#15803d;">₹0</strong></div>
+        <div class="stat-card"><span>Monthly Savings</span><strong id="monthlySave">₹0</strong></div>
+        <div class="stat-card"><span>Yearly Savings</span><strong id="yearlySave">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How EV Running Cost is Calculated?</h2>
+    <ul>
+      <li><strong>Petrol Cost per km:</strong> <code>Petrol Price ÷ Vehicle Mileage</code>. For example, ₹96/L ÷ 16 km/L = <strong>₹6.00 per km</strong>.</li>
+      <li><strong>EV Cost per km:</strong> <code>Home Electricity Unit Rate ÷ km per kWh</code>. At ₹8/unit and 8 km/unit, an electric car runs at just <strong>₹1.00 per km</strong>—saving over 80% on fuel.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function setVehicle(km, pPrice, pMil, eRate, evEff) {
+    document.getElementById('dailyKm').value = km;
+    document.getElementById('petrolPrice').value = pPrice;
+    document.getElementById('petrolMileage').value = pMil;
+    document.getElementById('elecRate').value = eRate;
+    document.getElementById('evEfficiency').value = evEff;
+    calcEV();
+  }
+
+  function calcEV() {
+    const km = parseFloat(document.getElementById('dailyKm').value);
+    const pPrice = parseFloat(document.getElementById('petrolPrice').value);
+    const pMil = parseFloat(document.getElementById('petrolMileage').value);
+    const eRate = parseFloat(document.getElementById('elecRate').value);
+    const evEff = parseFloat(document.getElementById('evEfficiency').value);
+
+    if (!km || !pPrice || !pMil || !eRate || !evEff || km <= 0 || pMil <= 0 || evEff <= 0) {
+      alert("Please enter valid positive numbers in all fields!");
+      return;
+    }
+
+    const pCostKm = pPrice / pMil;
+    const evCostKm = eRate / evEff;
+    const dailySave = (pCostKm - evCostKm) * km;
+    const monthlySave = dailySave * 30;
+    const yearlySave = dailySave * 365;
+    const fiveYrSave = yearlySave * 5;
+
+    document.getElementById('petrolPerKm').innerText = "₹" + pCostKm.toFixed(2);
+    document.getElementById('evPerKm').innerText = "₹" + evCostKm.toFixed(2);
+    document.getElementById('monthlySave').innerText = "₹" + Math.round(monthlySave).toLocaleString('en-IN');
+    document.getElementById('yearlySave').innerText = "₹" + Math.round(yearlySave).toLocaleString('en-IN');
+    document.getElementById('fiveYrSave').innerText = "₹" + Math.round(fiveYrSave).toLocaleString('en-IN');
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

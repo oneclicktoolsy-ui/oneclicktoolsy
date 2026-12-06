@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarkari Exam Age Calculator (Cutoff Date) - OneClickToolsy</title>
+  <meta name="description" content="Calculate exact age in Years, Months, and Days as on Sarkari Exam notification cutoff date for SSC, UPSC, UP Police, CTET, Banking & Railway." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+    .age-main { font-size: 1.6rem; font-weight: 800; color: #1e3a8a; text-align: center; margin-bottom: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 0.9rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>📅 Sarkari Exam Age Calculator</h1>
+    <p class="subtitle">Check your exact age in Years, Months & Days as on any Government Exam notification cutoff date.</p>
+
+    <div class="grid">
+      <div>
+        <label>Your Date of Birth (DOB)</label>
+        <input type="date" id="dob" />
+      </div>
+      <div>
+        <label>Age As On Date (Exam Cutoff Date)</label>
+        <input type="date" id="asOnDate" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateAge()">⚡ Calculate Exact Age</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="age-main" id="exactAgeText"></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Months</span><strong id="totalMonths">0</strong></div>
+        <div class="stat-card"><span>Total Weeks</span><strong id="totalWeeks">0</strong></div>
+        <div class="stat-card"><span>Total Days</span><strong id="totalDays">0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Why Cutoff Date Matters in Sarkari Exams?</h2>
+    <ul>
+      <li><strong>Exact Eligibility:</strong> Exams like SSC CGL, UPSC, UP Police, CTET, and Railway calculate age as on a fixed date (e.g., 1st January or 1st July) rather than the form submission date.</li>
+      <li><strong>Age Relaxation Check:</strong> Knowing your exact age in Years, Months, and Days helps verify OBC (3 years), SC/ST (5 years), and PwD relaxation limits accurately.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  document.getElementById('asOnDate').valueAsDate = new Date();
+
+  function calculateAge() {
+    const dobVal = document.getElementById('dob').value;
+    const asOnVal = document.getElementById('asOnDate').value;
+    if (!dobVal || !asOnVal) { alert("Please select both Date of Birth and Cutoff Date!"); return; }
+
+    const dob = new Date(dobVal);
+    const asOn = new Date(asOnVal);
+    if (dob > asOn) { alert("Date of Birth cannot be after the Cutoff Date!"); return; }
+
+    let years = asOn.getFullYear() - dob.getFullYear();
+    let months = asOn.getMonth() - dob.getMonth();
+    let days = asOn.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(asOn.getFullYear(), asOn.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const diffTime = Math.abs(asOn - dob);
+    const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalMonths = years * 12 + months;
+
+    document.getElementById('exactAgeText').innerText = `${years} Years, ${months} Months, ${days} Days`;
+    document.getElementById('totalMonths').innerText = totalMonths.toLocaleString();
+    document.getElementById('totalWeeks').innerText = totalWeeks.toLocaleString();
+    document.getElementById('totalDays').innerText = totalDays.toLocaleString();
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

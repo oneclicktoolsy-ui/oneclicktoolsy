@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator (Home, Car & Personal Loan) - OneClickToolsy</title>
+  <meta name="description" content="Calculate monthly EMI, total interest payable, and total loan payment for Home Loan, Car Loan, and Personal Loan online for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .preset-btn { background: #e2e8f0; border: none; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1e293b; }
+    .preset-btn:hover { background: #cbd5e1; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+    .emi-main { text-align: center; margin-bottom: 1.2rem; }
+    .emi-main span { font-size: 0.9rem; color: #1e40af; font-weight: 600; display: block; }
+    .emi-main strong { font-size: 2.1rem; color: #1e3a8a; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .bar-wrap { margin-top: 1.2rem; height: 14px; background: #93c5fd; border-radius: 10px; overflow: hidden; display: flex; }
+    .bar-principal { background: #1d4ed8; height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.82rem; margin-top: 0.4rem; font-weight: 600; color: #334155; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🧮 Loan EMI Calculator</h1>
+    <p class="subtitle">Calculate exact monthly EMI, total interest, and principal-to-interest breakdown for Home, Car, Education, or Personal Loans.</p>
+
+    <div class="presets">
+      <button class="preset-btn" onclick="setLoan(3000000, 8.5, 20)">Home Loan (₹30L @ 8.5%)</button>
+      <button class="preset-btn" onclick="setLoan(800000, 9.2, 5)">Car Loan (₹8L @ 9.2%)</button>
+      <button class="preset-btn" onclick="setLoan(300000, 12.5, 3)">Personal Loan (₹3L @ 12.5%)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Loan Amount (₹ / $)</label>
+        <input type="number" id="loanAmt" value="1000000" min="1000" />
+      </div>
+      <div>
+        <label>Interest Rate (% p.a.)</label>
+        <input type="number" id="interestRate" value="9.0" step="0.1" min="0.1" />
+      </div>
+      <div>
+        <label>Loan Tenure</label>
+        <div style="display:flex; gap:0.5rem;">
+          <input type="number" id="tenureVal" value="10" min="1" />
+          <select id="tenureType" style="width:120px;">
+            <option value="years">Years</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateEMI()">⚡ Calculate Monthly EMI</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="emi-main">
+        <span>Your Monthly EMI</span>
+        <strong id="emiValue">₹0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Principal Amount</span><strong id="resPrincipal">₹0</strong></div>
+        <div class="stat-card"><span>Total Interest Payable</span><strong id="resInterest" style="color:#dc2626;">₹0</strong></div>
+        <div class="stat-card"><span>Total Payment (Principal + Interest)</span><strong id="resTotal">₹0</strong></div>
+      </div>
+      <div class="bar-wrap"><div class="bar-principal" id="principalBar" style="width:60%;"></div></div>
+      <div class="bar-legend">
+        <span id="principalPct">Principal: 60%</span>
+        <span id="interestPct">Interest: 40%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How is Loan EMI Calculated?</h2>
+    <ul>
+      <li><strong>Standard Banking Formula:</strong> <code>EMI = [P × R × (1+R)^N] / [(1+R)^N - 1]</code>, where <strong>P</strong> is Loan Principal, <strong>R</strong> is monthly interest rate, and <strong>N</strong> is total monthly installments.</li>
+      <li><strong>Smart Tip:</strong> Making even one extra EMI payment every year can reduce your total home loan tenure by 2 to 3 years and save lakhs in interest.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function setLoan(amt, rate, yrs) {
+    document.getElementById('loanAmt').value = amt;
+    document.getElementById('interestRate').value = rate;
+    document.getElementById('tenureVal').value = yrs;
+    document.getElementById('tenureType').value = 'years';
+    calculateEMI();
+  }
+
+  function calculateEMI() {
+    const P = parseFloat(document.getElementById('loanAmt').value);
+    const annualRate = parseFloat(document.getElementById('interestRate').value);
+    const tVal = parseFloat(document.getElementById('tenureVal').value);
+    const tType = document.getElementById('tenureType').value;
+
+    if (!P || !annualRate || !tVal || P <= 0 || tVal <= 0) {
+      alert("Please enter valid Loan Amount, Interest Rate, and Tenure!");
+      return;
+    }
+
+    const N = tType === 'years' ? tVal * 12 : tVal;
+    const R = annualRate / 12 / 100;
+
+    const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    const totalPay = emi * N;
+    const totalInt = totalPay - P;
+
+    const pPct = Math.round((P / totalPay) * 100);
+    const iPct = 100 - pPct;
+
+    document.getElementById('emiValue').innerText = "₹" + Math.round(emi).toLocaleString('en-IN');
+    document.getElementById('resPrincipal').innerText = "₹" + Math.round(P).toLocaleString('en-IN');
+    document.getElementById('resInterest').innerText = "₹" + Math.round(totalInt).toLocaleString('en-IN');
+    document.getElementById('resTotal').innerText = "₹" + Math.round(totalPay).toLocaleString('en-IN');
+
+    document.getElementById('principalBar').style.width = pPct + "%";
+    document.getElementById('principalPct').innerText = `Principal: ${pPct}%`;
+    document.getElementById('interestPct').innerText = `Interest: ${iPct}%`;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage & CGPA Calculator (CBSE, UP Board & University) - OneClickToolsy</title>
+  <meta name="description" content="Convert board exam marks to exact percentage and convert 10-point CGPA or SGPA to percentage online for free. Best for SSC, UPSC, CTET & college forms." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; font-weight: 700; cursor: pointer; color: #334155; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; text-align: center; }
+    .big-score { font-size: 2rem; font-weight: 800; color: #15803d; margin-bottom: 0.4rem; }
+    .detail-text { font-size: 0.95rem; color: #166534; font-weight: 600; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🎓 Percentage & CGPA Calculator</h1>
+    <p class="subtitle">Instantly calculate exact board exam percentage or convert university CGPA / SGPA into percentage for Sarkari forms & resumes.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabMarks" onclick="switchMode('marks')">📊 Marks to Percentage</button>
+      <button class="tab-btn" id="tabCgpa" onclick="switchMode('cgpa')">🏛️ CGPA to Percentage</button>
+    </div>
+
+    <!-- Mode 1: Marks to Percentage -->
+    <div id="marksSection">
+      <div class="grid">
+        <div>
+          <label>Marks Obtained (Praptank)</label>
+          <input type="number" id="obtainedMarks" placeholder="e.g. 435" min="0" />
+        </div>
+        <div>
+          <label>Maximum Total Marks (Purnank)</label>
+          <input type="number" id="totalMarks" placeholder="e.g. 500 or 600" min="1" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcMarks()">⚡ Calculate Exact Percentage</button>
+    </div>
+
+    <!-- Mode 2: CGPA to Percentage -->
+    <div id="cgpaSection" style="display:none;">
+      <div class="grid">
+        <div>
+          <label>Your CGPA / SGPA (Out of 10)</label>
+          <input type="number" id="cgpaInput" placeholder="e.g. 8.4" step="0.01" min="0" max="10" />
+        </div>
+        <div>
+          <label>Conversion Formula</label>
+          <select id="cgpaFormula">
+            <option value="9.5">CBSE / Standard Formula (CGPA × 9.5)</option>
+            <option value="10">Direct 10x Scale (CGPA × 10)</option>
+            <option value="8.9">Mumbai / Pune / VTU Standard ((CGPA - 0.75) × 10)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcCgpa()">⚡ Convert CGPA to Percentage</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="big-score" id="mainResult">0%</div>
+      <div class="detail-text" id="subResult"></div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How Percentage & CGPA Conversion Works?</h2>
+    <ul>
+      <li><strong>Board & Competitive Exam Marks:</strong> Formula used is <code>(Obtained Marks ÷ Total Marks) × 100</code>, rounded accurately up to 2 decimal places as required in SSC, UPPSC, BPSC, and Railway forms.</li>
+      <li><strong>CBSE & University CGPA:</strong> Multiply your 10-point CGPA by <strong>9.5</strong> (CBSE standard) or select your university's specific conversion rule from the dropdown.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function switchMode(mode) {
+    document.getElementById('resultBox').style.display = 'none';
+    if (mode === 'marks') {
+      document.getElementById('marksSection').style.display = 'block';
+      document.getElementById('cgpaSection').style.display = 'none';
+      document.getElementById('tabMarks').classList.add('active');
+      document.getElementById('tabCgpa').classList.remove('active');
+    } else {
+      document.getElementById('marksSection').style.display = 'none';
+      document.getElementById('cgpaSection').style.display = 'block';
+      document.getElementById('tabCgpa').classList.add('active');
+      document.getElementById('tabMarks').classList.remove('active');
+    }
+  }
+
+  function calcMarks() {
+    const obt = parseFloat(document.getElementById('obtainedMarks').value);
+    const tot = parseFloat(document.getElementById('totalMarks').value);
+    if (isNaN(obt) || isNaN(tot) || tot <= 0) { alert("Please enter valid Obtained and Total Marks!"); return; }
+    if (obt > tot) { alert("Obtained marks cannot be greater than Total marks!"); return; }
+
+    const pct = ((obt / tot) * 100).toFixed(2);
+    let division = pct >= 60 ? "First Division (1st)" : pct >= 45 ? "Second Division (2nd)" : pct >= 33 ? "Third Division (Pass)" : "Below Pass Marks";
+
+    document.getElementById

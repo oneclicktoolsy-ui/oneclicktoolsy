@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Counter, Character Count & Text Case Converter - OneClickToolsy</title>
+  <meta name="description" content="Count words, characters, sentences, paragraphs, and reading time instantly. Includes UPPERCASE, lowercase, Title Case converter, and extra space remover." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.95rem; }
+    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.7rem; margin-bottom: 1.2rem; text-align: center; }
+    .stat-pill { background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.8rem 0.5rem; border-radius: 10px; }
+    .stat-pill strong { display: block; font-size: 1.4rem; color: #1e3a8a; }
+    .stat-pill span { font-size: 0.78rem; color: #475569; font-weight: 600; }
+    textarea { width: 100%; min-height: 220px; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 1rem; line-height: 1.6; resize: vertical; margin-bottom: 1rem; }
+    textarea:focus { outline: none; border-color: var(--primary); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .action-btn { background: #e2e8f0; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; color: #1e293b; }
+    .action-btn:hover { background: #cbd5e1; }
+    .btn-copy { background: var(--primary); color: #fff; }
+    .btn-copy:hover { background: #1d4ed8; }
+    .btn-clear { background: #fee2e2; color: #b91c1c; }
+    .btn-clear:hover { background: #fecaca; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>📝 Word Counter & Text Case Converter</h1>
+    <p class="subtitle">Type or paste your text below to count words, characters, sentences, paragraphs, and convert text case in one click.</p>
+
+    <div class="stats-bar">
+      <div class="stat-pill"><strong id="wordCount">0</strong><span>Words</span></div>
+      <div class="stat-pill"><strong id="charCount">0</strong><span>Characters</span></div>
+      <div class="stat-pill"><strong id="charNoSpace">0</strong><span>No Spaces</span></div>
+      <div class="stat-pill"><strong id="sentCount">0</strong><span>Sentences</span></div>
+      <div class="stat-pill"><strong id="paraCount">0</strong><span>Paragraphs</span></div>
+      <div class="stat-pill"><strong id="readTime">0s</strong><span>Read Time</span></div>
+    </div>
+
+    <textarea id="textInput" placeholder="Start typing or paste your essay, article, social media caption, or exam answer here..." oninput="analyzeText()"></textarea>
+
+    <div class="btn-row">
+      <button class="action-btn" onclick="transformText('upper')">UPPERCASE</button>
+      <button class="action-btn" onclick="transformText('lower')">lowercase</button>
+      <button class="action-btn" onclick="transformText('title')">Title Case</button>
+      <button class="action-btn" onclick="transformText('spaces')">Remove Extra Spaces</button>
+      <button class="action-btn btn-copy" onclick="copyText()">📋 Copy Text</button>
+      <button class="action-btn btn-clear" onclick="clearText()">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Perfect for Students, Writers & Social Media Creators</h2>
+    <ul>
+      <li><strong>Strict Character & Word Limits:</strong> Check exact limits for SSC/UPSC descriptive essays, YouTube descriptions (5,000 chars), Instagram captions (2,200 chars), and X/Twitter posts (280 chars).</li>
+      <li><strong>Instant Formatting Cleanup:</strong> Fix accidental caps-lock text or remove double spaces from copied PDFs in a single click.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function analyzeText() {
+    const text = document.getElementById('textInput').value;
+    const trimmed = text.trim();
+
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const chars = text.length;
+    const noSpaces = text.replace(/\s/g, '').length;
+    const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+    const paragraphs = trimmed ? trimmed.split(/\n+/).filter(p => p.trim().length > 0).length : 0;
+
+    const totalSeconds = Math.ceil((words / 200) * 60);
+    const readStr = words === 0 ? "0s" : totalSeconds < 60 ? `${totalSeconds}s` : `${Math.ceil(totalSeconds / 60)}m`;
+
+    document.getElementById('wordCount').innerText = words.toLocaleString();
+    document.getElementById('charCount').innerText = chars.toLocaleString();
+    document.getElementById('charNoSpace').innerText = noSpaces.toLocaleString();
+    document.getElementById('sentCount').innerText = sentences.toLocaleString();
+    document.getElementById('paraCount').innerText = paragraphs.toLocaleString();
+    document.getElementById('readTime').innerText = readStr;
+  }
+
+  function transformText(type) {
+    const box = document.getElementById('textInput');
+    let val = box.value;
+    if (!val) return;
+
+    if (type === 'upper') box.value = val.toUpperCase();
+    else if (type === 'lower') box.value = val.toLowerCase();
+    else if (type === 'title') {
+      box.value = val.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    } else if (type === 'spaces') {
+      box.value = val.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    }
+    analyzeText();
+  }
+
+  function copyText() {
+    const val = document.getElementById('textInput').value;
+    if (!val) { alert("Nothing to copy!"); return; }
+    navigator.clipboard.writeText(val);
+    alert("Text copied to clipboard!");
+  }
+
+  function clearText() {
+    document.getElementById('textInput').value = "";
+    analyzeText();
+  }
+</script>
+</body>
+</html>

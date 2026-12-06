@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-Month Rent Agreement Generator (House & Shop) - OneClickToolsy</title>
+  <meta name="description" content="Generate a clean, standard 11-month residential house or commercial shop rent agreement draft online for free. Print or save as PDF in one click." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .output-wrap { display: none; margin-top: 1.8rem; }
+    .agreement-paper { background: #fff; border: 1px solid #94a3b8; padding: 2.2rem; border-radius: 8px; white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 0.98rem; line-height: 1.75; color: #0f172a; }
+    .action-btns { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-sec { flex: 1; padding: 0.8rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .btn-copy { background: #0f172a; color: #fff; }
+    .btn-print { background: #16a34a; color: #fff; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    @media print {
+      body * { visibility: hidden; }
+      #agreementPaper, #agreementPaper * { visibility: visible; }
+      #agreementPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🏠 11-Month Rent Agreement Generator</h1>
+    <p class="subtitle">Generate a standard 11-month residential or shop rent agreement draft ready for ₹100 non-judicial stamp paper.</p>
+
+    <div class="grid">
+      <div>
+        <label>Property Type</label>
+        <select id="propType">
+          <option value="Residential House / Flat">Residential House / Flat</option>
+          <option value="Commercial Shop / Office">Commercial Shop / Office</option>
+        </select>
+      </div>
+      <div>
+        <label>City & State</label>
+        <input type="text" id="cityState" placeholder="e.g. Orai, Uttar Pradesh" />
+      </div>
+      <div>
+        <label>Landlord (Owner) Full Name</label>
+        <input type="text" id="landlordName" placeholder="e.g. Rajesh Kumar" />
+      </div>
+      <div>
+        <label>Landlord Father's Name</label>
+        <input type="text" id="landlordFather" placeholder="e.g. Late Shri Ram Prasad" />
+      </div>
+      <div>
+        <label>Tenant (Kirayedar) Full Name</label>
+        <input type="text" id="tenantName" placeholder="e.g. Amit Verma" />
+      </div>
+      <div>
+        <label>Tenant Father's Name</label>
+        <input type="text" id="tenantFather" placeholder="e.g. Shri Suresh Verma" />
+      </div>
+      <div>
+        <label>Rented Property Full Address</label>
+        <input type="text" id="propAddress" placeholder="e.g. House No. 12, Station Road" />
+      </div>
+      <div>
+        <label>Agreement Start Date</label>
+        <input type="date" id="startDate" />
+      </div>
+      <div>
+        <label>Monthly Rent (₹)</label>
+        <input type="number" id="monthlyRent" placeholder="e.g. 6500" />
+      </div>
+      <div>
+        <label>Security Deposit (₹)</label>
+        <input type="number" id="depositAmt" placeholder="e.g. 10000" />
+      </div>
+      <div>
+        <label>Notice Period (Months)</label>
+        <select id="noticePeriod">
+          <option value="1 Month">1 Month</option>
+          <option value="2 Months">2 Months</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="generateAgreement()">⚡ Generate Rent Agreement Draft</button>
+
+    <div class="output-wrap" id="outputWrap">
+      <div class="agreement-paper" id="agreementPaper"></div>
+      <div class="action-btns">
+        <button class="btn-sec btn-copy" onclick="copyAgreement()">📋 Copy Draft</button>
+        <button class="btn-sec btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How to Use This Rent Agreement Draft?</h2>
+    <ul>
+      <li><strong>Stamp Paper Execution:</strong> Print this generated text on a ₹100 Non-Judicial e-Stamp paper (or attach as annexure) and get it notarized with signatures of Landlord, Tenant, and two witnesses.</li>
+      <li><strong>Why 11 Months?</strong> Under the Indian Registration Act, 1908, lease agreements under 12 months do not require mandatory sub-registrar registration, saving time and registration fees.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  document.getElementById('startDate').valueAsDate = new Date();
+
+  function generateAgreement() {
+    const propType = document.getElementById('propType').value;
+    const city = document.getElementById('cityState').value.trim() || "[City, State]";
+    const lName = document.getElementById('landlordName').value.trim() || "[Landlord Name]";
+    const lFather = document.getElementById('landlordFather').value.trim() || "[Landlord Father's Name]";
+    const tName = document.getElementById('tenantName').value.trim() || "[Tenant Name]";
+    const tFather = document.getElementById('tenantFather').value.trim() || "[Tenant Father's Name]";
+    const addr = document.getElementById('propAddress').value.trim() || "[Full Rented Property Address]";
+    const rent = document.getElementById('monthlyRent').value || "[Monthly Rent]";
+    const deposit = document.getElementById('depositAmt').value || "0";
+    const notice = document.getElementById('noticePeriod').value;
+    const rawDate = document.getElementById('startDate').value;
+    const dateStr = rawDate ? rawDate.split('-').reverse().join('/') : new Date().toLocaleDateString('en-GB');
+
+    const draft = `RENT AGREEMENT (11 MONTHS)
+
+This Rent Agreement is made and executed at ${city} on this ${dateStr}, BETWEEN:
+
+${lName}, S/o ${lFather}, hereinafter called the "LANDLORD / OWNER" (which expression shall mean and include his/her legal heirs, successors, and assigns) of the ONE PART.
+
+AND
+
+${tName}, S/o ${tFather}, hereinafter called the "TENANT" (which expression shall mean and include his/her legal heirs and assigns) of the OTHER PART.
+
+WHEREAS the Landlord is the absolute and lawful owner of the ${propType} situated at ${addr}, and has agreed to let out the said premises to the Tenant on the following mutually agreed terms and conditions:
+
+1. TENANCY PERIOD: The tenancy shall be for a fixed period of 11 (Eleven) Months commencing from ${dateStr}.
+
+2. MONTHLY RENT: The Tenant shall pay a monthly rent of Rs. ${rent}/- (Rupees ${rent} only) on or before the 7th day of every English calendar month in advance.
+
+3. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable security deposit of Rs. ${deposit}/- to the Landlord, which shall be refunded at the time of peaceful vacation of the premises after deducting unpaid bills or damages, if any.
+
+4. ELECTRICITY & WATER CHARGES: The Tenant shall pay electricity and water charges separately as per actual meter reading/bills every month.
+
+5. USAGE & SUB-LETTING: The Tenant shall use the premises strictly for ${propType} purposes only and shall not sub-let, assign, or part with possession of the premises to any third party without written consent of the Landlord.
+
+6. MAINTENANCE: Minor day-to-day repairs shall be borne by the Tenant, while major structural repairs shall be carried out by the Landlord.
+
+7. NOTICE PERIOD: Either party may terminate this agreement before the expiry of 11 months by serving ${notice} prior written notice to the other party.
+
+8. HANDOVER: Upon expiry or termination of this agreement, the Tenant shall peacefully hand over vacant possession of the premises in good condition.
+
+IN WITNESS WHEREOF, both parties have signed this Rent Agreement on the date and place mentioned above in the presence of the following witnesses:
+
+LANDLORD SIGNATURE: ______________________
+Name: ${lName}
+
+TENANT SIGNATURE: ________________________
+Name: ${tName}
+
+WITNESS 1: _______________________________
+WITNESS 2: _______________________________`;
+
+    document.getElementById('agreementPaper').innerText = draft;
+    document.getElementById('outputWrap').style.display = 'block';
+  }
+
+  function copyAgreement() {
+    navigator.clipboard.writeText(document.getElementById('agreementPaper').innerText);
+    alert("Rent Agreement copied to clipboard!");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP & Mutual Fund Returns Calculator (SIP + Lumpsum) - OneClickToolsy</title>
+  <meta name="description" content="Calculate Mutual Fund SIP returns, Lumpsum future value, total invested amount, and wealth gained online for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; font-weight: 700; cursor: pointer; color: #334155; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+    .preset-btn { background: #e2e8f0; border: none; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1e293b; }
+    .preset-btn:hover { background: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
+    .total-main { text-align: center; margin-bottom: 1.2rem; }
+    .total-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
+    .total-main strong { font-size: 2.1rem; color: #15803d; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
+    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .bar-wrap { margin-top: 1.2rem; height: 14px; background: #22c55e; border-radius: 10px; overflow: hidden; display: flex; }
+    .bar-invested { background: #1d4ed8; height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.82rem; margin-top: 0.4rem; font-weight: 600; color: #334155; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>📈 SIP & Mutual Fund Returns Calculator</h1>
+    <p class="subtitle">Estimate how much wealth your monthly SIP or one-time Lumpsum investment can build over time with compounding.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabSip" onclick="setMode('sip')">🗓️ Monthly SIP</button>
+      <button class="tab-btn" id="tabLump" onclick="setMode('lumpsum')">💰 One-Time Lumpsum</button>
+    </div>
+
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset(5000, 12, 10)">₹5,000/mo • 10 Yrs @ 12%</button>
+      <button class="preset-btn" onclick="applyPreset(10000, 12, 15)">₹10,000/mo • 15 Yrs @ 12%</button>
+      <button class="preset-btn" onclick="applyPreset(15000, 15, 20)">₹15,000/mo • 20 Yrs @ 15%</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label id="amtLabel">Monthly SIP Amount (₹ / $)</label>
+        <input type="number" id="investAmt" value="5000" min="100" />
+      </div>
+      <div>
+        <label>Expected Return Rate (% p.a.)</label>
+        <input type="number" id="returnRate" value="12" step="0.5" min="1" max="50" />
+      </div>
+      <div>
+        <label>Time Period (Years)</label>
+        <input type="number" id="years" value="10" min="1" max="50" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateReturns()">⚡ Calculate Future Value</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="total-main">
+        <span>Estimated Future Value</span>
+        <strong id="futureValue">₹0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Invested Amount</span><strong id="investedOut">₹0</strong></div>
+        <div class="stat-card"><span>Estimated Wealth Gain</span><strong id="returnsOut" style="color:#15803d;">₹0</strong></div>
+      </div>
+      <div class="bar-wrap"><div class="bar-invested" id="invBar" style="width:50%;"></div></div>
+      <div class="bar-legend">
+        <span id="invPct">Invested: 50%</span>
+        <span id="gainPct">Wealth Gain: 50%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Power of Compounding in SIP Investments</h2>
+    <ul>
+      <li><strong>How SIP Works:</strong> Investing a fixed amount every month buys more mutual fund units when markets dip and fewer when markets rise (Rupee Cost Averaging).</li>
+      <li><strong>Long-Term Growth:</strong> Equity mutual funds historically deliver 12%–15% annualized returns over 10+ year horizons, allowing returns to generate their own returns.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  let mode = 'sip';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('resultBox').style.display = 'none';
+    if (m === 'sip') {
+      document.getElementById('tabSip').classList.add('active');
+      document.getElementById('tabLump').classList.remove('active');
+      document.getElementById('amtLabel').innerText = "Monthly SIP Amount (₹ / $)";
+      document.getElementById('investAmt').value = 5000;
+    } else {
+      document.getElementById('tabLump').classList.add('active');
+      document.getElementById('tabSip').classList.remove('active');
+      document.getElementById('amtLabel').innerText = "Total Lumpsum Investment (₹ / $)";
+      document.getElementById('investAmt').value = 100000;
+    }
+  }
+
+  function applyPreset(amt, rate, yrs) {
+    setMode('sip');
+    document.getElementById('investAmt').value = amt;
+    document.getElementById('returnRate').value = rate;
+    document.getElementById('years').value = yrs;
+    calculateReturns();
+  }
+
+  function calculateReturns() {
+    const P = parseFloat(document.getElementById('investAmt').value);
+    const annualRate = parseFloat(document.getElementById('returnRate').value);
+    const yrs = parseFloat(document.getElementById('years').value);
+
+    if (!P || !annualRate || !yrs || P <= 0 || yrs <= 0) {
+      alert("Please enter valid Investment Amount, Return Rate, and Years!");
+      return;
+    }
+
+    let invested = 0, totalVal = 0;
+
+    if (mode === 'sip') {
+      const n = yrs * 12;
+      const i = annualRate / 12 / 100;
+      invested = P * n;
+      totalVal = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    } else {
+      invested = P;
+      totalVal = P * Math.pow(1 + annualRate / 100, yrs);
+    }
+
+    const gain = totalVal - invested;
+    const invPercent = Math.round((invested / totalVal) * 100);
+    const gainPercent = 100 - invPercent;
+
+    document.getElementById('futureValue').innerText = "₹" + Math.round(totalVal).toLocaleString('en-IN');
+    document.getElementById('investedOut').innerText = "₹" + Math.round(invested).toLocaleString('en-IN');
+    document.getElementById('returnsOut').innerText = "₹" + Math.round(gain).toLocaleString('en-IN');
+
+    document.getElementById('invBar').style.width = invPercent + "%";
+    document.getElementById('invPct').innerText = `Invested: ${invPercent}%`;
+    document.getElementById('gainPct').innerText = `Wealth Gain: ${gainPercent}%`;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

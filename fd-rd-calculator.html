@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FD & RD Maturity Calculator (Bank Fixed & Recurring Deposit) - OneClickToolsy</title>
+  <meta name="description" content="Calculate Fixed Deposit (FD) and Recurring Deposit (RD) maturity amount and total interest earned with quarterly compounding online for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; font-weight: 700; cursor: pointer; color: #334155; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+    .mat-main { text-align: center; margin-bottom: 1.2rem; }
+    .mat-main span { font-size: 0.92rem; color: #1e40af; font-weight: 600; display: block; }
+    .mat-main strong { font-size: 2.1rem; color: #1e3a8a; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🏛️ FD & RD Maturity Calculator</h1>
+    <p class="subtitle">Calculate exact maturity value and total interest earned on Bank Fixed Deposits (FD) and Recurring Deposits (RD).</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabFd" onclick="switchTab('fd')">💰 Fixed Deposit (FD)</button>
+      <button class="tab-btn" id="tabRd" onclick="switchTab('rd')">🗓️ Recurring Deposit (RD)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label id="depLabel">Total Deposit Amount (₹ / $)</label>
+        <input type="number" id="depAmt" value="100000" min="500" />
+      </div>
+      <div>
+        <label>Interest Rate (% p.a.)</label>
+        <input type="number" id="intRate" value="7.1" step="0.1" min="0.5" max="25" />
+      </div>
+      <div>
+        <label>Tenure (Years)</label>
+        <input type="number" id="tenureYrs" value="5" step="0.5" min="0.5" max="30" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calcDeposit()">⚡ Calculate Maturity Value</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="mat-main">
+        <span>Total Maturity Value</span>
+        <strong id="maturityVal">₹0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Principal Invested</span><strong id="principalOut">₹0</strong></div>
+        <div class="stat-card"><span>Total Interest Earned</span><strong id="interestOut" style="color:#15803d;">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How Bank FD & RD Interest Works</h2>
+    <ul>
+      <li><strong>Quarterly Compounding:</strong> Indian banks (SBI, HDFC, ICICI, Post Office) compound FD and RD interest every 3 months (4 times a year), boosting your effective annual yield.</li>
+      <li><strong>Senior Citizen Benefit:</strong> Most banks offer an extra <strong>0.50%</strong> interest rate per annum to senior citizens aged 60 and above.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  let currentType = 'fd';
+
+  function switchTab(t) {
+    currentType = t;
+    document.getElementById('resultBox').style.display = 'none';
+    if (t === 'fd') {
+      document.getElementById('tabFd').classList.add('active');
+      document.getElementById('tabRd').classList.remove('active');
+      document.getElementById('depLabel').innerText = "Total Deposit Amount (₹ / $)";
+      document.getElementById('depAmt').value = 100000;
+    } else {
+      document.getElementById('tabRd').classList.add('active');
+      document.getElementById('tabFd').classList.remove('active');
+      document.getElementById('depLabel').innerText = "Monthly RD Installment (₹ / $)";
+      document.getElementById('depAmt').value = 5000;
+    }
+  }
+
+  function calcDeposit() {
+    const P = parseFloat(document.getElementById('depAmt').value);
+    const r = parseFloat(document.getElementById('intRate').value) / 100;
+    const t = parseFloat(document.getElementById('tenureYrs').value);
+
+    if (!P || !r || !t || P <= 0 || t <= 0) {
+      alert("Please enter valid Deposit Amount, Interest Rate, and Tenure!");
+      return;
+    }
+
+    let principal = 0, maturity = 0;
+
+    if (currentType === 'fd') {
+      principal = P;
+      const n = 4; // quarterly compounding
+      maturity = P * Math.pow(1 + r / n, n * t);
+    } else {
+      const months = Math.round(t * 12);
+      principal = P * months;
+      const n = 4;
+      for (let m = 0; m < months; m++) {
+        const remYears = (months - m) / 12;
+        maturity += P * Math.pow(1 + r / n, n * remYears);
+      }
+    }
+
+    const interest = maturity - principal;
+
+    document.getElementById('maturityVal').innerText = "₹" + Math.round(maturity).toLocaleString('en-IN');
+    document.getElementById('principalOut').innerText = "₹" + Math.round(principal).toLocaleString('en-IN');
+    document.getElementById('interestOut').innerText = "₹" + Math.round(interest).toLocaleString('en-IN');
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

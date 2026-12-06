@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Loan Eligibility Calculator (Home, Car & Personal Loan) - OneClickToolsy</title>
+  <meta name="description" content="Check how much Home Loan, Car Loan, or Personal Loan you are eligible for based on your monthly salary and existing EMIs." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
+    .elig-main { text-align: center; margin-bottom: 1.2rem; }
+    .elig-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
+    .elig-main strong { font-size: 2.1rem; color: #15803d; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
+    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>✅ Bank Loan Eligibility Calculator</h1>
+    <p class="subtitle">Find out the maximum loan amount a bank can approve based on your net monthly income and existing EMIs.</p>
+
+    <div class="grid">
+      <div>
+        <label>Net Monthly Income / Salary (₹)</label>
+        <input type="number" id="monthlyIncome" value="60000" min="5000" />
+      </div>
+      <div>
+        <label>Existing Monthly EMIs (₹)</label>
+        <input type="number" id="existingEmi" value="5000" min="0" />
+      </div>
+      <div>
+        <label>Loan Type</label>
+        <select id="loanType" onchange="updateDefaults()">
+          <option value="home">Home Loan (FOIR ~55%)</option>
+          <option value="car">Car Loan (FOIR ~50%)</option>
+          <option value="personal">Personal Loan (FOIR ~50%)</option>
+        </select>
+      </div>
+      <div>
+        <label>Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" value="8.5" step="0.1" min="1" />
+      </div>
+      <div>
+        <label>Loan Tenure (Years)</label>
+        <input type="number" id="tenureYears" value="20" min="1" max="30" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="checkEligibility()">⚡ Check My Loan Eligibility</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="elig-main">
+        <span>Maximum Eligible Loan Amount</span>
+        <strong id="maxLoanAmt">₹0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Max Affordable Monthly EMI</span><strong id="maxEmi">₹0</strong></div>
+        <div class="stat-card"><span>FOIR Limit Applied</span><strong id="foirUsed">55%</strong></div>
+        <div class="stat-card"><span>Total Payable Over Tenure</span><strong id="totalPayable">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>How Do Banks Calculate Your Loan Eligibility?</h2>
+    <ul>
+      <li><strong>FOIR Rule (Fixed Obligation to Income Ratio):</strong> Banks usually allow 50% to 55% of your net monthly income to go toward all loan EMIs combined.</li>
+      <li><strong>How to Increase Eligibility:</strong> Closing small existing EMIs, choosing a longer tenure, or adding an earning co-applicant (spouse/parent) significantly boosts your approved loan limit.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function updateDefaults() {
+    const type = document.getElementById('loanType').value;
+    if (type === 'home') {
+      document.getElementById('rate').value = 8.5;
+      document.getElementById('tenureYears').value = 20;
+    } else if (type === 'car') {
+      document.getElementById('rate').value = 9.2;
+      document.getElementById('tenureYears').value = 7;
+    } else {
+      document.getElementById('rate').value = 12.5;
+      document.getElementById('tenureYears').value = 5;
+    }
+  }
+
+  function checkEligibility() {
+    const income = parseFloat(document.getElementById('monthlyIncome').value);
+    const oldEmi = parseFloat(document.getElementById('existingEmi').value) || 0;
+    const type = document.getElementById('loanType').value;
+    const annualRate = parseFloat(document.getElementById('rate').value);
+    const years = parseFloat(document.getElementById('tenureYears').value);
+
+    if (!income || income <= 0 || !annualRate || !years) {
+      alert("Please enter valid Income, Interest Rate, and Tenure!");
+      return;
+    }
+
+    const foir = type === 'home' ? 0.55 : 0.50;
+    const availableEmi = (income * foir) - oldEmi;
+
+    if (availableEmi <= 500) {
+      document.getElementById('maxLoanAmt').innerText = "₹0 (High Existing EMIs)";
+      document.getElementById('maxEmi').innerText = "₹0";
+      document.getElementById('foirUsed').innerText = Math.round(foir * 100) + "%";
+      document.getElementById('totalPayable').innerText = "₹0";
+      document.getElementById('resultBox').style.display = 'block';
+      return;
+    }
+
+    const N = years * 12;
+    const R = annualRate / 12 / 100;
+    const eligiblePrincipal = availableEmi * ((Math.pow(1 + R, N) - 1) / (R * Math.pow(1 + R, N)));
+    const totalPay = availableEmi * N;
+
+    document.getElementById('maxLoanAmt').innerText = "₹" + Math.round(eligiblePrincipal).toLocaleString('en-IN');
+    document.getElementById('maxEmi').innerText = "₹" + Math.round(availableEmi).toLocaleString('en-IN');
+    document.getElementById('foirUsed').innerText = Math.round(foir * 100) + "%";
+    document.getElementById('totalPayable').innerText = "₹" + Math.round(totalPay).toLocaleString('en-IN');
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

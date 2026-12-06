@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Payment Calculator (PITI, Down Payment & Interest) - OneClickToolsy</title>
+  <meta name="description" content="Calculate monthly mortgage payments including principal, interest, property tax, and home insurance (PITI) with down payment breakdown." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+    .mort-main { text-align: center; margin-bottom: 1.2rem; }
+    .mort-main span { font-size: 0.92rem; color: #1e40af; font-weight: 600; display: block; }
+    .mort-main strong { font-size: 2.1rem; color: #1e3a8a; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
+    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.12rem; color: #0f172a; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>🏡 Mortgage Payment Calculator</h1>
+    <p class="subtitle">Estimate your monthly home mortgage payment including Principal, Interest, Property Taxes, and Home Insurance (PITI).</p>
+
+    <div class="grid">
+      <div>
+        <label>Home Price ($ / £ / €)</label>
+        <input type="number" id="homePrice" value="350000" min="10000" />
+      </div>
+      <div>
+        <label>Down Payment ($ / £ / €)</label>
+        <input type="number" id="downPayment" value="70000" min="0" />
+      </div>
+      <div>
+        <label>Loan Term</label>
+        <select id="loanTerm">
+          <option value="30">30 Years Fixed</option>
+          <option value="20">20 Years Fixed</option>
+          <option value="15">15 Years Fixed</option>
+          <option value="10">10 Years Fixed</option>
+        </select>
+      </div>
+      <div>
+        <label>Interest Rate (% p.a.)</label>
+        <input type="number" id="mortRate" value="6.5" step="0.1" min="0.1" />
+      </div>
+      <div>
+        <label>Annual Property Tax ($ / £ / €)</label>
+        <input type="number" id="propTax" value="3600" min="0" />
+      </div>
+      <div>
+        <label>Annual Home Insurance ($ / £ / €)</label>
+        <input type="number" id="homeIns" value="1200" min="0" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calcMortgage()">⚡ Calculate Monthly Mortgage</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="mort-main">
+        <span>Total Estimated Monthly Payment (PITI)</span>
+        <strong id="totalMonthly">$0</strong>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Principal & Interest</span><strong id="piOut">$0/mo</strong></div>
+        <div class="stat-card"><span>Property Tax + Insurance</span><strong id="tiOut">$0/mo</strong></div>
+        <div class="stat-card"><span>Total Loan Principal</span><strong id="loanPrincipalOut">$0</strong></div>
+        <div class="stat-card"><span>Total Interest Over Term</span><strong id="totalIntOut" style="color:#dc2626;">$0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Understanding PITI in a Home Mortgage</h2>
+    <ul>
+      <li><strong>Principal & Interest (P&I):</strong> The core monthly payment going toward paying off your borrowed home loan balance and lender interest.</li>
+      <li><strong>Taxes & Insurance (T&I):</strong> Lenders typically collect 1/12th of your annual property tax and homeowners insurance in an escrow account every month.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  function calcMortgage() {
+    const price = parseFloat(document.getElementById('homePrice').value);
+    const down = parseFloat(document.getElementById('downPayment').value) || 0;
+    const years = parseInt(document.getElementById('loanTerm').value);
+    const rate = parseFloat(document.getElementById('mortRate').value);
+    const taxYr = parseFloat(document.getElementById('propTax').value) || 0;
+    const insYr = parseFloat(document.getElementById('homeIns').value) || 0;
+
+    if (!price || price <= down || !rate) {
+      alert("Please enter a valid Home Price (greater than Down Payment) and Interest Rate!");
+      return;
+    }
+
+    const P = price - down;
+    const N = years * 12;
+    const R = rate / 12 / 100;
+
+    const monthlyPI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    const monthlyTI = (taxYr + insYr) / 12;
+    const totalMonthly = monthlyPI + monthlyTI;
+    const totalInterest = (monthlyPI * N) - P;
+
+    document.getElementById('totalMonthly').innerText = "$" + Math.round(totalMonthly).toLocaleString('en-US');
+    document.getElementById('piOut').innerText = "$" + Math.round(monthlyPI).toLocaleString('en-US') + "/mo";
+    document.getElementById('tiOut').innerText = "$" + Math.round(monthlyTI).toLocaleString('en-US') + "/mo";
+    document.getElementById('loanPrincipalOut').innerText = "$" + Math.round(P).toLocaleString('en-US');
+    document.getElementById('totalIntOut').innerText = "$" + Math.round(totalInterest).toLocaleString('en-US');
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

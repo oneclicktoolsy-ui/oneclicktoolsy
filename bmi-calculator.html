@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator & Healthy Weight Range Checker - OneClickToolsy</title>
+  <meta name="description" content="Calculate your Body Mass Index (BMI) in cm/kg or feet/inches/lbs and check your healthy ideal weight range instantly for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .tab-btn { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; font-weight: 700; cursor: pointer; color: #334155; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
+    input { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; text-align: center; }
+    .bmi-score { font-size: 2.3rem; font-weight: 800; color: #15803d; margin-bottom: 0.2rem; }
+    .bmi-badge { display: inline-block; padding: 0.35rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem; }
+    .ideal-box { background: #fff; padding: 0.9rem; border-radius: 10px; border: 1px solid #dcfce7; font-size: 0.95rem; color: #1e293b; font-weight: 600; }
+    .scale-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+    .scale-table th, .scale-table td { border: 1px solid #e2e8f0; padding: 0.65rem; text-align: left; }
+    .scale-table th { background: #f8fafc; color: #1e293b; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>⚖️ BMI Calculator & Healthy Weight Checker</h1>
+    <p class="subtitle">Calculate your Body Mass Index (BMI) and discover your ideal healthy weight range for your height.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabMetric" onclick="setUnit('metric')">📏 Metric (cm / kg)</button>
+      <button class="tab-btn" id="tabImperial" onclick="setUnit('imperial')">🇺🇸 Imperial (ft + in / lbs)</button>
+    </div>
+
+    <!-- Metric Inputs -->
+    <div id="metricBox">
+      <div class="grid">
+        <div>
+          <label>Height (cm)</label>
+          <input type="number" id="heightCm" value="172" min="50" max="260" />
+        </div>
+        <div>
+          <label>Weight (kg)</label>
+          <input type="number" id="weightKg" value="68" min="10" max="400" step="0.1" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Imperial Inputs -->
+    <div id="imperialBox" style="display:none;">
+      <div class="grid">
+        <div>
+          <label>Height (Feet & Inches)</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="number" id="heightFt" value="5" min="1" max="8" placeholder="Feet" />
+            <input type="number" id="heightIn" value="8" min="0" max="11" placeholder="Inches" />
+          </div>
+        </div>
+        <div>
+          <label>Weight (lbs)</label>
+          <input type="number" id="weightLbs" value="150" min="20" max="900" step="0.5" />
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateBMI()">⚡ Calculate BMI & Ideal Weight</button>
+
+    <div class="result-box" id="resultBox">
+      <div style="font-size:0.9rem; font-weight:600; color:#475569;">Your Body Mass Index (BMI)</div>
+      <div class="bmi-score" id="bmiValue">0.0</div>
+      <div class="bmi-badge" id="bmiCategory">Normal Weight</div>
+      <div class="ideal-box" id="idealRange"></div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>WHO Standard Adult BMI Categories</h2>
+    <table class="scale-table">
+      <tr><th>BMI Range</th><th>Weight Status</th></tr>
+      <tr><td>Less than 18.5</td><td>Underweight</td></tr>
+      <tr><td>18.5 – 24.9</td><td>Healthy / Normal Weight</td></tr>
+      <tr><td>25.0 – 29.9</td><td>Overweight</td></tr>
+      <tr><td>30.0 or higher</td><td>Obesity</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+
+<script>
+  let unit = 'metric';
+
+  function setUnit(u) {
+    unit = u;
+    document.getElementById('resultBox').style.display = 'none';
+    if (u === 'metric') {
+      document.getElementById('metricBox').style.display = 'block';
+      document.getElementById('imperialBox').style.display = 'none';
+      document.getElementById('tabMetric').classList.add('active');
+      document.getElementById('tabImperial').classList.remove('active');
+    } else {
+      document.getElementById('metricBox').style.display = 'none';
+      document.getElementById('imperialBox').style.display = 'block';
+      document.getElementById('tabImperial').classList.add('active');
+      document.getElementById('tabMetric').classList.remove('active');
+    }
+  }
+
+  function calculateBMI() {
+    let heightMeters = 0;
+    let weightKg = 0;
+
+    if (unit === 'metric') {
+      const cm = parseFloat(document.getElementById('heightCm').value);
+      weightKg = parseFloat(document.getElementById('weightKg').value);
+      if (!cm || !weightKg || cm <= 0 || weightKg <= 0) {
+        alert("Please enter valid Height (cm) and Weight (kg)!");
+        return;
+      }
+      heightMeters = cm / 100;
+    } else {
+      const ft = parseFloat(document.getElementById('heightFt').value) || 0;
+      const inch = parseFloat(document.getElementById('heightIn').value) || 0;
+      const lbs = parseFloat(document.getElementById('weightLbs').value);
+      const totalInches = (ft * 12) + inch;
+      if (totalInches <= 0 || !lbs || lbs <= 0) {
+        alert("Please enter valid Height (feet/inches) and Weight (lbs)!");
+        return;
+      }
+      heightMeters = totalInches * 0.0254;
+      weightKg = lbs * 0.45359237;
+    }
+
+    const bmi = weightKg / (heightMeters * heightMeters);
+    const minKg = (18.5 * heightMeters * heightMeters).toFixed(1);
+    const maxKg = (24.9 * heightMeters * heightMeters).toFixed(1);
+    const minLbs = Math.round(minKg * 2.20462);
+    const maxLbs = Math.round(maxKg * 2.20462);
+
+    const badge = document.getElementById('bmiCategory');
+    const scoreEl = document.getElementById('bmiValue');
+
+    if (bmi < 18.5) {
+      badge.innerText = "Underweight";
+      badge.style.background = "#dbeafe";
+      badge.style.color = "#1e40af";
+      scoreEl.style.color = "#1d4ed8";
+    } else if (bmi < 25) {
+      badge.innerText = "Healthy / Normal Weight";
+      badge.style.background = "#dcfce7";
+      badge.style.color = "#166534";
+      scoreEl.style.color = "#15803d";
+    } else if (bmi < 30) {
+      badge.innerText = "Overweight";
+      badge.style.background = "#fef3c7";
+      badge.style.color = "#92400e";
+      scoreEl.style.color = "#d97706";
+    } else {
+      badge.innerText = "Obese";
+      badge.style.background = "#fee2e2";
+      badge.style.color = "#991b1b";
+      scoreEl.style.color = "#dc2626";
+    }
+
+    scoreEl.innerText = bmi.toFixed(1);
+    document.getElementById('idealRange').innerText = `Healthy Weight Range for Your Height: ${minKg} kg – ${maxKg} kg (${minLbs} – ${maxLbs} lbs)`;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>

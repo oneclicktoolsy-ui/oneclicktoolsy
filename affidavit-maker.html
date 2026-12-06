@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Affidavit Format Generator (Gap Year, Name Change, Address) - OneClickToolsy</title>
+  <meta name="description" content="Generate ready-to-print self-declaration affidavit formats for Gap Year, Name Correction, Address Proof, and Income Declaration online for free." />
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #93c5fd; }
+    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .output-wrap { display: none; margin-top: 1.8rem; }
+    .affidavit-paper { background: #fff; border: 1px solid #94a3b8; padding: 2.2rem; border-radius: 8px; white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 1rem; line-height: 1.75; color: #0f172a; }
+    .action-btns { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-sec { flex: 1; padding: 0.8rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .btn-copy { background: #0f172a; color: #fff; }
+    .btn-print { background: #16a34a; color: #fff; }
+    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
+    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    @media print {
+      body * { visibility: hidden; }
+      #affidavitPaper, #affidavitPaper * { visibility: visible; }
+      #affidavitPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>📜 Online Affidavit Format Generator</h1>
+    <p class="subtitle">Generate standard court/notary affidavit formats for Gap Year, Name Spelling Correction, Address Proof, or Income Declaration.</p>
+
+    <div class="grid">
+      <div>
+        <label>Affidavit Type</label>
+        <select id="affType" onchange="toggleExtra()">
+          <option value="gap">Gap Year Affidavit (College / Exam Admission)</option>
+          <option value="name">Name / Spelling Correction Affidavit</option>
+          <option value="address">Present Address Proof Affidavit</option>
+          <option value="income">Self-Declaration of Annual Income</option>
+        </select>
+      </div>
+      <div>
+        <label>Deponent (Your) Full Name</label>
+        <input type="text" id="fullName" placeholder="e.g. Sumit Kumar" />
+      </div>
+      <div>
+        <label>Father's / Husband's Name</label>
+        <input type="text" id="fatherName" placeholder="e.g. Shri Ramesh Kumar" />
+      </div>
+      <div>
+        <label>Age (Years)</label>
+        <input type="number" id="age" placeholder="e.g. 24" />
+      </div>
+      <div>
+        <label>Permanent Residential Address</label>
+        <input type="text" id="address" placeholder="e.g. Civil Lines, Orai, Dist. Jalaun, UP" />
+      </div>
+      <div id="extraBox">
+        <label id="extraLabel">Gap Period & Reason (e.g. 2024-2026, Exam Prep)</label>
+        <input type="text" id="extraInput" placeholder="e.g. 2024 to 2026 due to competitive exam preparation" />
+      </div>
+      <div>
+        <label>Place / City</label>
+        <input type="text" id="place" placeholder="e.g. Orai" />
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="date" id="affDate" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="generateAffidavit()">⚡ Generate Affidavit Format</button>
+
+    <div class="output-wrap" id="
