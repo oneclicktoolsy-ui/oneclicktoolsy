@@ -30,10 +30,17 @@
     .btn-copy { background: #0f172a; color: #fff; }
     .btn-print { background: #16a34a; color: #fff; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
     .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
     @media print {
       body * { visibility: hidden; }
       #agreementPaper, #agreementPaper * { visibility: visible; }
@@ -65,7 +72,7 @@
       </div>
       <div>
         <label>City & State</label>
-        <input type="text" id="cityState" placeholder="e.g. Orai, Uttar Pradesh" />
+        <input type="text" id="cityState" placeholder="e.g. Lucknow, Uttar Pradesh" />
       </div>
       <div>
         <label>Landlord (Owner) Full Name</label>
@@ -120,15 +127,66 @@
   </div>
 
   <div class="info-section">
-    <h2>How to Use This Rent Agreement Draft?</h2>
+    <h2>How to Use & Execute This Rent Agreement Draft?</h2>
+    <p>A properly drafted rent agreement protects both the landlord and tenant against sudden eviction, deposit disputes, and utility bill disagreements. It is also accepted as valid local address proof for Aadhaar updates, bank accounts, gas connections, and GST/shop registrations.</p>
     <ul>
-      <li><strong>Stamp Paper Execution:</strong> Print this generated text on a ₹100 Non-Judicial e-Stamp paper (or attach as annexure) and get it notarized with signatures of Landlord, Tenant, and two witnesses.</li>
-      <li><strong>Why 11 Months?</strong> Under the Indian Registration Act, 1908, lease agreements under 12 months do not require mandatory sub-registrar registration, saving time and registration fees.</li>
+      <li><strong>Step 1:</strong> Select whether the property is a Residential House/Flat or Commercial Shop/Office, and fill in accurate names, father's names, address, monthly rent, and security deposit.</li>
+      <li><strong>Step 2:</strong> Click <strong>Generate Rent Agreement Draft</strong> to review the formatted legal clauses.</li>
+      <li><strong>Step 3:</strong> Print the draft on a ₹100 Non-Judicial e-Stamp paper (or attach it as an annexure), sign across every page along with two witnesses, and get it notarized by a local Notary Public.</li>
     </ul>
+
+    <h2>Key Elements of a Valid 11-Month Rent Agreement</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Clause / Element</th>
+          <th>Standard Practice in India</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tenancy Duration</td>
+          <td>Fixed 11 months (exempt from mandatory Sub-Registrar registration under Section 17 of the Registration Act, 1908)</td>
+        </tr>
+        <tr>
+          <td>Stamp Paper Value</td>
+          <td>₹100 Non-Judicial e-Stamp paper (varies slightly by state rules)</td>
+        </tr>
+        <tr>
+          <td>Security Deposit</td>
+          <td>Usually 1 to 2 months' rent, refundable upon peaceful handover after adjusting unpaid electricity/water dues</td>
+        </tr>
+        <tr>
+          <td>Notice Period</td>
+          <td>1 to 2 months' prior written notice from either Landlord or Tenant before early termination</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Why are most rent agreements in India made for 11 months instead of 12 months?</strong>
+      <p>Under the Indian Registration Act, 1908, any lease agreement for 12 months or longer must be compulsorily registered at the Sub-Registrar office with heavy stamp duty. Keeping the tenure at 11 months makes notarization quick, affordable, and legally valid.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Can a commercial shop rent agreement be used for GST or trade license registration?</strong>
+      <p>Yes. Selecting "Commercial Shop / Office" formats the usage clause specifically for business purposes, which is widely accepted alongside electricity bills and owner NOC for GST and local municipal registrations.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are personal names and addresses saved on OneClickToolsy?</strong>
+      <p>No. All document formatting happens locally inside your browser. None of the names, addresses, or rent figures you enter are ever transmitted or stored on any server.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
   document.getElementById('startDate').valueAsDate = new Date();
