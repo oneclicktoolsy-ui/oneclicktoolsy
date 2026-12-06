@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oneclicktoolsy.vercel.app/sitemap.xml
