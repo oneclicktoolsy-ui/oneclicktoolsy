@@ -30,10 +30,17 @@
     .btn-copy { background: #0f172a; color: #fff; }
     .btn-print { background: #16a34a; color: #fff; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
     .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
     @media print {
       body * { visibility: hidden; }
       #letterPaper, #letterPaper * { visibility: visible; }
@@ -87,7 +94,7 @@
       </div>
       <div>
         <label>Branch Name & City</label>
-        <input type="text" id="branchName" placeholder="e.g. Main Branch, Orai" />
+        <input type="text" id="branchName" placeholder="e.g. Main Branch, Lucknow" />
       </div>
       <div>
         <label>Mobile Number</label>
@@ -110,4 +117,130 @@
     </div>
   </div>
 
-  <div
+  <div class="info-section">
+    <h2>How to Write & Submit a Formal Bank Application?</h2>
+    <p>Whether you visit SBI, PNB, Bank of Baroda, HDFC, or any rural regional bank in India, branches require a written request letter along with self-attested identity documents for account modifications. OneClickToolsy formats your letter cleanly in both English and Hindi.</p>
+    <ul>
+      <li><strong>Step 1:</strong> Choose your exact request type (Mobile Number Link, KYC Update, ATM Card, Account Closure, or Cheque Book) and select English or Hindi.</li>
+      <li><strong>Step 2:</strong> Enter your full name (as per bank passbook), account number, bank name, branch location, and active mobile number.</li>
+      <li><strong>Step 3:</strong> Click <strong>Generate Bank Application</strong>, then either print it directly on A4 paper or copy the text to handwrite it.</li>
+    </ul>
+
+    <h2>Documents Required for Common Bank Requests</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Request Type</th>
+          <th>Mandatory Documents to Attach</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>KYC Update / Re-KYC</td>
+          <td>Self-attested Aadhaar Card, PAN Card, 1 Passport Photo, Passbook copy</td>
+        </tr>
+        <tr>
+          <td>Mobile Number Link / Change</td>
+          <td>Aadhaar Card copy, Bank Passbook copy, active SIM for OTP verification</td>
+        </tr>
+        <tr>
+          <td>New ATM / Debit Card</td>
+          <td>Bank Passbook copy and Aadhaar Card / Voter ID copy</td>
+        </tr>
+        <tr>
+          <td>Account Closing</td>
+          <td>Original Passbook, unused Cheque Book leaves, ATM Card, and ID proof</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Can I submit a printed bank application instead of handwritten?</strong>
+      <p>Yes. All public and private sector banks accept clean printed A4 letters as long as you sign at the bottom with the exact signature registered in your bank account.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Is my bank account number stored when I generate a letter?</strong>
+      <p>No. Your details stay strictly inside your browser tab and are never sent to or stored on any server. Once you close or refresh the page, all entered data disappears.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are Hindi applications accepted in nationalized banks?</strong>
+      <p>Yes. Under official banking guidelines, applications written in Hindi are accepted across all bank branches in India.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('appDate').valueAsDate = new Date();
+
+  function generateLetter() {
+    const purpose = document.getElementById('purpose').value;
+    const lang = document.getElementById('lang').value;
+    const name = document.getElementById('userName').value.trim() || "[Your Full Name]";
+    const acc = document.getElementById('accNo').value.trim() || "[Account Number]";
+    const bank = document.getElementById('bankName').value.trim() || "[Bank Name]";
+    const branch = document.getElementById('branchName').value.trim() || "[Branch Name & City]";
+    const mobile = document.getElementById('mobileNo').value.trim() || "[Mobile Number]";
+    const rawDate = document.getElementById('appDate').value;
+    const dateStr = rawDate ? rawDate.split('-').reverse().join('/') : "[Date]";
+
+    let letter = "";
+
+    if (lang === "en") {
+      const subjects = {
+        mobile: "Application for Linking / Changing Mobile Number in Bank Account",
+        kyc: "Application for Updating KYC Details in Bank Account",
+        atm: "Application for Issuance of New ATM / Debit Card",
+        close: "Application for Permanent Closure of Bank Account",
+        cheque: "Application for Issuance of New Cheque Book"
+      };
+      const bodies = {
+        mobile: `I would like to state that I hold a savings account in your branch with Account Number ${acc}. Currently, my mobile number is not updated/active in your bank records, due to which I am unable to receive SMS alerts and OTP services.\n\nTherefore, I kindly request you to link/update my mobile number ${mobile} with my bank account at the earliest. I am attaching a self-attested copy of my Aadhaar Card and Bank Passbook for verification.`,
+        kyc: `I am maintaining a savings account in your esteemed branch bearing Account Number ${acc}. As per banking guidelines, I wish to update my Know Your Customer (KYC) details in my account records.\n\nI have enclosed self-attested copies of my Aadhaar Card, PAN Card, and a recent passport-size photograph along with this application. Kindly update my KYC details so that my account continues to operate smoothly.`,
+        atm: `I am an account holder in your branch with Account Number ${acc}. I currently do not have an active ATM/Debit card linked to this account and require one for routine cash withdrawals and digital transactions.\n\nKindly issue a new ATM/Debit Card to my registered address at your earliest convenience. Copies of my passbook and ID proof are attached herewith.`,
+        close: `I hold a savings account in your branch bearing Account Number ${acc}. Due to personal reasons, I am no longer able to operate this account and wish to close it permanently.\n\nI am surrendering my original passbook, unused cheque leaves, and ATM card along with this application. Kindly close my account and transfer the remaining balance to me.`,
+        cheque: `I maintain a savings account in your branch with Account Number ${acc}. I require a new cheque book for my personal and financial transactions.\n\nTherefore, I kindly request you to issue a new cheque book to my registered communication address. I have attached a copy of my passbook for your reference.`
+      };
+
+      letter = `To,\nThe Branch Manager,\n${bank},\n${branch}\n\nDate: ${dateStr}\n\nSubject: ${subjects[purpose]}\n\nRespected Sir/Madam,\n\n${bodies[purpose]}\n\nThanking you.\n\nYours faithfully,\n\n_______________________\nSignature\nName: ${name}\nAccount No.: ${acc}\nMobile No.: ${mobile}`;
+    } else {
+      const subjectsHi = {
+        mobile: "बैंक खाते में मोबाइल नंबर लिंक / बदलने के संबंध में प्रार्थना पत्र।",
+        kyc: "बैंक खाते में केवाईसी (KYC) अपडेट कराने के संबंध में प्रार्थना पत्र।",
+        atm: "नया एटीएम / डेबिट कार्ड जारी करने के संबंध में प्रार्थना पत्र।",
+        close: "बैंक खाता स्थायी रूप से बंद कराने के संबंध में प्रार्थना पत्र।",
+        cheque: "नई चेक बुक जारी करने के संबंध में प्रार्थना पत्र।"
+      };
+      const bodiesHi = {
+        mobile: `सविनय निवेदन यह है कि मैं ${name}, आपकी शाखा का एक खाताधारक हूँ, जिसका खाता संख्या ${acc} है। मेरे बैंक खाते में मेरा वर्तमान मोबाइल नंबर लिंक/अपडेट नहीं है, जिसके कारण मुझे बैंक से संबंधित एसएमएस (SMS) और ओटीपी प्राप्त नहीं हो पा रहे हैं।\n\nअतः श्रीमान जी से निवेदन है कि मेरे बैंक खाते में मेरा मोबाइल नंबर ${mobile} जल्द से जल्द जोड़ने की कृपा करें। सत्यापन हेतु आधार कार्ड एवं पासबुक की स्व-प्रमाणित छायाप्रति संलग्न है।`,
+        kyc: `सविनय निवेदन यह है कि मेरा आपकी शाखा में एक बचत खाता है, जिसकी खाता संख्या ${acc} है। बैंक नियमों के अनुसार मैं अपने खाते की केवाईसी (KYC) अपडेट कराना चाहता/चाहती हूँ।\n\nइस प्रार्थना पत्र के साथ मैंने अपने आधार कार्ड, पैन कार्ड एवं पासबुक की स्व-प्रमाणित छायाप्रति संलग्न कर दी है। कृपया मेरे खाते की केवाईसी अपडेट करने की कृपा करें।`,
+        atm: `सविनय निवेदन यह है कि मैं ${name}, आपकी शाखा का खाताधारक हूँ (खाता संख्या: ${acc})। मुझे अपने दैनिक लेन-देन हेतु एक नए एटीएम (ATM) / डेबिट कार्ड की आवश्यकता है।\n\nअतः श्रीमान जी से विनम्र अनुरोध है कि मेरे खाते पर नया एटीएम कार्ड जारी करने की कृपा करें। पासबुक और आधार कार्ड की छायाप्रति साथ संलग्न है।`,
+        close: `सविनय निवेदन यह है कि मेरा आपकी शाखा में बचत खाता संख्या ${acc} है। कुछ व्यक्तिगत कारणों से मैं अब इस खाते का संचालन करने में असमर्थ हूँ और इसे स्थायी रूप से बंद कराना चाहता/चाहती हूँ।\n\nमैं अपनी मूल पासबुक एवं एटीएम कार्ड इस पत्र के साथ जमा कर रहा/रही हूँ। कृपया मेरा खाता बंद कर शेष राशि प्रदान करने की कृपा करें।`,
+        cheque: `सविनय निवेदन यह है कि मैं आपकी शाखा का एक खाताधारक हूँ, जिसका खाता संख्या ${acc} है। मुझे अपने आवश्यक लेन-देन के लिए एक नई चेक बुक की आवश्यकता है।\n\nअतः श्रीमान जी से निवेदन है कि मेरे पते पर एक नई चेक बुक जारी करने की कृपा करें। पासबुक की छायाप्रति संलग्न है।`
+      };
+
+      letter = `सेवा में,\nश्रीमान शाखा प्रबंधक महोदय,\n${bank},\n${branch}\n\nदिनांक: ${dateStr}\n\nविषय: ${subjectsHi[purpose]}\n\nमहोदय,\n\n${bodiesHi[purpose]}\n\nसधन्यवाद।\n\nभवदीय,\n\n_______________________\nहस्ताक्षर\nनाम: ${name}\nखाता संख्या: ${acc}\nमोबाइल नंबर: ${mobile}`;
+    }
+
+    document.getElementById('letterPaper').innerText = letter;
+    document.getElementById('outputWrap').style.display = 'block';
+  }
+
+  function copyLetter() {
+    const text = document.getElementById('letterPaper').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert("Application copied to clipboard!");
+    });
+  }
+</script>
+</body>
+</html>
