@@ -30,10 +30,17 @@
     .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
     .stat-card strong { font-size: 1.15rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
     .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -74,15 +81,77 @@
   </div>
 
   <div class="info-section">
+    <h2>How to Use the Sarkari Exam Age Calculator?</h2>
+    <p>Calculating exact age manually with leap years and varying month lengths (28, 30, or 31 days) can easily lead to mistakes while filling out online job forms. OneClickToolsy's Age Calculator gives you 100% accurate results in seconds.</p>
+    <ul>
+      <li><strong>Step 1:</strong> Enter your official Date of Birth (DOB) exactly as printed on your Class 10th High School certificate.</li>
+      <li><strong>Step 2:</strong> Select the <em>Age As On Date</em> (Cutoff Date) mentioned in your exam notification, or leave it as today's date to check your current age.</li>
+      <li><strong>Step 3:</strong> Click <strong>Calculate Exact Age</strong> to see your age broken down into Years, Months, Days, Total Weeks, and Total Days.</li>
+    </ul>
+
+    <h2>Standard Upper Age Relaxation Rules in Central Govt Exams</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Upper Age Relaxation</th>
+          <th>Applicable Exams (General Rule)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>OBC (Non-Creamy Layer)</td>
+          <td>+ 3 Years</td>
+          <td>SSC, UPSC, RRB, IBPS, Central PSU</td>
+        </tr>
+        <tr>
+          <td>SC / ST</td>
+          <td>+ 5 Years</td>
+          <td>SSC, UPSC, RRB, IBPS, Teaching Exams</td>
+        </tr>
+        <tr>
+          <td>PwD (General / EWS)</td>
+          <td>+ 10 Years</td>
+          <td>Central & State Government Posts</td>
+        </tr>
+        <tr>
+          <td>PwD (OBC / SC / ST)</td>
+          <td>+ 13 Years / + 15 Years</td>
+          <td>Central Government Recruitment</td>
+        </tr>
+      </tbody>
+    </table>
+
     <h2>Why Cutoff Date Matters in Sarkari Exams?</h2>
     <ul>
-      <li><strong>Exact Eligibility:</strong> Exams like SSC CGL, UPSC, UP Police, CTET, and Railway calculate age as on a fixed date (e.g., 1st January or 1st July) rather than the form submission date.</li>
-      <li><strong>Age Relaxation Check:</strong> Knowing your exact age in Years, Months, and Days helps verify OBC (3 years), SC/ST (5 years), and PwD relaxation limits accurately.</li>
+      <li><strong>Fixed Reference Dates:</strong> Recruiting bodies like SSC, UPSC, UP Police, CTET, and Railway calculate eligibility as on a fixed cutoff date (typically 1st January, 1st July, or 1st August) rather than the date you submit your form.</li>
+      <li><strong>100% Browser-Based Privacy:</strong> Your Date of Birth is processed locally inside your browser and is never stored or transmitted to any server.</li>
     </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Which document is valid for Date of Birth verification in Indian exams?</strong>
+      <p>Your Matriculation (Class 10th) mark sheet or passing certificate is universally treated as the primary proof of Date of Birth across SSC, UPSC, Railway, and State PSC exams.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Does this calculator account for leap years?</strong>
+      <p>Yes. The calendar logic automatically adjusts for leap years (such as 2020, 2024, 2028) and exact days in each preceding month to ensure zero calculation error.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Can I calculate my age for a future exam cutoff date?</strong>
+      <p>Yes. Simply pick any upcoming cutoff date in the "Age As On Date" field to verify whether you meet the minimum and maximum age criteria before applying.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
   document.getElementById('asOnDate').valueAsDate = new Date();
