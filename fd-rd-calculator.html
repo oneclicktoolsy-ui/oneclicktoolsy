@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FD & RD Maturity Calculator (Bank Fixed & Recurring Deposit) - OneClickToolsy</title>
-  <meta name="description" content="Calculate Fixed Deposit (FD) and Recurring Deposit (RD) maturity amount and total interest earned with quarterly compounding online for free." />
+  <title>Mortgage & Home Loan Payment Calculator - OneClickToolsy</title>
+  <meta name="description" content="Calculate monthly mortgage payment including principal, interest, down payment percentage, and estimated property tax or home insurance." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,27 +18,31 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
-    .tab-btn { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; font-weight: 700; cursor: pointer; color: #334155; font-size: 0.95rem; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
-    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
-    .mat-main { text-align: center; margin-bottom: 1.2rem; }
-    .mat-main span { font-size: 0.92rem; color: #1e40af; font-weight: 600; display: block; }
-    .mat-main strong { font-size: 2.1rem; color: #1e3a8a; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
-    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
-    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
-    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
+    .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .main-banner h2 { font-size: 2.1rem; color: #1e3a8a; margin-top: 0.2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
+    .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
+    .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .s-card strong { font-size: 1.08rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -52,104 +56,158 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🏛️ FD & RD Maturity Calculator</h1>
-    <p class="subtitle">Calculate exact maturity value and total interest earned on Bank Fixed Deposits (FD) and Recurring Deposits (RD).</p>
-
-    <div class="tabs">
-      <button class="tab-btn active" id="tabFd" onclick="switchTab('fd')">💰 Fixed Deposit (FD)</button>
-      <button class="tab-btn" id="tabRd" onclick="switchTab('rd')">🗓️ Recurring Deposit (RD)</button>
-    </div>
+    <h1>🏡 Mortgage & Property Loan Calculator</h1>
+    <p class="subtitle">Calculate monthly home mortgage installments after down payment, plus annual property tax and maintenance estimates.</p>
 
     <div class="grid">
       <div>
-        <label id="depLabel">Total Deposit Amount (₹ / $)</label>
-        <input type="number" id="depAmt" value="100000" min="500" />
+        <label>Property / Home Price (₹ / $)</label>
+        <input type="number" id="homePrice" value="5000000" min="10000" />
+      </div>
+      <div>
+        <label>Down Payment (%)</label>
+        <input type="number" id="downPct" value="20" min="0" max="90" step="1" />
       </div>
       <div>
         <label>Interest Rate (% p.a.)</label>
-        <input type="number" id="intRate" value="7.1" step="0.1" min="0.5" max="25" />
+        <input type="number" id="rate" value="8.5" step="0.1" min="0.5" />
       </div>
       <div>
-        <label>Tenure (Years)</label>
-        <input type="number" id="tenureYrs" value="5" step="0.5" min="0.5" max="30" />
+        <label>Loan Term (Years)</label>
+        <input type="number" id="years" value="20" min="1" max="35" />
+      </div>
+      <div>
+        <label>Annual Property Tax & Insurance (₹ / $)</label>
+        <input type="number" id="annualExtras" value="12000" min="0" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="calcDeposit()">⚡ Calculate Maturity Value</button>
+    <button class="btn-primary" onclick="calcMortgage()">⚡ Calculate Monthly Mortgage</button>
 
     <div class="result-box" id="resultBox">
-      <div class="mat-main">
-        <span>Total Maturity Value</span>
-        <strong id="maturityVal">₹0</strong>
+      <div class="main-banner">
+        <span>Total Monthly Housing Payment</span>
+        <h2 id="totalMonthlyOut">₹0 / mo</h2>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><span>Total Principal Invested</span><strong id="principalOut">₹0</strong></div>
-        <div class="stat-card"><span>Total Interest Earned</span><strong id="interestOut" style="color:#15803d;">₹0</strong></div>
+        <div class="s-card">
+          <small>Down Payment Amount</small>
+          <strong id="downAmtOut">₹0</strong>
+        </div>
+        <div class="s-card">
+          <small>Net Loan Principal</small>
+          <strong id="loanPrincipalOut">₹0</strong>
+        </div>
+        <div class="s-card">
+          <small>Principal & Interest (EMI)</small>
+          <strong id="piOut">₹0 / mo</strong>
+        </div>
+        <div class="s-card">
+          <small>Total Interest Over Tenure</small>
+          <strong id="totalIntOut" style="color:#d97706;">₹0</strong>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How Bank FD & RD Interest Works</h2>
+    <h2>How Does a Mortgage Calculator Work?</h2>
+    <p>Buying a home involves more than just the base property price. Lenders generally require a down payment (usually 10% to 25% of property value) and finance the remaining Loan-to-Value (LTV) ratio over 15 to 30 years.</p>
     <ul>
-      <li><strong>Quarterly Compounding:</strong> Indian banks (SBI, HDFC, ICICI, Post Office) compound FD and RD interest every 3 months (4 times a year), boosting your effective annual yield.</li>
-      <li><strong>Senior Citizen Benefit:</strong> Most banks offer an extra <strong>0.50%</strong> interest rate per annum to senior citizens aged 60 and above.</li>
+      <li><strong>Step 1:</strong> Enter the total market price or builder agreement value of the property.</li>
+      <li><strong>Step 2:</strong> Set your down payment percentage (higher down payment lowers both your monthly EMI and total interest cost).</li>
+      <li><strong>Step 3:</strong> Enter the annual interest rate, loan duration in years, and estimated yearly property tax or home insurance to see your complete monthly outflow.</li>
     </ul>
+
+    <h2>Standard Down Payment & LTV Guidelines</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Property / Loan Bracket</th>
+          <th>Max Bank Funding (LTV)</th>
+          <th>Minimum Down Payment</th>
+          <th>Additional Upfront Costs to Budget</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to ₹30 Lakhs</td>
+          <td>Up to 90%</td>
+          <td>10% of property cost</td>
+          <td>Stamp duty, registration (5%–8%), and processing fee</td>
+        </tr>
+        <tr>
+          <td>₹30 Lakhs – ₹75 Lakhs</td>
+          <td>Up to 80%</td>
+          <td>20% of property cost</td>
+          <td>Legal valuation fee, GST (if under-construction), and insurance</td>
+        </tr>
+        <tr>
+          <td>Above ₹75 Lakhs</td>
+          <td>Up to 75%</td>
+          <td>25% of property cost</td>
+          <td>Society corpus, parking, and interior fit-out reserves</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Should I make a 20% or higher down payment?</strong>
+      <p>Putting down at least 20% reduces your loan principal significantly, improves approval odds, and saves substantial compound interest over a 15- to 20-year mortgage term.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. What is the difference between a Mortgage Calculator and a Loan EMI Calculator?</strong>
+      <p>A standard Loan EMI calculator computes only principal and interest on a fixed loan sum, whereas a Mortgage Calculator accounts for property price, down payment percentage, and recurring property taxes or insurance.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are my property figures stored on OneClickToolsy?</strong>
+      <p>No. All mortgage calculations happen locally inside your browser. None of the property values or financial numbers you enter are saved or transmitted.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
-  let currentType = 'fd';
-
-  function switchTab(t) {
-    currentType = t;
-    document.getElementById('resultBox').style.display = 'none';
-    if (t === 'fd') {
-      document.getElementById('tabFd').classList.add('active');
-      document.getElementById('tabRd').classList.remove('active');
-      document.getElementById('depLabel').innerText = "Total Deposit Amount (₹ / $)";
-      document.getElementById('depAmt').value = 100000;
-    } else {
-      document.getElementById('tabRd').classList.add('active');
-      document.getElementById('tabFd').classList.remove('active');
-      document.getElementById('depLabel').innerText = "Monthly RD Installment (₹ / $)";
-      document.getElementById('depAmt').value = 5000;
-    }
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
   }
 
-  function calcDeposit() {
-    const P = parseFloat(document.getElementById('depAmt').value);
-    const r = parseFloat(document.getElementById('intRate').value) / 100;
-    const t = parseFloat(document.getElementById('tenureYrs').value);
+  function calcMortgage() {
+    const price = parseFloat(document.getElementById('homePrice').value) || 0;
+    const downPct = parseFloat(document.getElementById('downPct').value) || 0;
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseFloat(document.getElementById('years').value) || 0;
+    const annualExtras = parseFloat(document.getElementById('annualExtras').value) || 0;
 
-    if (!P || !r || !t || P <= 0 || t <= 0) {
-      alert("Please enter valid Deposit Amount, Interest Rate, and Tenure!");
+    if (price <= 0 || annualRate <= 0 || years <= 0 || downPct < 0 || downPct >= 100) {
+      alert("Please enter valid property price, down payment %, interest rate, and loan years.");
       return;
     }
 
-    let principal = 0, maturity = 0;
+    const downAmt = price * (downPct / 100);
+    const P = price - downAmt;
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
 
-    if (currentType === 'fd') {
-      principal = P;
-      const n = 4; // quarterly compounding
-      maturity = P * Math.pow(1 + r / n, n * t);
-    } else {
-      const months = Math.round(t * 12);
-      principal = P * months;
-      const n = 4;
-      for (let m = 0; m < months; m++) {
-        const remYears = (months - m) / 12;
-        maturity += P * Math.pow(1 + r / n, n * remYears);
-      }
-    }
+    const monthlyPI = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const monthlyExtras = annualExtras / 12;
+    const totalMonthly = monthlyPI + monthlyExtras;
+    const totalInterest = (monthlyPI * n) - P;
 
-    const interest = maturity - principal;
-
-    document.getElementById('maturityVal').innerText = "₹" + Math.round(maturity).toLocaleString('en-IN');
-    document.getElementById('principalOut').innerText = "₹" + Math.round(principal).toLocaleString('en-IN');
-    document.getElementById('interestOut').innerText = "₹" + Math.round(interest).toLocaleString('en-IN');
+    document.getElementById('totalMonthlyOut').innerText = fmt(totalMonthly) + ' / mo';
+    document.getElementById('downAmtOut').innerText = fmt(downAmt);
+    document.getElementById('loanPrincipalOut').innerText = fmt(P);
+    document.getElementById('piOut').innerText = fmt(monthlyPI) + ' / mo';
+    document.getElementById('totalIntOut').innerText = fmt(totalInterest);
     document.getElementById('resultBox').style.display = 'block';
   }
 </script>
