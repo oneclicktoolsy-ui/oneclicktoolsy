@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bank Loan Eligibility Calculator (Home, Car & Personal Loan) - OneClickToolsy</title>
-  <meta name="description" content="Check how much Home Loan, Car Loan, or Personal Loan you are eligible for based on your monthly salary and existing EMIs." />
+  <title>Income Tax Calculator India (Old vs New Tax Regime) - OneClickToolsy</title>
+  <meta name="description" content="Calculate your exact Indian Income Tax liability and compare Old Tax Regime vs New Tax Regime with Standard Deduction, 80C, 80D, and Rebate u/s 87A." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,24 +18,31 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
-    input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
-    .elig-main { text-align: center; margin-bottom: 1.2rem; }
-    .elig-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
-    .elig-main strong { font-size: 2.1rem; color: #15803d; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; text-align: center; }
-    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
-    .stat-card span { display: block; font-size: 0.82rem; color: var(--muted); }
-    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .regime-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.2rem; text-align: center; }
+    .regime-card.winner { border: 2px solid #16a34a; background: #f0fdf4; }
+    .regime-card h3 { font-size: 1rem; color: #334155; margin-bottom: 0.3rem; }
+    .regime-card .tax-amt { font-size: 1.7rem; font-weight: 800; color: #0f172a; margin: 0.3rem 0; }
+    .regime-card small { color: var(--muted); font-size: 0.82rem; display: block; }
+    .verdict-banner { background: #1e3a8a; color: #fff; padding: 0.85rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; font-size: 0.95rem; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -49,110 +56,202 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>✅ Bank Loan Eligibility Calculator</h1>
-    <p class="subtitle">Find out the maximum loan amount a bank can approve based on your net monthly income and existing EMIs.</p>
+    <h1>💼 Income Tax Calculator (India)</h1>
+    <p class="subtitle">Compare your annual income tax liability under the New Tax Regime vs. Old Tax Regime instantly.</p>
 
     <div class="grid">
       <div>
-        <label>Net Monthly Income / Salary (₹)</label>
-        <input type="number" id="monthlyIncome" value="60000" min="5000" />
+        <label>Gross Annual Income (₹)</label>
+        <input type="number" id="grossIncome" value="1200000" min="0" />
       </div>
       <div>
-        <label>Existing Monthly EMIs (₹)</label>
-        <input type="number" id="existingEmi" value="5000" min="0" />
-      </div>
-      <div>
-        <label>Loan Type</label>
-        <select id="loanType" onchange="updateDefaults()">
-          <option value="home">Home Loan (FOIR ~55%)</option>
-          <option value="car">Car Loan (FOIR ~50%)</option>
-          <option value="personal">Personal Loan (FOIR ~50%)</option>
+        <label>Taxpayer Type</label>
+        <select id="taxpayerType">
+          <option value="salaried">Salaried Employee (Standard Deduction Eligible)</option>
+          <option value="self">Self-Employed / Business / Freelancer</option>
         </select>
       </div>
       <div>
-        <label>Interest Rate (% p.a.)</label>
-        <input type="number" id="rate" value="8.5" step="0.1" min="1" />
+        <label>80C Deductions (PPF, ELSS, LIC, PF) (₹)</label>
+        <input type="number" id="ded80C" value="150000" min="0" max="150000" />
       </div>
       <div>
-        <label>Loan Tenure (Years)</label>
-        <input type="number" id="tenureYears" value="20" min="1" max="30" />
+        <label>80D Health Insurance & Other Deductions (₹)</label>
+        <input type="number" id="dedOther" value="25000" min="0" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="checkEligibility()">⚡ Check My Loan Eligibility</button>
+    <button class="btn-primary" onclick="calculateTax()">⚡ Compare Old vs New Tax Regime</button>
 
     <div class="result-box" id="resultBox">
-      <div class="elig-main">
-        <span>Maximum Eligible Loan Amount</span>
-        <strong id="maxLoanAmt">₹0</strong>
+      <div class="compare-grid">
+        <div class="regime-card" id="newCard">
+          <h3>New Tax Regime (Default)</h3>
+          <div class="tax-amt" id="newTaxOut">₹0</div>
+          <small id="newTaxableNote">Taxable Income: ₹0</small>
+        </div>
+        <div class="regime-card" id="oldCard">
+          <h3>Old Tax Regime</h3>
+          <div class="tax-amt" id="oldTaxOut">₹0</div>
+          <small id="oldTaxableNote">Taxable Income: ₹0</small>
+        </div>
       </div>
-      <div class="stats-grid">
-        <div class="stat-card"><span>Max Affordable Monthly EMI</span><strong id="maxEmi">₹0</strong></div>
-        <div class="stat-card"><span>FOIR Limit Applied</span><strong id="foirUsed">55%</strong></div>
-        <div class="stat-card"><span>Total Payable Over Tenure</span><strong id="totalPayable">₹0</strong></div>
-      </div>
+      <div class="verdict-banner" id="verdictText"></div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How Do Banks Calculate Your Loan Eligibility?</h2>
+    <h2>How to Choose Between Old and New Tax Regime?</h2>
+    <p>In India, salaried taxpayers can choose every financial year between the simplified <strong>New Tax Regime</strong> (lower slab rates, ₹75,000 standard deduction, but fewer exemptions) and the <strong>Old Tax Regime</strong> (higher slab rates, but full deductions under Sections 80C, 80D, HRA, and Home Loan Interest).</p>
     <ul>
-      <li><strong>FOIR Rule (Fixed Obligation to Income Ratio):</strong> Banks usually allow 50% to 55% of your net monthly income to go toward all loan EMIs combined.</li>
-      <li><strong>How to Increase Eligibility:</strong> Closing small existing EMIs, choosing a longer tenure, or adding an earning co-applicant (spouse/parent) significantly boosts your approved loan limit.</li>
+      <li><strong>Step 1:</strong> Enter your total annual salary or gross professional income before deductions.</li>
+      <li><strong>Step 2:</strong> Add your annual investments under Section 80C (maximum ₹1,50,000) and medical insurance/HRA/NPS deductions.</li>
+      <li><strong>Step 3:</strong> Click <strong>Compare Old vs New Tax Regime</strong> to view final tax including 4% Health & Education Cess and Section 87A rebate.</li>
     </ul>
+
+    <h2>Income Tax Slab Comparison (New vs. Old Regime)</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Income Slab (₹)</th>
+          <th>New Tax Regime Rate</th>
+          <th>Old Tax Regime Rate (Below 60 Yrs)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to ₹2,50,000</td>
+          <td>Nil</td>
+          <td>Nil</td>
+        </tr>
+        <tr>
+          <td>₹2,50,001 – ₹4,00,000</td>
+          <td>Nil (Up to ₹4L Nil)</td>
+          <td>5%</td>
+        </tr>
+        <tr>
+          <td>₹4,00,001 – ₹5,00,000</td>
+          <td>5%</td>
+          <td>5%</td>
+        </tr>
+        <tr>
+          <td>₹5,00,001 – ₹8,00,000</td>
+          <td>5%</td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td>₹8,00,001 – ₹10,00,000</td>
+          <td>10%</td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td>₹10,00,001 – ₹12,00,000</td>
+          <td>10%</td>
+          <td>30%</td>
+        </tr>
+        <tr>
+          <td>₹12,00,001 – ₹16,00,000</td>
+          <td>15%</td>
+          <td>30%</td>
+        </tr>
+        <tr>
+          <td>Above ₹24,00,000</td>
+          <td>30%</td>
+          <td>30%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Is Standard Deduction available in the New Tax Regime?</strong>
+      <p>Yes. Salaried individuals and pensioners receive a flat Standard Deduction of ₹75,000 under the New Tax Regime and ₹50,000 under the Old Tax Regime.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. What is Section 87A Tax Rebate?</strong>
+      <p>Under Section 87A, resident individuals with taxable income up to ₹12,00,000 in the New Tax Regime (and up to ₹5,00,000 in the Old Tax Regime) get full tax rebate, resulting in zero tax payable.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are my income details stored anywhere?</strong>
+      <p>No. This calculator runs completely inside your browser. None of your salary or investment figures are saved or shared.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
-  function updateDefaults() {
-    const type = document.getElementById('loanType').value;
-    if (type === 'home') {
-      document.getElementById('rate').value = 8.5;
-      document.getElementById('tenureYears').value = 20;
-    } else if (type === 'car') {
-      document.getElementById('rate').value = 9.2;
-      document.getElementById('tenureYears').value = 7;
-    } else {
-      document.getElementById('rate').value = 12.5;
-      document.getElementById('tenureYears').value = 5;
-    }
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
   }
 
-  function checkEligibility() {
-    const income = parseFloat(document.getElementById('monthlyIncome').value);
-    const oldEmi = parseFloat(document.getElementById('existingEmi').value) || 0;
-    const type = document.getElementById('loanType').value;
-    const annualRate = parseFloat(document.getElementById('rate').value);
-    const years = parseFloat(document.getElementById('tenureYears').value);
+  function calcNewTax(taxable) {
+    if (taxable <= 1200000) return 0; // Rebate u/s 87A
+    let tax = 0;
+    if (taxable > 400000) tax += Math.min(taxable - 400000, 400000) * 0.05;
+    if (taxable > 800000) tax += Math.min(taxable - 800000, 400000) * 0.10;
+    if (taxable > 1200000) tax += Math.min(taxable - 1200000, 400000) * 0.15;
+    if (taxable > 1600000) tax += Math.min(taxable - 1600000, 400000) * 0.20;
+    if (taxable > 2000000) tax += Math.min(taxable - 2000000, 400000) * 0.25;
+    if (taxable > 2400000) tax += (taxable - 2400000) * 0.30;
+    // Marginal relief around 12L
+    const excess = taxable - 1200000;
+    if (tax > excess) tax = excess;
+    return tax * 1.04; // 4% cess
+  }
 
-    if (!income || income <= 0 || !annualRate || !years) {
-      alert("Please enter valid Income, Interest Rate, and Tenure!");
-      return;
+  function calcOldTax(taxable) {
+    if (taxable <= 500000) return 0; // Rebate u/s 87A
+    let tax = 0;
+    if (taxable > 250000) tax += Math.min(taxable - 250000, 250000) * 0.05;
+    if (taxable > 500000) tax += Math.min(taxable - 500000, 500000) * 0.20;
+    if (taxable > 1000000) tax += (taxable - 1000000) * 0.30;
+    return tax * 1.04; // 4% cess
+  }
+
+  function calculateTax() {
+    const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+    const isSalaried = document.getElementById('taxpayerType').value === 'salaried';
+    const d80c = Math.min(parseFloat(document.getElementById('ded80C').value) || 0, 150000);
+    const dOther = parseFloat(document.getElementById('dedOther').value) || 0;
+
+    const newStd = isSalaried ? 75000 : 0;
+    const oldStd = isSalaried ? 50000 : 0;
+
+    const newTaxable = Math.max(0, gross - newStd);
+    const oldTaxable = Math.max(0, gross - oldStd - d80c - dOther);
+
+    const newTax = calcNewTax(newTaxable);
+    const oldTax = calcOldTax(oldTaxable);
+
+    document.getElementById('newTaxOut').innerText = fmt(newTax);
+    document.getElementById('newTaxableNote').innerText = `Net Taxable Income: ${fmt(newTaxable)}`;
+    document.getElementById('oldTaxOut').innerText = fmt(oldTax);
+    document.getElementById('oldTaxableNote').innerText = `Net Taxable Income: ${fmt(oldTaxable)}`;
+
+    const newCard = document.getElementById('newCard');
+    const oldCard = document.getElementById('oldCard');
+    newCard.classList.remove('winner');
+    oldCard.classList.remove('winner');
+
+    const diff = Math.abs(Math.round(newTax - oldTax));
+    if (newTax < oldTax) {
+      newCard.classList.add('winner');
+      document.getElementById('verdictText').innerText = `✅ New Tax Regime saves you ${fmt(diff)} compared to the Old Regime.`;
+    } else if (oldTax < newTax) {
+      oldCard.classList.add('winner');
+      document.getElementById('verdictText').innerText = `✅ Old Tax Regime saves you ${fmt(diff)} compared to the New Regime.`;
+    } else {
+      document.getElementById('verdictText').innerText = `⚖️ Both tax regimes result in the exact same tax liability (${fmt(newTax)}).`;
     }
 
-    const foir = type === 'home' ? 0.55 : 0.50;
-    const availableEmi = (income * foir) - oldEmi;
-
-    if (availableEmi <= 500) {
-      document.getElementById('maxLoanAmt').innerText = "₹0 (High Existing EMIs)";
-      document.getElementById('maxEmi').innerText = "₹0";
-      document.getElementById('foirUsed').innerText = Math.round(foir * 100) + "%";
-      document.getElementById('totalPayable').innerText = "₹0";
-      document.getElementById('resultBox').style.display = 'block';
-      return;
-    }
-
-    const N = years * 12;
-    const R = annualRate / 12 / 100;
-    const eligiblePrincipal = availableEmi * ((Math.pow(1 + R, N) - 1) / (R * Math.pow(1 + R, N)));
-    const totalPay = availableEmi * N;
-
-    document.getElementById('maxLoanAmt').innerText = "₹" + Math.round(eligiblePrincipal).toLocaleString('en-IN');
-    document.getElementById('maxEmi').innerText = "₹" + Math.round(availableEmi).toLocaleString('en-IN');
-    document.getElementById('foirUsed').innerText = Math.round(foir * 100) + "%";
-    document.getElementById('totalPayable').innerText = "₹" + Math.round(totalPay).toLocaleString('en-IN');
     document.getElementById('resultBox').style.display = 'block';
   }
 </script>
