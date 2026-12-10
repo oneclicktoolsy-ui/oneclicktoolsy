@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11-Month Rent Agreement Generator (House & Shop) - OneClickToolsy</title>
-  <meta name="description" content="Generate a clean, standard 11-month residential house or commercial shop rent agreement draft online for free. Print or save as PDF in one click." />
+  <title>11-Month Rent Agreement Format Generator (Online & Printable) - OneClickToolsy</title>
+  <meta name="description" content="Generate a ready-to-print 11-month house or shop rent agreement format online with landlord, tenant, monthly rent, security deposit, and notice period clauses." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,17 +18,16 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    input, select { width: 100%; padding: 0.72rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .output-wrap { display: none; margin-top: 1.8rem; }
-    .agreement-paper { background: #fff; border: 1px solid #94a3b8; padding: 2.2rem; border-radius: 8px; white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 0.98rem; line-height: 1.75; color: #0f172a; }
-    .action-btns { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
-    .btn-sec { flex: 1; padding: 0.8rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-    .btn-copy { background: #0f172a; color: #fff; }
-    .btn-print { background: #16a34a; color: #fff; }
+    .output-wrap { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.4rem; }
+    .doc-paper { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.6rem; font-family: 'Georgia', serif; font-size: 0.94rem; white-space: pre-wrap; line-height: 1.65; color: #1e293b; }
+    .action-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .btn-copy { background: #16a34a; color: #fff; border: none; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-print { background: #0f172a; color: #fff; border: none; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -43,8 +42,8 @@
     footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
     @media print {
       body * { visibility: hidden; }
-      #agreementPaper, #agreementPaper * { visibility: visible; }
-      #agreementPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 1rem; }
+      #docPaper, #docPaper * { visibility: visible; }
+      #docPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; }
     }
   </style>
 </head>
@@ -60,57 +59,66 @@
 <div class="container">
   <div class="tool-box">
     <h1>🏠 11-Month Rent Agreement Generator</h1>
-    <p class="subtitle">Generate a standard 11-month residential or shop rent agreement draft ready for ₹100 non-judicial stamp paper.</p>
+    <p class="subtitle">Draft a clear, structured residential or commercial rental agreement format ready to print on stamp paper or save as PDF.</p>
 
     <div class="grid">
       <div>
-        <label>Property Type</label>
+        <label>Property Usage Type</label>
         <select id="propType">
           <option value="Residential House / Flat">Residential House / Flat</option>
           <option value="Commercial Shop / Office">Commercial Shop / Office</option>
         </select>
       </div>
       <div>
-        <label>City & State</label>
+        <label>City & State (Execution Place)</label>
         <input type="text" id="cityState" placeholder="e.g. Lucknow, Uttar Pradesh" />
       </div>
       <div>
-        <label>Landlord (Owner) Full Name</label>
-        <input type="text" id="landlordName" placeholder="e.g. Rajesh Kumar" />
+        <label>Landlord / Owner Full Name</label>
+        <input type="text" id="ownerName" placeholder="e.g. Shri Ramesh Chandra Verma" />
       </div>
       <div>
-        <label>Landlord Father's Name</label>
-        <input type="text" id="landlordFather" placeholder="e.g. Late Shri Ram Prasad" />
+        <label>Landlord Permanent Address</label>
+        <input type="text" id="ownerAddr" placeholder="e.g. House No. 42, Gomti Nagar, Lucknow" />
       </div>
       <div>
-        <label>Tenant (Kirayedar) Full Name</label>
-        <input type="text" id="tenantName" placeholder="e.g. Amit Verma" />
+        <label>Tenant Full Name</label>
+        <input type="text" id="tenantName" placeholder="e.g. Amit Kumar Singh" />
       </div>
       <div>
-        <label>Tenant Father's Name</label>
-        <input type="text" id="tenantFather" placeholder="e.g. Shri Suresh Verma" />
+        <label>Tenant Permanent Address</label>
+        <input type="text" id="tenantAddr" placeholder="e.g. Village Rampur, Dist. Kanpur" />
       </div>
       <div>
         <label>Rented Property Full Address</label>
-        <input type="text" id="propAddress" placeholder="e.g. House No. 12, Station Road" />
+        <input type="text" id="rentedAddr" placeholder="e.g. First Floor, Plot 15, Indiranagar, Lucknow" />
       </div>
       <div>
         <label>Agreement Start Date</label>
         <input type="date" id="startDate" />
       </div>
       <div>
-        <label>Monthly Rent (₹)</label>
-        <input type="number" id="monthlyRent" placeholder="e.g. 6500" />
+        <label>Monthly Rent Amount (₹)</label>
+        <input type="number" id="monthlyRent" value="10000" min="500" />
       </div>
       <div>
-        <label>Security Deposit (₹)</label>
-        <input type="number" id="depositAmt" placeholder="e.g. 10000" />
+        <label>Refundable Security Deposit (₹)</label>
+        <input type="number" id="secDeposit" value="20000" min="0" />
       </div>
       <div>
         <label>Notice Period (Months)</label>
-        <select id="noticePeriod">
-          <option value="1 Month">1 Month</option>
-          <option value="2 Months">2 Months</option>
+        <select id="noticeMonths">
+          <option value="1">1 Month Notice</option>
+          <option value="2">2 Months Notice</option>
+          <option value="3">3 Months Notice</option>
+        </select>
+      </div>
+      <div>
+        <label>Rent Due Date Every Month</label>
+        <select id="dueDay">
+          <option value="5th">On or before 5th of every month</option>
+          <option value="7th" selected>On or before 7th of every month</option>
+          <option value="10th">On or before 10th of every month</option>
         </select>
       </div>
     </div>
@@ -118,63 +126,69 @@
     <button class="btn-primary" onclick="generateAgreement()">⚡ Generate Rent Agreement Draft</button>
 
     <div class="output-wrap" id="outputWrap">
-      <div class="agreement-paper" id="agreementPaper"></div>
-      <div class="action-btns">
-        <button class="btn-sec btn-copy" onclick="copyAgreement()">📋 Copy Draft</button>
-        <button class="btn-sec btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <div class="doc-paper" id="docPaper"></div>
+      <div class="action-row">
+        <button class="btn-copy" onclick="copyAgreement()">📋 Copy Draft Text</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How to Use & Execute This Rent Agreement Draft?</h2>
-    <p>A properly drafted rent agreement protects both the landlord and tenant against sudden eviction, deposit disputes, and utility bill disagreements. It is also accepted as valid local address proof for Aadhaar updates, bank accounts, gas connections, and GST/shop registrations.</p>
+    <h2>How to Execute a Valid 11-Month Rent Agreement in India?</h2>
+    <p>In India, residential and commercial leases are typically drafted for an <strong>11-month period</strong> because under Section 17 of the Indian Registration Act, 1908, leases exceeding 11 months require mandatory sub-registrar registration and higher stamp duty.</p>
     <ul>
-      <li><strong>Step 1:</strong> Select whether the property is a Residential House/Flat or Commercial Shop/Office, and fill in accurate names, father's names, address, monthly rent, and security deposit.</li>
-      <li><strong>Step 2:</strong> Click <strong>Generate Rent Agreement Draft</strong> to review the formatted legal clauses.</li>
-      <li><strong>Step 3:</strong> Print the draft on a ₹100 Non-Judicial e-Stamp paper (or attach it as an annexure), sign across every page along with two witnesses, and get it notarized by a local Notary Public.</li>
+      <li><strong>Step 1:</strong> Fill in Landlord, Tenant, Rented Premises Address, Monthly Rent, and Security Deposit details above.</li>
+      <li><strong>Step 2:</strong> Generate and review the agreement draft carefully.</li>
+      <li><strong>Step 3:</strong> Print the draft onto an e-Stamp paper (typically ₹100 or ₹500 depending on state stamp rules), sign by both parties along with two witnesses, and get it notarized.</li>
     </ul>
 
-    <h2>Key Elements of a Valid 11-Month Rent Agreement</h2>
+    <h2>11-Month Agreement vs. Registered Long-Term Lease</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Stamp paper denominations and online rent registration rules vary by state.</p>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Clause / Element</th>
-          <th>Standard Practice in India</th>
+          <th>Feature</th>
+          <th>11-Month Notarized Agreement</th>
+          <th>Registered Lease (12+ Months)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Tenancy Duration</td>
-          <td>Fixed 11 months (exempt from mandatory Sub-Registrar registration under Section 17 of the Registration Act, 1908)</td>
+          <td>Typical Tenure</td>
+          <td>11 Months (renewable by mutual consent)</td>
+          <td>1 Year to 5+ Years</td>
         </tr>
         <tr>
-          <td>Stamp Paper Value</td>
-          <td>₹100 Non-Judicial e-Stamp paper (varies slightly by state rules)</td>
+          <td>Stamp Duty & Execution</td>
+          <td>Usually ₹100 – ₹500 e-Stamp paper + Notary attestation</td>
+          <td>State-prescribed % of annual rent + Sub-Registrar fee</td>
         </tr>
         <tr>
-          <td>Security Deposit</td>
-          <td>Usually 1 to 2 months' rent, refundable upon peaceful handover after adjusting unpaid electricity/water dues</td>
+          <td>Best Suitable For</td>
+          <td>Residential flats, rooms, PG, and small retail shops</td>
+          <td>Long-term commercial showrooms, banks, and corporate offices</td>
         </tr>
         <tr>
-          <td>Notice Period</td>
-          <td>1 to 2 months' prior written notice from either Landlord or Tenant before early termination</td>
+          <td>HRA & Address Proof Use</td>
+          <td>Widely accepted for HRA tax exemption & basic address updates</td>
+          <td>Required for passport/long-term commercial licensing</td>
         </tr>
       </tbody>
     </table>
 
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
-      <strong>1. Why are most rent agreements in India made for 11 months instead of 12 months?</strong>
-      <p>Under the Indian Registration Act, 1908, any lease agreement for 12 months or longer must be compulsorily registered at the Sub-Registrar office with heavy stamp duty. Keeping the tenure at 11 months makes notarization quick, affordable, and legally valid.</p>
+      <strong>1. Is a rent agreement mandatory for claiming HRA tax exemption?</strong>
+      <p>Yes, salaried employees paying annual rent above ₹1 lakh generally need a valid rent agreement, rent receipts, and the landlord's PAN to claim House Rent Allowance (HRA) exemption.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Can a commercial shop rent agreement be used for GST or trade license registration?</strong>
-      <p>Yes. Selecting "Commercial Shop / Office" formats the usage clause specifically for business purposes, which is widely accepted alongside electricity bills and owner NOC for GST and local municipal registrations.</p>
+      <strong>2. How many witnesses are needed to sign a rent agreement?</strong>
+      <p>Two adult witnesses (one from the landlord's side and one from the tenant's side) should sign with their full names and addresses.</p>
     </div>
     <div class="faq-item">
-      <strong>3. Are personal names and addresses saved on OneClickToolsy?</strong>
-      <p>No. All document formatting happens locally inside your browser. None of the names, addresses, or rent figures you enter are ever transmitted or stored on any server.</p>
+      <strong>3. Are the names and addresses entered here stored anywhere?</strong>
+      <p>No. All text generation happens locally inside your browser tab; none of your personal or property details are transmitted or stored.</p>
     </div>
   </div>
 </div>
@@ -193,64 +207,28 @@
 
   function generateAgreement() {
     const propType = document.getElementById('propType').value;
-    const city = document.getElementById('cityState').value.trim() || "[City, State]";
-    const lName = document.getElementById('landlordName').value.trim() || "[Landlord Name]";
-    const lFather = document.getElementById('landlordFather').value.trim() || "[Landlord Father's Name]";
-    const tName = document.getElementById('tenantName').value.trim() || "[Tenant Name]";
-    const tFather = document.getElementById('tenantFather').value.trim() || "[Tenant Father's Name]";
-    const addr = document.getElementById('propAddress').value.trim() || "[Full Rented Property Address]";
-    const rent = document.getElementById('monthlyRent').value || "[Monthly Rent]";
-    const deposit = document.getElementById('depositAmt').value || "0";
-    const notice = document.getElementById('noticePeriod').value;
+    const cityState = document.getElementById('cityState').value.trim() || '[City, State]';
+    const owner = document.getElementById('ownerName').value.trim() || '[Landlord Full Name]';
+    const ownerAddr = document.getElementById('ownerAddr').value.trim() || '[Landlord Address]';
+    const tenant = document.getElementById('tenantName').value.trim() || '[Tenant Full Name]';
+    const tenantAddr = document.getElementById('tenantAddr').value.trim() || '[Tenant Permanent Address]';
+    const rentedAddr = document.getElementById('rentedAddr').value.trim() || '[Rented Property Address]';
     const rawDate = document.getElementById('startDate').value;
-    const dateStr = rawDate ? rawDate.split('-').reverse().join('/') : new Date().toLocaleDateString('en-GB');
+    const startStr = rawDate ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) : '[Start Date]';
+    const rent = Number(document.getElementById('monthlyRent').value || 0).toLocaleString('en-IN');
+    const deposit = Number(document.getElementById('secDeposit').value || 0).toLocaleString('en-IN');
+    const notice = document.getElementById('noticeMonths').value;
+    const due = document.getElementById('dueDay').value;
 
-    const draft = `RENT AGREEMENT (11 MONTHS)
+    const draft = `RENTAL / LEASE AGREEMENT (11 MONTHS)\n\nThis Rent Agreement is made and executed at ${cityState} on this ${startStr}.\n\nBETWEEN\n\n${owner}, residing at ${ownerAddr} (hereinafter called the "LANDLORD / LESSOR", which expression shall unless repugnant to the context include his/her legal heirs, successors, and assigns) of the FIRST PART.\n\nAND\n\n${tenant}, permanently residing at ${tenantAddr} (hereinafter called the "TENANT / LESSEE", which expression shall unless repugnant to the context include his/her legal heirs and assigns) of the SECOND PART.\n\nWHEREAS the Landlord is the lawful owner and in possession of the premises situated at: ${rentedAddr} (hereinafter referred to as the "DEMISED PREMISES").\n\nNOW THIS AGREEMENT WITNESSETH AS FOLLOWS:\n\n1. TENURE: That the tenancy shall be for a period of 11 (Eleven) months commencing from ${startStr}, exclusively for ${propType} purposes.\n\n2. MONTHLY RENT: That the Tenant shall pay a monthly rent of Rs. ${rent}/- (Rupees ${rent} only) to the Landlord ${due}, excluding electricity, water, and society maintenance charges.\n\n3. SECURITY DEPOSIT: That the Tenant has paid an interest-free refundable security deposit of Rs. ${deposit}/- to the Landlord, which shall be refunded at the time of vacating the premises and handing over peaceful possession, subject to deduction of unpaid utility bills or damages, if any.\n\n4. UTILITIES & MAINTENANCE: That the Tenant shall pay actual electricity and water bills as per meter readings directly to the authorities or Landlord every month.\n\n5. SUB-LETTING & ALTERATIONS: That the Tenant shall not sub-let, assign, or part with possession of the premises to any third party, nor make any structural alterations without prior written consent of the Landlord.\n\n6. NOTICE PERIOD: That either party may terminate this agreement before expiry by giving ${notice} month(s) prior written notice or rent in lieu thereof.\n\n7. PEACEFUL HANDOVER: Upon expiry or termination of this agreement, the Tenant shall hand over peaceful and vacant possession of the premises in good, tenantable condition.\n\nIN WITNESS WHEREOF, both parties have signed this Rent Agreement on the date and place first mentioned above in the presence of the following witnesses:\n\nLANDLORD / LESSOR: ______________________   TENANT / LESSEE: ______________________\nName: ${owner}                              Name: ${tenant}\n\nWITNESS 1:                                  WITNESS 2:\nSignature: ______________________           Signature: ______________________\nName & Address:                             Name & Address:`;
 
-This Rent Agreement is made and executed at ${city} on this ${dateStr}, BETWEEN:
-
-${lName}, S/o ${lFather}, hereinafter called the "LANDLORD / OWNER" (which expression shall mean and include his/her legal heirs, successors, and assigns) of the ONE PART.
-
-AND
-
-${tName}, S/o ${tFather}, hereinafter called the "TENANT" (which expression shall mean and include his/her legal heirs and assigns) of the OTHER PART.
-
-WHEREAS the Landlord is the absolute and lawful owner of the ${propType} situated at ${addr}, and has agreed to let out the said premises to the Tenant on the following mutually agreed terms and conditions:
-
-1. TENANCY PERIOD: The tenancy shall be for a fixed period of 11 (Eleven) Months commencing from ${dateStr}.
-
-2. MONTHLY RENT: The Tenant shall pay a monthly rent of Rs. ${rent}/- (Rupees ${rent} only) on or before the 7th day of every English calendar month in advance.
-
-3. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable security deposit of Rs. ${deposit}/- to the Landlord, which shall be refunded at the time of peaceful vacation of the premises after deducting unpaid bills or damages, if any.
-
-4. ELECTRICITY & WATER CHARGES: The Tenant shall pay electricity and water charges separately as per actual meter reading/bills every month.
-
-5. USAGE & SUB-LETTING: The Tenant shall use the premises strictly for ${propType} purposes only and shall not sub-let, assign, or part with possession of the premises to any third party without written consent of the Landlord.
-
-6. MAINTENANCE: Minor day-to-day repairs shall be borne by the Tenant, while major structural repairs shall be carried out by the Landlord.
-
-7. NOTICE PERIOD: Either party may terminate this agreement before the expiry of 11 months by serving ${notice} prior written notice to the other party.
-
-8. HANDOVER: Upon expiry or termination of this agreement, the Tenant shall peacefully hand over vacant possession of the premises in good condition.
-
-IN WITNESS WHEREOF, both parties have signed this Rent Agreement on the date and place mentioned above in the presence of the following witnesses:
-
-LANDLORD SIGNATURE: ______________________
-Name: ${lName}
-
-TENANT SIGNATURE: ________________________
-Name: ${tName}
-
-WITNESS 1: _______________________________
-WITNESS 2: _______________________________`;
-
-    document.getElementById('agreementPaper').innerText = draft;
+    document.getElementById('docPaper').innerText = draft;
     document.getElementById('outputWrap').style.display = 'block';
   }
 
   function copyAgreement() {
-    navigator.clipboard.writeText(document.getElementById('agreementPaper').innerText);
-    alert("Rent Agreement copied to clipboard!");
+    navigator.clipboard.writeText(document.getElementById('docPaper').innerText);
+    alert("Rent agreement draft copied to clipboard!");
   }
 </script>
 </body>
