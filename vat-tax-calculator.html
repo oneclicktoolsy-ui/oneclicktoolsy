@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Image Compressor (Reduce JPG, PNG & WebP Size) - OneClickToolsy</title>
-  <meta name="description" content="Compress JPG, PNG, and WebP images online without losing visible quality. Reduce photo file size in KB for websites, emails, and forms directly in your browser." />
+  <title>VAT & GST Calculator (Add or Remove Tax Online) - OneClickToolsy</title>
+  <meta name="description" content="Calculate VAT or GST inclusive and exclusive prices instantly. Add tax to net price or extract original base price and tax amount from gross price." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -17,22 +17,20 @@
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .upload-area { border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; margin-bottom: 1.4rem; }
-    .upload-area:hover { background: #dbeafe; }
-    .upload-area input { display: none; }
+    .subtitle { color: var(--muted); margin-bottom: 1.3rem; font-size: 0.95rem; }
+    .presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; padding: 0.42rem 0.85rem; border-radius: 20px; font-size: 0.83rem; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input[type="range"], select { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.8rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.5rem; text-align: center; }
-    .stats-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
-    .stat-card { background: #fff; border: 1px solid #dcfce7; padding: 0.8rem 1.2rem; border-radius: 8px; min-width: 140px; }
-    .stat-card small { display: block; color: var(--muted); font-size: 0.8rem; }
-    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
-    .preview-img { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 1.1rem; }
-    .btn-download { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.98rem; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+    .s-card { background: #fff; padding: 1rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
+    .s-card small { color: var(--muted); font-size: 0.82rem; display: block; margin-bottom: 0.25rem; }
+    .s-card strong { font-size: 1.25rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -58,115 +56,110 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🗜️ Online Image Compressor</h1>
-    <p class="subtitle">Shrink JPG, PNG, and WebP file sizes by up to 80% without noticeable loss in sharpness—100% private in your browser.</p>
+    <h1>🧾 VAT & GST Tax Calculator</h1>
+    <p class="subtitle">Instantly calculate tax-inclusive and tax-exclusive amounts, or extract the base price from a gross bill.</p>
 
-    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" onchange="handleFile(this.files[0])" />
-      <p style="font-weight:700; color:#1e3a8a; font-size:1.05rem;" id="fileLabel">📁 Click here to select an Image (JPG, PNG, or WebP)</p>
-      <small style="color:#64748b;">Supports high-resolution camera & smartphone photos</small>
+    <div class="presets">
+      <button class="preset-btn" onclick="setRate(5)">5% (Essential Goods / UAE VAT)</button>
+      <button class="preset-btn" onclick="setRate(12)">12% (Standard Slab)</button>
+      <button class="preset-btn" onclick="setRate(18)">18% (India Standard GST)</button>
+      <button class="preset-btn" onclick="setRate(20)">20% (UK / EU Standard VAT)</button>
+      <button class="preset-btn" onclick="setRate(28)">28% (Luxury / Auto Slab)</button>
     </div>
 
     <div class="grid">
       <div>
-        <label>Compression Quality: <span id="qVal">75</span>%</label>
-        <input type="range" id="qualityRange" min="15" max="95" value="75" oninput="document.getElementById('qVal').innerText=this.value" />
+        <label>Amount (Net or Gross)</label>
+        <input type="number" id="amount" value="10000" step="0.01" min="0" />
       </div>
       <div>
-        <label>Output Format</label>
-        <select id="outFormat">
-          <option value="image/jpeg">JPG / JPEG (Smallest Size)</option>
-          <option value="image/webp">WebP (Best for Websites)</option>
-          <option value="image/png">PNG (Lossless Container)</option>
-        </select>
+        <label>VAT / GST Rate (%)</label>
+        <input type="number" id="taxRate" value="18" step="0.1" min="0" />
       </div>
       <div>
-        <label>Max Image Width</label>
-        <select id="maxWidth">
-          <option value="0">Keep Original Dimensions</option>
-          <option value="1920">1920px (Full HD)</option>
-          <option value="1280">1280px (Web / Blog Standard)</option>
-          <option value="800">800px (Forms & Documents)</option>
+        <label>Calculation Type</label>
+        <select id="calcMode">
+          <option value="add">Add VAT / GST (Exclusive → Inclusive)</option>
+          <option value="remove">Remove VAT / GST (Inclusive → Exclusive)</option>
         </select>
       </div>
     </div>
 
-    <button class="btn-primary" onclick="compressImage()">⚡ Compress Image Now</button>
+    <button class="btn-primary" onclick="calculateTax()">⚡ Calculate Tax & Total</button>
 
     <div class="result-box" id="resultBox">
-      <div class="stats-row">
-        <div class="stat-card">
-          <small>Original Size</small>
-          <strong id="origSizeOut">0 KB</strong>
+      <div class="stats-grid">
+        <div class="s-card">
+          <small>Net Price (Excl. Tax)</small>
+          <strong id="netOut">0.00</strong>
         </div>
-        <div class="stat-card">
-          <small>Compressed Size</small>
-          <strong id="newSizeOut" style="color:#16a34a;">0 KB</strong>
+        <div class="s-card">
+          <small id="taxLabel">VAT / GST Amount (18%)</small>
+          <strong id="taxOut" style="color:#d97706;">0.00</strong>
         </div>
-        <div class="stat-card">
-          <small>Space Saved</small>
-          <strong id="savedOut" style="color:#2563eb;">0%</strong>
+        <div class="s-card">
+          <small>Gross Total (Incl. Tax)</small>
+          <strong id="grossOut" style="color:#16a34a;">0.00</strong>
         </div>
       </div>
-      <img id="previewImg" class="preview-img" alt="Compressed preview" />
-      <br />
-      <a id="downloadLink" class="btn-download" download="compressed-image.jpg">⬇️ Download Compressed Image</a>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How to Compress an Image Without Losing Quality?</h2>
-    <p>Large unoptimized images slow down website loading speeds, fail email attachment limits, and get rejected on online application portals. Our browser-based image compressor optimizes pixel encoding locally on your device.</p>
+    <h2>How Are VAT and GST Calculated (Add vs. Reverse Tax)?</h2>
+    <p>Whether you are preparing a customer invoice, checking a retail bill, or filing business returns, knowing how to add tax to a base price or reverse-calculate tax from an MRP is essential.</p>
     <ul>
-      <li><strong>Step 1:</strong> Click the upload box and select any JPG, PNG, or WebP photo from your phone or computer.</li>
-      <li><strong>Step 2:</strong> Choose your preferred quality level (70%–80% gives the best balance of crisp clarity and small KB size) and output format.</li>
-      <li><strong>Step 3:</strong> Click <strong>Compress Image Now</strong>, verify the reduced file size, and click <strong>Download Compressed Image</strong>.</li>
+      <li><strong>Adding Tax (Tax-Exclusive to Tax-Inclusive):</strong> <code>Tax Amount = Net Price × (Tax Rate ÷ 100)</code>, and <code>Gross Price = Net Price + Tax Amount</code>.</li>
+      <li><strong>Removing Tax / Reverse Calculation (Tax-Inclusive to Tax-Exclusive):</strong> <code>Net Price = Gross Price ÷ (1 + Tax Rate ÷ 100)</code>, and <code>Tax Amount = Gross Price - Net Price</code>.</li>
+      <li><strong>CGST + SGST Split (India):</strong> For intra-state billing in India, the total GST amount splits equally into Central GST (CGST) and State GST (SGST)—for example, 18% GST equals 9% CGST + 9% SGST.</li>
     </ul>
 
-    <h2>Image Format Comparison Guide</h2>
+    <h2>Standard Global VAT & Indian GST Rate Slabs</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Tax rates vary by product category and country; verify official tax schedules before issuing invoices.</p>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Format</th>
-          <th>Best Used For</th>
-          <th>Compression Type</th>
-          <th>Typical Size Reduction</th>
+          <th>Region / Country</th>
+          <th>Tax System</th>
+          <th>Standard & Reduced Rates</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>JPG / JPEG</td>
-          <td>Photographs, ID cards, government exam uploads, and email attachments</td>
-          <td>Lossy (Adjustable)</td>
-          <td>60% – 85% smaller</td>
+          <td>India</td>
+          <td>GST (Goods & Services Tax)</td>
+          <td>5%, 12%, 18% (Standard), and 28%</td>
         </tr>
         <tr>
-          <td>WebP</td>
-          <td>Websites, blogs, and fast-loading landing pages</td>
-          <td>Modern Lossy & Lossless</td>
-          <td>70% – 90% smaller</td>
+          <td>United Kingdom (UK)</td>
+          <td>VAT (Value Added Tax)</td>
+          <td>20% (Standard), 5% (Reduced), 0% (Zero-rated)</td>
         </tr>
         <tr>
-          <td>PNG</td>
-          <td>Logos, screenshots, text graphics, and transparent backgrounds</td>
-          <td>Lossless</td>
-          <td>20% – 50% smaller (via resizing)</td>
+          <td>European Union (EU)</td>
+          <td>VAT</td>
+          <td>17% – 27% Standard (varies by member state)</td>
+        </tr>
+        <tr>
+          <td>UAE & Saudi Arabia</td>
+          <td>VAT</td>
+          <td>5% (UAE) / 15% (KSA)</td>
         </tr>
       </tbody>
     </table>
 
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
-      <strong>1. Are my photos uploaded to any server during compression?</strong>
-      <p>No. All image resizing and compression happens locally inside your browser using HTML5 Canvas. Your personal photos never leave your device.</p>
+      <strong>1. Why can't I just subtract 18% from a tax-inclusive price?</strong>
+      <p>Because the 18% tax was added on top of the original 100% base price (making the total 118%). Subtracting 18% directly from 118 would over-deduct tax; you must divide by <code>1.18</code> to find the true base price.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Why did a PNG file not shrink much when saved as PNG?</strong>
-      <p>PNG is a lossless format. To reduce a heavy PNG screenshot from MBs to KBs, switch the Output Format dropdown to <strong>JPG</strong> or <strong>WebP</strong>.</p>
+      <strong>2. Can I use this tool for any currency (INR, USD, GBP, EUR, AED)?</strong>
+      <p>Yes. The percentage math works identically for any currency—simply enter your net or gross invoice amount.</p>
     </div>
     <div class="faq-item">
-      <strong>3. Need an exact KB limit (like 20KB or 50KB) for an exam form?</strong>
-      <p>You can also use our dedicated <a href="photo-resizer.html" style="color:#2563eb;">Sarkari Exam Photo & Signature Resizer</a> to target exact KB limits and pixel dimensions.</p>
+      <strong>3. Are my invoice figures stored anywhere?</strong>
+      <p>No. All calculations run locally inside your browser tab; no billing figures are saved or sent to any server.</p>
     </div>
   </div>
 </div>
@@ -181,71 +174,41 @@
 </footer>
 
 <script>
-  let selectedFile = null;
-
-  function handleFile(file) {
-    if (!file) return;
-    selectedFile = file;
-    document.getElementById('fileLabel').innerText = `✅ Selected: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+  function setRate(r) {
+    document.getElementById('taxRate').value = r;
+    calculateTax();
   }
 
-  function formatSize(bytes) {
-    if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
-    return (bytes / 1024).toFixed(1) + ' KB';
+  function fmtNum(n) {
+    return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  function compressImage() {
-    if (!selectedFile) {
-      alert("Please select an image file first.");
+  function calculateTax() {
+    const amt = parseFloat(document.getElementById('amount').value);
+    const rate = parseFloat(document.getElementById('taxRate').value);
+    const mode = document.getElementById('calcMode').value;
+
+    if (isNaN(amt) || isNaN(rate) || amt < 0 || rate < 0) {
+      alert("Please enter valid non-negative numbers for amount and tax rate.");
       return;
     }
 
-    const quality = parseInt(document.getElementById('qualityRange').value, 10) / 100;
-    const format = document.getElementById('outFormat').value;
-    const maxW = parseInt(document.getElementById('maxWidth').value, 10);
+    let net = 0, tax = 0, gross = 0;
+    if (mode === 'add') {
+      net = amt;
+      tax = amt * (rate / 100);
+      gross = net + tax;
+    } else {
+      gross = amt;
+      net = amt / (1 + rate / 100);
+      tax = gross - net;
+    }
 
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      const img = new Image();
-      img.onload = function () {
-        let w = img.width;
-        let h = img.height;
-
-        if (maxW > 0 && w > maxW) {
-          h = Math.round((h * maxW) / w);
-          w = maxW;
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (format === 'image/jpeg') {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-        }
-        ctx.drawImage(img, 0, 0, w, h);
-
-        canvas.toBlob(function (blob) {
-          const url = URL.createObjectURL(blob);
-          const ext = format === 'image/webp' ? 'webp' : (format === 'image/png' ? 'png' : 'jpg');
-
-          document.getElementById('origSizeOut').innerText = formatSize(selectedFile.size);
-          document.getElementById('newSizeOut').innerText = formatSize(blob.size);
-          const saved = Math.max(0, Math.round(((selectedFile.size - blob.size) / selectedFile.size) * 100));
-          document.getElementById('savedOut').innerText = saved + '%';
-
-          document.getElementById('previewImg').src = url;
-          const dl = document.getElementById('downloadLink');
-          dl.href = url;
-          dl.download = 'compressed-oneclicktoolsy.' + ext;
-
-          document.getElementById('resultBox').style.display = 'block';
-        }, format, quality);
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(selectedFile);
+    document.getElementById('taxLabel').innerText = `VAT / GST Amount (${rate}%)`;
+    document.getElementById('netOut').innerText = fmtNum(net);
+    document.getElementById('taxOut').innerText = fmtNum(tax);
+    document.getElementById('grossOut').innerText = fmtNum(gross);
+    document.getElementById('resultBox').style.display = 'block';
   }
 </script>
 </body>
