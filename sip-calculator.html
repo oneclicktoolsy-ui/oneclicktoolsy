@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loan Eligibility Calculator (Home & Personal Loan Limit) - OneClickToolsy</title>
-  <meta name="description" content="Check how much Home Loan or Personal Loan you can get based on your monthly salary, existing EMIs, interest rate, and tenure using bank FOIR rules." />
+  <title>SIP & Mutual Fund Lumpsum Calculator (Wealth & Returns) - OneClickToolsy</title>
+  <meta name="description" content="Calculate mutual fund SIP maturity value, lumpsum returns, invested amount, and estimated wealth gain with power of compounding online for free." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -17,20 +17,29 @@
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.3rem; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+    .tab-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 0.52rem 1.1rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; padding: 0.42rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
     .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
     .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
     .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .main-banner h2 { font-size: 2.1rem; color: #16a34a; margin-top: 0.2rem; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; margin-bottom: 1.1rem; }
     .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
     .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
     .s-card strong { font-size: 1.1rem; color: #0f172a; }
+    .bar-wrap { height: 12px; background: #16a34a; border-radius: 99px; overflow: hidden; display: flex; }
+    .bar-invested { background: #2563eb; height: 100%; transition: width 0.3s ease; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.82rem; margin-top: 0.45rem; color: #334155; font-weight: 600; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -56,115 +65,125 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🏦 Loan Eligibility Calculator</h1>
-    <p class="subtitle">Estimate the maximum Home Loan or Personal Loan amount banks typically approve based on your monthly income and existing EMIs.</p>
+    <h1>📈 SIP & Lumpsum Mutual Fund Calculator</h1>
+    <p class="subtitle">Estimate your future mutual fund wealth, total invested capital, and compounding gains for monthly SIP or one-time lumpsum investments.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabSip" onclick="switchMode('sip')">📅 Monthly SIP</button>
+      <button class="tab-btn" id="tabLump" onclick="switchMode('lump')">💰 One-Time Lumpsum</button>
+    </div>
+
+    <div class="presets" id="sipPresets">
+      <button class="preset-btn" onclick="applyPreset(2000, 12, 10)">Starter SIP (₹2,000/mo @ 12%)</button>
+      <button class="preset-btn" onclick="applyPreset(5000, 12, 15)">Wealth Builder (₹5,000/mo @ 12%)</button>
+      <button class="preset-btn" onclick="applyPreset(10000, 13, 20)">Crorepati Goal (₹10,000/mo @ 13%)</button>
+    </div>
 
     <div class="grid">
       <div>
-        <label>Net Monthly Income (₹)</label>
-        <input type="number" id="monthlyIncome" value="60000" min="5000" />
+        <label id="amtLabel">Monthly SIP Investment (₹)</label>
+        <input type="number" id="investAmt" value="5000" min="100" />
       </div>
       <div>
-        <label>Existing Monthly EMIs (₹)</label>
-        <input type="number" id="existingEmi" value="5000" min="0" />
+        <label>Expected Annual Return (% p.a.)</label>
+        <input type="number" id="returnRate" value="12" step="0.5" min="1" max="40" />
       </div>
       <div>
-        <label>Loan Type / FOIR Limit</label>
-        <select id="loanCategory" onchange="updateDefaultRate()">
-          <option value="home">Home Loan (Up to 55% FOIR @ ~8.5%)</option>
-          <option value="personal">Personal Loan (Up to 50% FOIR @ ~12%)</option>
-          <option value="car">Car Loan (Up to 50% FOIR @ ~9.2%)</option>
-        </select>
-      </div>
-      <div>
-        <label>Interest Rate (% p.a.)</label>
-        <input type="number" id="rate" value="8.5" step="0.1" min="1" />
-      </div>
-      <div>
-        <label>Desired Tenure (Years)</label>
-        <input type="number" id="tenureYears" value="20" min="1" max="30" />
+        <label>Investment Time Period (Years)</label>
+        <input type="number" id="years" value="15" min="1" max="50" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="checkEligibility()">⚡ Check Maximum Loan Eligibility</button>
+    <button class="btn-primary" onclick="calculateSIP()">⚡ Calculate Future Wealth</button>
 
     <div class="result-box" id="resultBox">
       <div class="main-banner">
-        <span>Estimated Maximum Loan Amount</span>
-        <h2 id="maxLoanOut">₹0</h2>
+        <span>Estimated Maturity Value</span>
+        <h2 id="totalWealthOut">₹0</h2>
       </div>
       <div class="stats-grid">
         <div class="s-card">
-          <small>Max Allowed Monthly EMI</small>
-          <strong id="maxEmiOut">₹0</strong>
+          <small>Total Amount Invested</small>
+          <strong id="investedOut">₹0</strong>
         </div>
         <div class="s-card">
-          <small>FOIR Ratio Applied</small>
-          <strong id="foirOut">55%</strong>
+          <small>Est. Wealth Gain (Returns)</small>
+          <strong id="gainOut" style="color:#16a34a;">₹0</strong>
         </div>
         <div class="s-card">
-          <small>Existing EMI Deducted</small>
-          <strong id="oldEmiOut" style="color:#d97706;">₹0</strong>
+          <small>Wealth Multiplier</small>
+          <strong id="multOut" style="color:#1e3a8a;">1.0x</strong>
         </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-invested" id="invBar" style="width:40%;"></div>
+      </div>
+      <div class="bar-legend">
+        <span id="invLegend">🔵 Invested: 40%</span>
+        <span id="gainLegend">🟢 Est. Returns: 60%</span>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How Do Banks Calculate Loan Eligibility (FOIR Rule)?</h2>
-    <p>Banks and housing finance companies evaluate your repayment capacity using the <strong>Fixed Obligation to Income Ratio (FOIR)</strong>. Typically, lenders allow 50% to 55% of your net monthly take-home income to go toward all combined loan EMIs.</p>
+    <h2>How Does a Systematic Investment Plan (SIP) Build Wealth?</h2>
+    <p>A Systematic Investment Plan (SIP) lets you invest a fixed amount regularly (usually every month) into a mutual fund scheme. Over long horizons, two forces accelerate your corpus: <strong>Rupee Cost Averaging</strong> (buying more units when markets dip) and the <strong>Power of Compounding</strong> (earning returns on past returns).</p>
     <ul>
-      <li><strong>Step 1:</strong> Enter your net monthly in-hand salary or average monthly business income.</li>
-      <li><strong>Step 2:</strong> Enter any ongoing EMIs (such as an existing bike, car, credit card EMI, or personal loan).</li>
-      <li><strong>Step 3:</strong> Select the loan type, expected interest rate, and tenure to see your maximum eligible principal amount.</li>
+      <li><strong>Monthly SIP Formula:</strong> <code>FV = P × [((1 + i)^n - 1) / i] × (1 + i)</code>, where <strong>P</strong> is monthly SIP amount, <strong>i</strong> is monthly rate of return (Annual Rate ÷ 12 ÷ 100), and <strong>n</strong> is total months.</li>
+      <li><strong>Lumpsum Formula:</strong> <code>FV = P × (1 + r)^t</code>, where <strong>P</strong> is one-time investment, <strong>r</strong> is annual return rate, and <strong>t</strong> is investment years.</li>
     </ul>
 
-    <h2>Approximate Home Loan Eligibility by Monthly Salary</h2>
-    <p style="font-size:0.86rem; color:#64748b;">*Illustrative estimates assuming zero existing EMIs, 8.5% p.a. interest rate, 20-year tenure, and 50%–55% FOIR.</p>
+    <h2>Historical Return Expectations by Mutual Fund Category</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Mutual fund investments are subject to market risks; historical ranges below are for educational planning only.</p>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Net Monthly Income</th>
-          <th>Max Comfortable EMI</th>
-          <th>Approx. Home Loan Eligibility (20 Yrs)</th>
+          <th>Fund Category</th>
+          <th>Typical Long-Term Return Range</th>
+          <th>Ideal Investment Horizon</th>
+          <th>Risk Profile</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>₹30,000 / month</td>
-          <td>₹15,000 – ₹16,500</td>
-          <td>~₹17.2 Lakhs – ₹19.0 Lakhs</td>
+          <td>Nifty 50 / Large-Cap Index Funds</td>
+          <td>11% – 13% p.a.</td>
+          <td>7+ Years</td>
+          <td>Moderate-High</td>
         </tr>
         <tr>
-          <td>₹50,000 / month</td>
-          <td>₹25,000 – ₹27,500</td>
-          <td>~₹28.8 Lakhs – ₹31.6 Lakhs</td>
+          <td>Flexi-Cap / Mid-Cap Equity Funds</td>
+          <td>12% – 15% p.a.</td>
+          <td>10+ Years</td>
+          <td>High</td>
         </tr>
         <tr>
-          <td>₹80,000 / month</td>
-          <td>₹40,000 – ₹44,000</td>
-          <td>~₹46.0 Lakhs – ₹50.7 Lakhs</td>
+          <td>Hybrid / Balanced Advantage Funds</td>
+          <td>9% – 11% p.a.</td>
+          <td>3 – 5 Years</td>
+          <td>Moderate</td>
         </tr>
         <tr>
-          <td>₹1,20,000 / month</td>
-          <td>₹60,000 – ₹66,000</td>
-          <td>~₹69.1 Lakhs – ₹76.0 Lakhs</td>
+          <td>Liquid / Short-Term Debt Funds</td>
+          <td>6% – 7.5% p.a.</td>
+          <td>6 Months – 3 Years</td>
+          <td>Low-Moderate</td>
         </tr>
       </tbody>
     </table>
 
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
-      <strong>1. How can I increase my home loan eligibility?</strong>
-      <p>You can boost your eligible loan amount by adding an earning co-applicant (spouse or parent), closing small existing personal loans before applying, opting for a longer tenure (up to 25–30 years), and maintaining a CIBIL score above 750.</p>
+      <strong>1. Can I start a SIP with ₹500 or ₹1,000 per month?</strong>
+      <p>Yes. Most mutual fund houses in India allow investors to start an online SIP with as little as ₹500 per month and increase the amount anytime as income grows.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Does CIBIL score affect loan eligibility?</strong>
-      <p>Yes. Most banks require a credit score of 700–750+ for quick approval and lower interest rates. A low credit score can reduce your sanctioned amount or increase the interest rate.</p>
+      <strong>2. Why does staying invested for 15–20 years make such a huge difference?</strong>
+      <p>Because compounding grows exponentially in later years. For example, ₹5,000/month at 12% grows to ~₹11.6 Lakhs in 10 years, ~₹25.2 Lakhs in 15 years, and ~₹49.9 Lakhs in 20 years.</p>
     </div>
     <div class="faq-item">
-      <strong>3. Is my salary or EMI information stored anywhere?</strong>
-      <p>No. Every calculation runs locally inside your browser tab. None of your financial inputs are stored or transmitted to any server.</p>
+      <strong>3. Are my investment details saved on OneClickToolsy?</strong>
+      <p>No. Every calculation runs locally inside your browser tab; none of your financial numbers are stored or transmitted anywhere.</p>
     </div>
   </div>
 </div>
@@ -179,50 +198,64 @@
 </footer>
 
 <script>
-  function updateDefaultRate() {
-    const cat = document.getElementById('loanCategory').value;
-    if (cat === 'home') {
-      document.getElementById('rate').value = '8.5';
-      document.getElementById('tenureYears').value = '20';
-    } else if (cat === 'personal') {
-      document.getElementById('rate').value = '12.0';
-      document.getElementById('tenureYears').value = '5';
-    } else {
-      document.getElementById('rate').value = '9.2';
-      document.getElementById('tenureYears').value = '7';
-    }
+  let mode = 'sip';
+
+  function switchMode(m) {
+    mode = m;
+    document.getElementById('tabSip').classList.toggle('active', m === 'sip');
+    document.getElementById('tabLump').classList.toggle('active', m === 'lump');
+    document.getElementById('amtLabel').innerText = m === 'sip' ? 'Monthly SIP Investment (₹)' : 'One-Time Lumpsum Investment (₹)';
+    document.getElementById('investAmt').value = m === 'sip' ? 5000 : 100000;
+    document.getElementById('sipPresets').style.display = m === 'sip' ? 'flex' : 'none';
+    document.getElementById('resultBox').style.display = 'none';
+  }
+
+  function applyPreset(amt, rate, yrs) {
+    document.getElementById('investAmt').value = amt;
+    document.getElementById('returnRate').value = rate;
+    document.getElementById('years').value = yrs;
+    calculateSIP();
   }
 
   function fmt(n) {
     return '₹' + Math.round(n).toLocaleString('en-IN');
   }
 
-  function checkEligibility() {
-    const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
-    const existing = parseFloat(document.getElementById('existingEmi').value) || 0;
-    const cat = document.getElementById('loanCategory').value;
-    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
-    const years = parseFloat(document.getElementById('tenureYears').value) || 0;
+  function calculateSIP() {
+    const P = parseFloat(document.getElementById('investAmt').value);
+    const annualRate = parseFloat(document.getElementById('returnRate').value);
+    const yrs = parseFloat(document.getElementById('years').value);
 
-    if (income <= 0 || annualRate <= 0 || years <= 0) {
-      alert("Please enter valid positive values for income, interest rate, and tenure.");
+    if (!P || !annualRate || !yrs || P <= 0 || annualRate <= 0 || yrs <= 0) {
+      alert("Please enter valid positive numbers for investment, return rate, and time period.");
       return;
     }
 
-    const foir = cat === 'home' ? 0.55 : 0.50;
-    const maxTotalEmi = income * foir;
-    const availableEmi = Math.max(0, maxTotalEmi - existing);
+    let invested = 0;
+    let totalValue = 0;
 
-    const r = annualRate / 12 / 100;
-    const n = years * 12;
-    const maxLoan = availableEmi > 0
-      ? availableEmi * ((Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n)))
-      : 0;
+    if (mode === 'sip') {
+      const n = yrs * 12;
+      const i = annualRate / 12 / 100;
+      invested = P * n;
+      totalValue = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    } else {
+      invested = P;
+      totalValue = P * Math.pow(1 + (annualRate / 100), yrs);
+    }
 
-    document.getElementById('maxLoanOut').innerText = fmt(maxLoan);
-    document.getElementById('maxEmiOut').innerText = fmt(availableEmi) + ' / mo';
-    document.getElementById('foirOut').innerText = Math.round(foir * 100) + '%';
-    document.getElementById('oldEmiOut').innerText = fmt(existing) + ' / mo';
+    const gain = Math.max(0, totalValue - invested);
+    const mult = (totalValue / invested).toFixed(2) + 'x';
+    const invPct = Math.round((invested / totalValue) * 100);
+    const gainPct = 100 - invPct;
+
+    document.getElementById('totalWealthOut').innerText = fmt(totalValue);
+    document.getElementById('investedOut').innerText = fmt(invested);
+    document.getElementById('gainOut').innerText = fmt(gain);
+    document.getElementById('multOut').innerText = mult;
+    document.getElementById('invBar').style.width = invPct + '%';
+    document.getElementById('invLegend').innerText = `🔵 Invested: ${invPct}%`;
+    document.getElementById('gainLegend').innerText = `🟢 Est. Returns: ${gainPct}%`;
     document.getElementById('resultBox').style.display = 'block';
   }
 </script>
