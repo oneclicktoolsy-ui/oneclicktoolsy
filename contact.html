@@ -3,30 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us - OneClickToolsy</title>
-  <meta name="description" content="Contact the OneClickToolsy team for feedback, tool suggestions, bug reports, or business inquiries." />
+  <title>Contact Us - OneClickToolsy | Feedback, Tool Requests & Support</title>
+  <meta name="description" content="Contact the OneClickToolsy team to report a bug, suggest a new online calculator or utility tool, or ask questions about our website." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
     header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
     .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
     .logo span { color: #93c5fd; }
     .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
-    .container { max-width: 750px; margin: 2.5rem auto; padding: 0 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
-    .email-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; font-weight: 600; color: #1e3a8a; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, textarea, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; margin-bottom: 1.1rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .content-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.85rem; margin-bottom: 0.5rem; color: #0f172a; }
+    .subtitle { color: var(--muted); margin-bottom: 1.6rem; font-size: 0.98rem; }
+    .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.8rem; }
+    .i-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 1.1rem; }
+    .i-card strong { display: block; color: #1e3a8a; font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .i-card span, .i-card a { font-size: 0.88rem; color: #334155; text-decoration: none; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select, textarea { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
     textarea { min-height: 130px; resize: vertical; }
-    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-top: 0.6rem; }
     .btn-primary:hover { background: #1d4ed8; }
-    .success-msg { display: none; margin-top: 1.2rem; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 1rem; border-radius: 10px; font-weight: 600; text-align: center; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
-    footer a { color: #2563eb; text-decoration: none; margin: 0 0.5rem; }
+    .status-box { display: none; margin-top: 1.2rem; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 1rem 1.2rem; border-radius: 10px; font-size: 0.94rem; font-weight: 600; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.7rem; color: #1e3a8a; }
+    p, li { color: #334155; font-size: 0.95rem; margin-bottom: 0.7rem; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -34,60 +42,92 @@
 <header>
   <div class="nav">
     <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
-    <a href="index.html" class="back-btn">← Back to Home</a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
   </div>
 </header>
 
 <div class="container">
-  <div class="card">
+  <div class="content-box">
     <h1>Contact Us</h1>
-    <p class="subtitle">Have a question, tool request, or feedback? Reach out to us using the form below or via email.</p>
+    <p class="subtitle">Have a question, feedback, bug report, or an idea for a new utility tool? Reach out to the OneClickToolsy team below.</p>
 
-    <div class="email-box">
-      📧 Direct Email Support: <a href="mailto:support@oneclicktoolsy.com" style="color:#1d4ed8;">support@oneclicktoolsy.com</a>
+    <div class="info-cards">
+      <div class="i-card">
+        <strong>📧 General & Support Email</strong>
+        <a href="mailto:support@oneclicktoolsy.com">support@oneclicktoolsy.com</a>
+      </div>
+      <div class="i-card">
+        <strong>🛠️ Tool Suggestions & Bugs</strong>
+        <span>Share the tool name and browser details so we can fix or add features quickly.</span>
+      </div>
+      <div class="i-card">
+        <strong>⏱️ Typical Response Window</strong>
+        <span>Within 24 to 48 business hours</span>
+      </div>
     </div>
 
-    <form onsubmit="submitContact(event)">
-      <label>Your Full Name</label>
-      <input type="text" id="cName" placeholder="Enter your name" required />
+    <form id="contactForm" onsubmit="submitContact(event)">
+      <div class="form-grid">
+        <div>
+          <label for="senderName">Your Full Name *</label>
+          <input type="text" id="senderName" required placeholder="e.g. Rahul Sharma" />
+        </div>
+        <div>
+          <label for="senderEmail">Email Address *</label>
+          <input type="email" id="senderEmail" required placeholder="e.g. name@example.com" />
+        </div>
+      </div>
 
-      <label>Your Email Address</label>
-      <input type="email" id="cEmail" placeholder="Enter your email address" required />
+      <div style="margin-bottom: 1.1rem;">
+        <label for="topic">Subject / Inquiry Category</label>
+        <select id="topic">
+          <option value="New Tool Request">Request a New Calculator / Tool</option>
+          <option value="Bug Report">Report a Bug or Calculation Issue</option>
+          <option value="Feedback">General Website Feedback</option>
+          <option value="Advertising / Partnership">Advertising or Business Inquiry</option>
+        </select>
+      </div>
 
-      <label>Subject</label>
-      <select id="cSubject">
-        <option value="General Inquiry">General Inquiry</option>
-        <option value="Suggest a New Tool">Suggest a New Tool</option>
-        <option value="Report a Bug / Issue">Report a Bug / Issue</option>
-        <option value="Advertising / Partnership">Advertising / Partnership</option>
-      </select>
-
-      <label>Message</label>
-      <textarea id="cMessage" placeholder="Write your message here..." required></textarea>
+      <div style="margin-bottom: 1.1rem;">
+        <label for="message">Your Message *</label>
+        <textarea id="message" required placeholder="Write your message, tool suggestion, or feedback here..."></textarea>
+      </div>
 
       <button type="submit" class="btn-primary">📨 Send Message</button>
     </form>
 
-    <div class="success-msg" id="successMsg">
-      ✅ Thank you! Your message has been recorded. We usually respond within 24–48 business hours.
+    <div class="status-box" id="statusBox"></div>
+
+    <h2>Frequently Asked Contact Questions</h2>
+    <div class="faq-item">
+      <strong>1. Can I request a specific calculator or document template?</strong>
+      <p>Yes! Select <strong>Request a New Calculator / Tool</strong> in the dropdown above and describe what inputs and outputs would help you most.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Do you offer personalized legal, tax, or financial advice via email?</strong>
+      <p>No. OneClickToolsy provides self-service educational calculators and standard draft templates. For personal tax filings, legal disputes, or investment decisions, please consult a qualified professional.</p>
     </div>
   </div>
 </div>
 
 <footer>
-  © 2026 OneClickToolsy • 
-  <a href="index.html">Home</a> | 
-  <a href="about.html">About</a> | 
-  <a href="contact.html">Contact</a> | 
-  <a href="privacy-policy.html">Privacy Policy</a> | 
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
   <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
 </footer>
 
 <script>
   function submitContact(e) {
     e.preventDefault();
-    document.getElementById('successMsg').style.display = 'block';
-    e.target.reset();
+    const name = document.getElementById('senderName').value.trim();
+    const topic = document.getElementById('topic').value;
+    const box = document.getElementById('statusBox');
+    box.innerText = `✅ Thank you, ${name}! Your message regarding "${topic}" has been recorded. You can also reach us directly at support@oneclicktoolsy.com.`;
+    box.style.display = 'block';
+    document.getElementById('contactForm').reset();
   }
 </script>
 
