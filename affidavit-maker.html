@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Affidavit Format Generator (Gap Year, Name Change, Address) - OneClickToolsy</title>
-  <meta name="description" content="Generate ready-to-print self-declaration affidavit formats for Gap Year, Name Correction, Address Proof, and Income Declaration online for free." />
+  <title>Online Affidavit Format Generator (Name Change, Address, Gap, Income) - OneClickToolsy</title>
+  <meta name="description" content="Generate ready-to-print affidavit drafts for name correction, address proof, gap year certificate, income declaration, or lost documents in one click." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,17 +18,16 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    input, select { width: 100%; padding: 0.72rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .output-wrap { display: none; margin-top: 1.8rem; }
-    .affidavit-paper { background: #fff; border: 1px solid #94a3b8; padding: 2.2rem; border-radius: 8px; white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 1rem; line-height: 1.75; color: #0f172a; }
-    .action-btns { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
-    .btn-sec { flex: 1; padding: 0.8rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-    .btn-copy { background: #0f172a; color: #fff; }
-    .btn-print { background: #16a34a; color: #fff; }
+    .output-wrap { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.4rem; }
+    .doc-paper { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.6rem; font-family: 'Georgia', serif; font-size: 0.95rem; white-space: pre-wrap; line-height: 1.65; color: #1e293b; }
+    .action-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .btn-copy { background: #16a34a; color: #fff; border: none; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-print { background: #0f172a; color: #fff; border: none; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -43,8 +42,8 @@
     footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
     @media print {
       body * { visibility: hidden; }
-      #affidavitPaper, #affidavitPaper * { visibility: visible; }
-      #affidavitPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 1rem; }
+      #docPaper, #docPaper * { visibility: visible; }
+      #docPaper { position: absolute; left: 0; top: 0; width: 100%; border: none; }
     }
   </style>
 </head>
@@ -60,97 +59,100 @@
 <div class="container">
   <div class="tool-box">
     <h1>📜 Online Affidavit Format Generator</h1>
-    <p class="subtitle">Generate standard court/notary affidavit formats for Gap Year, Name Spelling Correction, Address Proof, or Income Declaration.</p>
+    <p class="subtitle">Generate standard legal affidavit text with a formal verification clause ready for e-Stamp paper printing and Notary attestation.</p>
 
     <div class="grid">
       <div>
-        <label>Affidavit Type</label>
-        <select id="affType" onchange="toggleExtra()">
-          <option value="gap">Gap Year Affidavit (College / Exam Admission)</option>
-          <option value="name">Name / Spelling Correction Affidavit</option>
-          <option value="address">Present Address Proof Affidavit</option>
-          <option value="income">Self-Declaration of Annual Income</option>
+        <label>Select Affidavit Purpose</label>
+        <select id="affType">
+          <option value="name">Name Change / Spelling Correction Affidavit</option>
+          <option value="gap">Education Gap Year Affidavit (College / Exam)</option>
+          <option value="address">Current Residential Address Proof Affidavit</option>
+          <option value="income">Family Annual Income Declaration Affidavit</option>
+          <option value="lost">Lost Document / Marksheet / Certificate Affidavit</option>
+          <option value="general">General Self-Declaration Affidavit</option>
         </select>
       </div>
       <div>
-        <label>Deponent (Your) Full Name</label>
-        <input type="text" id="fullName" placeholder="e.g. Sumit Kumar" />
+        <label>Deponent Full Name (Your Name)</label>
+        <input type="text" id="depName" placeholder="e.g. Sumit Kumar Yadav" />
       </div>
       <div>
-        <label>Father's / Husband's Name</label>
-        <input type="text" id="fatherName" placeholder="e.g. Shri Ramesh Kumar" />
+        <label>Relation & Father's / Husband's Name</label>
+        <input type="text" id="parentName" placeholder="e.g. S/o Shri Ram Naresh Yadav" />
       </div>
       <div>
         <label>Age (Years)</label>
-        <input type="number" id="age" placeholder="e.g. 24" />
+        <input type="number" id="depAge" value="25" min="18" max="100" />
       </div>
       <div>
-        <label>Permanent Residential Address</label>
-        <input type="text" id="address" placeholder="e.g. Civil Lines, Lucknow, UP" />
-      </div>
-      <div id="extraBox">
-        <label id="extraLabel">Gap Period & Reason (e.g. 2024-2026, Exam Prep)</label>
-        <input type="text" id="extraInput" placeholder="e.g. 2024 to 2026 due to competitive exam preparation" />
+        <label>Full Residential Address</label>
+        <input type="text" id="depAddr" placeholder="e.g. House No. 18, Civil Lines, Lucknow, UP" />
       </div>
       <div>
-        <label>Place / City</label>
-        <input type="text" id="place" placeholder="e.g. Lucknow" />
+        <label>Place of Execution (City & State)</label>
+        <input type="text" id="execPlace" placeholder="e.g. Lucknow, Uttar Pradesh" />
       </div>
       <div>
-        <label>Date</label>
+        <label>Specific Detail (Old Name / Gap Years / Income / Doc Name)</label>
+        <input type="text" id="customDetail" placeholder="e.g. Old spelling: Sumeet Yadav OR Gap: 2023-2025" />
+      </div>
+      <div>
+        <label>Execution Date</label>
         <input type="date" id="affDate" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="generateAffidavit()">⚡ Generate Affidavit Format</button>
+    <button class="btn-primary" onclick="generateAffidavit()">⚡ Generate Affidavit Draft</button>
 
     <div class="output-wrap" id="outputWrap">
-      <div class="affidavit-paper" id="affidavitPaper"></div>
-      <div class="action-btns">
-        <button class="btn-sec btn-copy" onclick="copyAffidavit()">📋 Copy Affidavit Text</button>
-        <button class="btn-sec btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <div class="doc-paper" id="docPaper"></div>
+      <div class="action-row">
+        <button class="btn-copy" onclick="copyAffidavit()">📋 Copy Affidavit Text</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How to Prepare & Notarize a Legal Affidavit in India?</h2>
-    <p>An affidavit is a written sworn statement of facts signed voluntarily by the deponent and attested before an Oath Commissioner, Notary Public, or Executive Magistrate. It is widely required during college admissions, document verification in government exams, and correcting minor spelling mismatches.</p>
+    <h2>How to Make a Legally Valid Affidavit in India?</h2>
+    <p>An affidavit is a written sworn statement of fact voluntarily made by a deponent under oath or affirmation before a Notary Public, Oath Commissioner, or Executive Magistrate.</p>
     <ul>
-      <li><strong>Step 1:</strong> Select your affidavit category (Gap Year, Name Correction, Address Proof, or Income Declaration) and fill in your personal details accurately.</li>
-      <li><strong>Step 2:</strong> Click <strong>Generate Affidavit Format</strong> to create the standard legal declaration along with the mandatory Verification clause.</li>
-      <li><strong>Step 3:</strong> Print the draft on a ₹10 or ₹50 Non-Judicial e-Stamp paper (as prescribed by your institution or state rules) and sign it in the presence of a Notary Public.</li>
+      <li><strong>Step 1:</strong> Select your affidavit purpose and enter your exact personal details as shown on your Aadhaar Card or educational certificates.</li>
+      <li><strong>Step 2:</strong> Generate and verify every spelling, date, and number in the draft.</li>
+      <li><strong>Step 3:</strong> Print the draft onto a non-judicial e-Stamp paper (commonly ₹10, ₹50, or ₹100 depending on state rules) and sign it in front of a Notary Public or Magistrate for official stamp and attestation.</li>
     </ul>
 
-    <h2>Common Affidavit Types & Stamp Paper Requirements</h2>
+    <h2>Common Affidavit Types & Typical Stamp Paper Requirements</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Stamp duty values vary across Indian states; confirm local stamp vendor or authority guidelines.</p>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Affidavit Purpose</th>
-          <th>Where It Is Used</th>
-          <th>Recommended Stamp Paper</th>
+          <th>Affidavit Category</th>
+          <th>Common Use Case</th>
+          <th>Usual Stamp Paper & Attestation</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Gap Year Affidavit</td>
-          <td>University / LLB / B.Ed / Engineering admissions after a study break</td>
-          <td>₹10 or ₹50 Non-Judicial e-Stamp</td>
-        </tr>
-        <tr>
           <td>Name / Spelling Correction</td>
-          <td>SSC, UPSC, Railway, or University document verification for minor spelling differences</td>
-          <td>₹10 or ₹100 Non-Judicial e-Stamp</td>
+          <td>Difference in name across Class 10th marksheet, Aadhaar, PAN, or Passport</td>
+          <td>₹10 – ₹100 e-Stamp + Notary / Executive Magistrate</td>
         </tr>
         <tr>
-          <td>Present Address Proof</td>
-          <td>Gas connection, bank account opening, or local verification</td>
-          <td>₹10 Non-Judicial e-Stamp</td>
+          <td>Education Gap Year</td>
+          <td>Explaining study break during college admission or counseling</td>
+          <td>₹10 – ₹50 e-Stamp + Notary Public</td>
         </tr>
         <tr>
-          <td>Annual Income Self-Declaration</td>
-          <td>Scholarship portals, fee concession forms, and EWS/OBC applications</td>
-          <td>₹10 Non-Judicial e-Stamp</td>
+          <td>Lost Document / Marksheet</td>
+          <td>Applying for duplicate degree, marksheet, or RC copy (attach FIR/NCR)</td>
+          <td>₹50 – ₹100 e-Stamp + Notary Public</td>
+        </tr>
+        <tr>
+          <td>Address / Income Declaration</td>
+          <td>Bank KYC, scholarship verification, or local utility connection</td>
+          <td>₹10 – ₹50 e-Stamp + Notary Public</td>
         </tr>
       </tbody>
     </table>
@@ -158,15 +160,15 @@
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
       <strong>1. What is the Verification Clause at the bottom of an affidavit?</strong>
-      <p>Every valid Indian affidavit must end with a Verification statement confirming that the contents are true to the best of the deponent's personal knowledge and that nothing material has been concealed.</p>
+      <p>The verification clause confirms that the statements made in the numbered paragraphs are true to the deponent's personal knowledge and that nothing material has been concealed. Without verification, an affidavit is incomplete.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Can I use this affidavit format for minor spelling mistakes in my mark sheet vs Aadhaar?</strong>
-      <p>Yes. During Sarkari exam document verification (DV), candidates with minor variations (such as middle name or single-letter spelling differences) are routinely asked to submit a Notary Affidavit confirming both names belong to the same person.</p>
+      <strong>2. Should I sign the affidavit before visiting the Notary?</strong>
+      <p>No. Always sign both at the "DEPONENT" spot and under "VERIFICATION" in the physical presence of the Notary Public or Oath Commissioner after showing your original ID proof.</p>
     </div>
     <div class="faq-item">
       <strong>3. Are my personal details stored on OneClickToolsy?</strong>
-      <p>No. All formatting runs inside your own browser tab. None of the names, addresses, or declarations you enter are saved on any server.</p>
+      <p>No. Every affidavit is generated locally inside your browser and is never uploaded or stored on any server.</p>
     </div>
   </div>
 </div>
@@ -183,70 +185,34 @@
 <script>
   document.getElementById('affDate').valueAsDate = new Date();
 
-  function toggleExtra() {
-    const type = document.getElementById('affType').value;
-    const label = document.getElementById('extraLabel');
-    const input = document.getElementById('extraInput');
-    if (type === 'gap') {
-      label.innerText = "Gap Period & Reason (e.g. 2024-2026, Exam Prep)";
-      input.placeholder = "e.g. 2024 to 2026 due to competitive exam preparation";
-    } else if (type === 'name') {
-      label.innerText = "Incorrect Name vs Correct Name";
-      input.placeholder = "e.g. 'Sumit Kr' in Aadhaar and 'Sumit Kumar' in High School Certificate";
-    } else if (type === 'address') {
-      label.innerText = "Current / Present Address & Duration";
-      input.placeholder = "e.g. House No. 45, Gomti Nagar, Lucknow since January 2025";
-    } else if (type === 'income') {
-      label.innerText = "Total Annual Family Income (₹) & Source";
-      input.placeholder = "e.g. Rs. 1,20,000/- per annum from agriculture and private work";
-    }
-  }
-
   function generateAffidavit() {
     const type = document.getElementById('affType').value;
-    const name = document.getElementById('fullName').value.trim() || "[Your Full Name]";
-    const father = document.getElementById('fatherName').value.trim() || "[Father's / Husband's Name]";
-    const age = document.getElementById('age').value.trim() || "[Age]";
-    const addr = document.getElementById('address').value.trim() || "[Permanent Residential Address]";
-    const extra = document.getElementById('extraInput').value.trim() || "[Relevant Details]";
-    const place = document.getElementById('place').value.trim() || "[City]";
+    const name = document.getElementById('depName').value.trim() || '[Deponent Full Name]';
+    const parent = document.getElementById('parentName').value.trim() || '[S/o or D/o Father\'s Name]';
+    const age = document.getElementById('depAge').value || '25';
+    const addr = document.getElementById('depAddr').value.trim() || '[Full Residential Address]';
+    const place = document.getElementById('execPlace').value.trim() || '[City, State]';
+    const detail = document.getElementById('customDetail').value.trim();
     const rawDate = document.getElementById('affDate').value;
-    const dateStr = rawDate ? rawDate.split('-').reverse().join('/') : new Date().toLocaleDateString('en-GB');
+    const dateStr = rawDate ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) : '[Date]';
 
-    let specificClauses = "";
-    if (type === "gap") {
-      specificClauses = `2. That there has been an academic gap in my studies during the period ${extra}.\n3. That during the aforesaid gap period, I was not involved in any unlawful, criminal, or anti-social activity, nor was I enrolled in any other regular full-time degree course.\n4. That I am submitting this affidavit to the concerned institution/authority as proof of my genuine gap period.`;
-    } else if (type === "name") {
-      specificClauses = `2. That my name has been recorded with a minor variation as ${extra}.\n3. That both the aforesaid names refer to one and the same person, i.e., myself (${name}), and not to two different individuals.\n4. That I am executing this affidavit to clarify the said name discrepancy for official record and document verification purposes.`;
-    } else if (type === "address") {
-      specificClauses = `2. That I am presently residing at ${extra}.\n3. That I am executing this self-declaration affidavit as proof of my current residential address for official/banking/utility purposes.\n4. That I undertake to inform the concerned authority in case of any future change in my residential address.`;
-    } else {
-      specificClauses = `2. That my total annual family income from all sources is ${extra}.\n3. That no member of my family is concealing any taxable income or asset.\n4. That this affidavit is being submitted for official scholarship/fee-concession/certificate verification purposes.`;
-    }
+    const clauses = {
+      name: `2. That my correct and true name is "${name}", which is recorded in my official identity documents.\n3. That inadvertently in certain records/certificates, my name has been mentioned as "${detail || '[Previous / Incorrect Name Spelling]'}".\n4. That both names "${name}" and "${detail || '[Previous / Incorrect Name Spelling]'}" belong to one and the same person, i.e., myself (the deponent herein).\n5. That this affidavit is executed to place on record my true name and for official correction/verification purposes.`,
+      gap: `2. That I passed my last qualifying examination in the year/session ${detail || '[e.g. 2023-2024]'} from a recognized Board/University.\n3. That after completing the said examination, there was an academic gap up to the current admission session because I was preparing for competitive entrance examinations / personal reasons.\n4. That during the aforesaid gap period, I was not enrolled in any regular full-time course at any other institution, nor was I involved in any unlawful or anti-social activity.\n5. That this affidavit is submitted to the Admission Authority as a true declaration of my educational gap.`,
+      address: `2. That I am currently residing peacefully at the above-mentioned address: ${addr}.\n3. That I have been residing at this premises since ${detail || '[Month & Year]'} and all my correspondence may be addressed here.\n4. That I am executing this affidavit as a bonafide declaration of my current residential address for official/KYC verification purposes.`,
+      income: `2. That my family's total annual income from all sources (including agriculture, salary, business, or profession) is Rs. ${detail || '[Amount e.g. 1,20,000/-]'} per annum.\n3. That no other undisclosed source of income exists apart from what has been stated above.\n4. That this affidavit is made for submission before the concerned authority for scholarship / fee concession / official verification.`,
+      lost: `2. That I was the bonafide holder of ${detail || '[Document Name e.g. Original Marksheet / Certificate / RC]'} issued in my name.\n3. That the said original document has been inadvertently lost/misplaced despite diligent search, and a non-cognizable / lost article report has been duly lodged with the police.\n4. That the said document has neither been pledged, mortgaged, nor seized by any authority, and if found in future, I undertake to surrender the duplicate/original to the issuing authority.`,
+      general: `2. That the facts stated in this declaration regarding ${detail || '[Subject Matter]'} are true, genuine, and correct.\n3. That I am executing this affidavit voluntarily without any coercion, pressure, or undue influence from any quarter.\n4. That this affidavit is produced before the concerned office/authority as a valid self-declaration.`
+    };
 
-    const text = `AFFIDAVIT
+    const draft = `AFFIDAVIT\n\nI, ${name}, ${parent}, aged about ${age} years, resident of ${addr}, do hereby solemnly affirm and declare on oath as under:\n\n1. That I am a citizen of India and the deponent herein, fully competent to swear this affidavit.\n${clauses[type]}\n\nDEPONENT\n\nVERIFICATION:\n\nVerified at ${place} on this ${dateStr} that the contents of paragraphs 1 to 5 of the above affidavit are true and correct to the best of my personal knowledge and belief, and nothing material has been concealed therefrom.\n\nDEPONENT`;
 
-I, ${name}, S/o / D/o / W/o ${father}, aged about ${age} years, resident of ${addr}, do hereby solemnly affirm and declare on oath as under:
-
-1. That I am a citizen of India and the deponent herein, fully competent to swear this affidavit.
-${specificClauses}
-5. That the statements made above are true and correct to the best of my personal knowledge and belief.
-
-DEPONENT
-(Signature)
-
-VERIFICATION:
-Verified at ${place} on this ${dateStr} that the contents of paragraphs 1 to 5 of the above affidavit are true and correct to the best of my knowledge and belief, and nothing material has been concealed therefrom.
-
-DEPONENT
-(Signature)`;
-
-    document.getElementById('affidavitPaper').innerText = text;
+    document.getElementById('docPaper').innerText = draft;
     document.getElementById('outputWrap').style.display = 'block';
   }
 
   function copyAffidavit() {
-    navigator.clipboard.writeText(document.getElementById('affidavitPaper').innerText);
+    navigator.clipboard.writeText(document.getElementById('docPaper').innerText);
     alert("Affidavit text copied to clipboard!");
   }
 </script>
