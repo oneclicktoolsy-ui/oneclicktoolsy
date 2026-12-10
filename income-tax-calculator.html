@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Income Tax Calculator India (New vs Old Regime FY 2026-27) - OneClickToolsy</title>
-  <meta name="description" content="Calculate Income Tax for FY 2025-26 & FY 2026-27 in India. Compare New Tax Regime (zero tax up to ₹12 Lakh) vs Old Tax Regime instantly." />
+  <title>Income Tax Calculator India (New vs Old Tax Regime Comparison) - OneClickToolsy</title>
+  <meta name="description" content="Compare Indian Income Tax liability under the New Tax Regime vs Old Tax Regime with standard deduction, Section 80C/80D deductions, 87A rebate, and 4% cess." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,23 +18,30 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
-    .winner-banner { background: #dcfce7; color: #166534; padding: 0.8rem 1rem; border-radius: 8px; text-align: center; font-weight: 700; margin-bottom: 1.2rem; border: 1px solid #86efac; }
-    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .regime-card { background: #fff; padding: 1.2rem; border-radius: 12px; border: 1px solid #dbeafe; }
-    .regime-card h3 { font-size: 1.05rem; color: #1e3a8a; margin-bottom: 0.6rem; }
-    .row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.35rem 0; border-bottom: 1px dashed #e2e8f0; }
-    .row:last-child { border-bottom: none; font-weight: 800; font-size: 1.05rem; padding-top: 0.6rem; color: #0f172a; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .winner-banner { text-align: center; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; margin-bottom: 1.1rem; font-size: 0.98rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .regime-card { background: #fff; padding: 1.1rem; border-radius: 10px; border: 1px solid #dbeafe; }
+    .regime-card h3 { font-size: 1rem; color: #1e3a8a; margin-bottom: 0.4rem; }
+    .regime-tax { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; }
+    .regime-meta { font-size: 0.84rem; color: #475569; line-height: 1.5; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -48,118 +55,192 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🇮🇳 Income Tax Calculator (New vs Old Regime)</h1>
-    <p class="subtitle">Compare your exact Income Tax liability under the New Tax Regime (FY 2025-26 / 2026-27) vs Old Tax Regime in 1 click.</p>
+    <h1>🏛️ Income Tax Calculator (New vs. Old Regime)</h1>
+    <p class="subtitle">Compare your annual income tax liability side-by-side under India's New Tax Regime and Old Tax Regime including 4% cess.</p>
 
     <div class="grid">
       <div>
-        <label>Gross Annual Income / Salary (₹)</label>
-        <input type="number" id="grossIncome" value="1400000" min="0" />
+        <label>Gross Annual Income (₹)</label>
+        <input type="number" id="grossIncome" value="1200000" min="0" />
       </div>
       <div>
         <label>Employment Type</label>
         <select id="empType">
-          <option value="salaried">Salaried (₹75k Std. Deduction in New)</option>
+          <option value="salaried" selected>Salaried / Pensioner (Standard Deduction Eligible)</option>
           <option value="business">Self-Employed / Business / Freelancer</option>
         </select>
       </div>
       <div>
-        <label>80C Investments (PPF, ELSS, LIC - Max ₹1.5L)</label>
-        <input type="number" id="ded80c" value="150000" min="0" max="150000" />
+        <label>Section 80C Investments (PPF, ELSS, LIC) (₹)</label>
+        <input type="number" id="sec80c" value="150000" min="0" max="150000" />
       </div>
       <div>
-        <label>Other Deductions (80D Health, HRA, NPS)</label>
-        <input type="number" id="dedOther" value="50000" min="0" />
+        <label>Section 80D Health Insurance & Other (HRA/80CCD) (₹)</label>
+        <input type="number" id="otherDed" value="25000" min="0" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="calculateIncomeTax()">⚡ Compare New vs Old Tax Regime</button>
+    <button class="btn-primary" onclick="calcIncomeTax()">⚡ Compare New vs. Old Regime Tax</button>
 
     <div class="result-box" id="resultBox">
-      <div class="winner-banner" id="winnerText"></div>
+      <div class="winner-banner" id="winnerBanner">Calculating best tax option...</div>
       <div class="compare-grid">
         <div class="regime-card">
           <h3>🆕 New Tax Regime (Default)</h3>
-          <div class="row"><span>Taxable Income</span><span id="newTaxable">₹0</span></div>
-          <div class="row"><span>Income Tax + 4% Cess</span><span id="newTaxTotal" style="color:#15803d;">₹0</span></div>
+          <div class="regime-tax" id="newTaxOut">₹0</div>
+          <div class="regime-meta" id="newMetaOut">Taxable Income: ₹0</div>
         </div>
         <div class="regime-card">
-          <h3>🏛️ Old Tax Regime</h3>
-          <div class="row"><span>Taxable Income</span><span id="oldTaxable">₹0</span></div>
-          <div class="row"><span>Income Tax + 4% Cess</span><span id="oldTaxTotal" style="color:#dc2626;">₹0</span></div>
+          <h3>📜 Old Tax Regime (With Deductions)</h3>
+          <div class="regime-tax" id="oldTaxOut">₹0</div>
+          <div class="regime-meta" id="oldMetaOut">Taxable Income: ₹0</div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>Key Highlights of New Income Tax Regime (FY 2025-26 & 2026-27)</h2>
+    <h2>New Tax Regime vs. Old Tax Regime: Which One Should You Choose?</h2>
+    <p>In India, taxpayers can choose between the simplified <strong>New Tax Regime</strong> (default regime with lower slab rates and zero tax up to ₹12 lakh taxable income for resident individuals under Section 87A rebate rules, plus ₹75,000 standard deduction for salaried employees) and the <strong>Old Tax Regime</strong> (higher slab rates but allows exemptions like HRA, LTA, Section 80C, 80D, and home loan interest under Section 24b).</p>
     <ul>
-      <li><strong>Zero Tax up to ₹12 Lakh:</strong> Under Section 87A rebate, resident individuals with net taxable income up to ₹12,00,000 pay <strong>₹0 tax</strong> (up to ₹12.75 Lakh for salaried taxpayers after ₹75,000 standard deduction).</li>
-      <li><strong>Latest Tax Slabs:</strong> 0–4L (Nil), 4–8L (5%), 8–12L (10%), 12–16L (15%), 16–20L (20%), 20–24L (25%), Above 24L (30%) + 4% Health & Education Cess.</li>
+      <li><strong>When New Regime Wins:</strong> If you have minimal tax-saving investments or do not claim large HRA/home loan interest deductions.</li>
+      <li><strong>When Old Regime Wins:</strong> Typically when your combined deductions (HRA + Section 80C ₹1.5L + Section 80D + Section 24b home loan interest) exceed ₹3.75–₹4.25 lakhs annually.</li>
+      <li><strong>Health & Education Cess:</strong> A flat <strong>4% cess</strong> is added on top of net income tax payable under both regimes.</li>
     </ul>
+
+    <h2>Key Differences Between New and Old Tax Regimes</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Reflects standard resident individual rules; verify applicable Financial Year / Assessment Year provisions with a Chartered Accountant.</p>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Tax Feature</th>
+          <th>New Tax Regime (Default)</th>
+          <th>Old Tax Regime</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Standard Deduction (Salaried)</td>
+          <td>₹75,000</td>
+          <td>₹50,000</td>
+        </tr>
+        <tr>
+          <td>Section 80C (PPF, ELSS, PF, LIC)</td>
+          <td>Not Allowed</td>
+          <td>Allowed up to ₹1,50,000</td>
+        </tr>
+        <tr>
+          <td>Section 80D (Medical Insurance) & HRA</td>
+          <td>Not Allowed</td>
+          <td>Allowed as per eligibility rules</td>
+        </tr>
+        <tr>
+          <td>Tax Rebate u/s 87A (Resident Individuals)</td>
+          <td>Full tax rebate up to ₹12,00,000 net taxable income</td>
+          <td>Full tax rebate up to ₹5,00,000 net taxable income</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Can salaried employees switch between New and Old regimes every year?</strong>
+      <p>Yes. Individuals without business or professional income can freely choose the more beneficial regime every financial year while filing their ITR before the due date.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Is employer NPS contribution (Section 80CCD(2)) allowed in the New Tax Regime?</strong>
+      <p>Yes, employer contribution to NPS (up to 14% of basic + DA under the New Regime) remains deductible even when opting for the New Tax Regime.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are my income or deduction figures stored anywhere?</strong>
+      <p>No. All tax calculations execute locally inside your browser tab; none of your salary or investment figures are saved or transmitted.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
-  function calcNewTax(income, isSalaried) {
-    const stdDed = isSalaried ? 75000 : 0;
-    const taxable = Math.max(0, income - stdDed);
-    if (taxable <= 1200000) return { taxable, tax: 0 };
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
 
+  function calcNewSlabTax(taxable) {
+    if (taxable <= 1200000) return 0; // Sec 87A rebate up to 12L
     let tax = 0;
-    if (taxable > 400000) tax += Math.min(taxable - 400000, 400000) * 0.05;
-    if (taxable > 800000) tax += Math.min(taxable - 800000, 400000) * 0.10;
-    if (taxable > 1200000) tax += Math.min(taxable - 1200000, 400000) * 0.15;
-    if (taxable > 1600000) tax += Math.min(taxable - 1600000, 400000) * 0.20;
-    if (taxable > 2000000) tax += Math.min(taxable - 2000000, 400000) * 0.25;
-    if (taxable > 2400000) tax += (taxable - 2400000) * 0.30;
-
-    // Marginal relief just above 12L
+    const slabs = [
+      [400000, 0],
+      [800000, 0.05],
+      [1200000, 0.10],
+      [1600000, 0.15],
+      [2000000, 0.20],
+      [2400000, 0.25],
+      [Infinity, 0.30]
+    ];
+    let prev = 0;
+    for (const [limit, rate] of slabs) {
+      if (taxable > prev) {
+        tax += (Math.min(taxable, limit) - prev) * rate;
+        prev = limit;
+      } else break;
+    }
+    // Marginal relief check just above 12,00,000
     const excessOver12L = taxable - 1200000;
     if (tax > excessOver12L) tax = excessOver12L;
-
-    return { taxable, tax: Math.round(tax * 1.04) };
+    return tax * 1.04;
   }
 
-  function calcOldTax(income, isSalaried, d80c, dOther) {
-    const stdDed = isSalaried ? 50000 : 0;
-    const capped80c = Math.min(d80c, 150000);
-    const taxable = Math.max(0, income - stdDed - capped80c - dOther);
-    if (taxable <= 500000) return { taxable, tax: 0 };
-
+  function calcOldSlabTax(taxable) {
+    if (taxable <= 500000) return 0; // Sec 87A rebate up to 5L
     let tax = 0;
-    if (taxable > 250000) tax += Math.min(taxable - 250000, 250000) * 0.05;
-    if (taxable > 500000) tax += Math.min(taxable - 500000, 500000) * 0.20;
+    if (taxable > 250000) tax += (Math.min(taxable, 500000) - 250000) * 0.05;
+    if (taxable > 500000) tax += (Math.min(taxable, 1000000) - 500000) * 0.20;
     if (taxable > 1000000) tax += (taxable - 1000000) * 0.30;
-
-    return { taxable, tax: Math.round(tax * 1.04) };
+    return tax * 1.04;
   }
 
-  function calculateIncomeTax() {
-    const income = parseFloat(document.getElementById('grossIncome').value) || 0;
+  function calcIncomeTax() {
+    const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
     const isSalaried = document.getElementById('empType').value === 'salaried';
-    const d80c = parseFloat(document.getElementById('ded80c').value) || 0;
-    const dOther = parseFloat(document.getElementById('dedOther').value) || 0;
+    const d80c = Math.min(150000, parseFloat(document.getElementById('sec80c').value) || 0);
+    const otherD = parseFloat(document.getElementById('otherDed').value) || 0;
 
-    const newRes = calcNewTax(income, isSalaried);
-    const oldRes = calcOldTax(income, isSalaried, d80c, dOther);
-
-    document.getElementById('newTaxable').innerText = "₹" + newRes.taxable.toLocaleString('en-IN');
-    document.getElementById('newTaxTotal').innerText = "₹" + newRes.tax.toLocaleString('en-IN');
-    document.getElementById('oldTaxable').innerText = "₹" + oldRes.taxable.toLocaleString('en-IN');
-    document.getElementById('oldTaxTotal').innerText = "₹" + oldRes.tax.toLocaleString('en-IN');
-
-    const diff = Math.abs(newRes.tax - oldRes.tax);
-    if (newRes.tax < oldRes.tax) {
-      document.getElementById('winnerText').innerText = `✅ New Tax Regime saves you ₹${diff.toLocaleString('en-IN')}!`;
-    } else if (oldRes.tax < newRes.tax) {
-      document.getElementById('winnerText').innerText = `✅ Old Tax Regime saves you ₹${diff.toLocaleString('en-IN')}!`;
-    } else {
-      document.getElementById('winnerText').innerText = `🤝 Both Regimes result in the exact same tax (₹${newRes.tax.toLocaleString('en-IN')}).`;
+    if (gross < 0) {
+      alert("Please enter a valid gross annual income.");
+      return;
     }
+
+    const newStdDed = isSalaried ? 75000 : 0;
+    const newTaxable = Math.max(0, gross - newStdDed);
+    const newFinalTax = calcNewSlabTax(newTaxable);
+
+    const oldStdDed = isSalaried ? 50000 : 0;
+    const oldTotalDed = oldStdDed + d80c + otherD;
+    const oldTaxable = Math.max(0, gross - oldTotalDed);
+    const oldFinalTax = calcOldSlabTax(oldTaxable);
+
+    const diff = Math.abs(newFinalTax - oldFinalTax);
+    const banner = document.getElementById('winnerBanner');
+    if (newFinalTax < oldFinalTax) {
+      banner.innerText = `✅ New Tax Regime saves you ${fmt(diff)} compared to Old Regime!`;
+    } else if (oldFinalTax < newFinalTax) {
+      banner.innerText = `✅ Old Tax Regime saves you ${fmt(diff)} compared to New Regime!`;
+    } else {
+      banner.innerText = `🤝 Both regimes result in the exact same tax (${fmt(newFinalTax)})!`;
+    }
+
+    document.getElementById('newTaxOut').innerText = fmt(newFinalTax);
+    document.getElementById('newMetaOut').innerHTML = `Standard Deduction: ${fmt(newStdDed)}<br>Net Taxable Income: <strong>${fmt(newTaxable)}</strong>`;
+
+    document.getElementById('oldTaxOut').innerText = fmt(oldFinalTax);
+    document.getElementById('oldMetaOut').innerHTML = `Total Deductions: ${fmt(oldTotalDed)}<br>Net Taxable Income: <strong>${fmt(oldTaxable)}</strong>`;
 
     document.getElementById('resultBox').style.display = 'block';
   }
