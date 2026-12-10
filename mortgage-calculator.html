@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortgage Payment Calculator (PITI, Down Payment & Interest) - OneClickToolsy</title>
-  <meta name="description" content="Calculate monthly mortgage payments including principal, interest, property tax, and home insurance (PITI) with down payment breakdown." />
+  <title>Mortgage Calculator (Monthly House Payment, Tax & Insurance) - OneClickToolsy</title>
+  <meta name="description" content="Calculate monthly mortgage payment including Principal, Interest, Property Tax, Home Insurance, and Down Payment breakdown for 15-year or 30-year home loans." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,24 +18,31 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
-    .mort-main { text-align: center; margin-bottom: 1.2rem; }
-    .mort-main span { font-size: 0.92rem; color: #1e40af; font-weight: 600; display: block; }
-    .mort-main strong { font-size: 2.1rem; color: #1e3a8a; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
-    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dbeafe; }
-    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
-    .stat-card strong { font-size: 1.12rem; color: #0f172a; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
+    .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .main-banner h2 { font-size: 2.1rem; color: #1e3a8a; margin-top: 0.2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.9rem; }
+    .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
+    .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .s-card strong { font-size: 1.08rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -49,96 +56,171 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🏡 Mortgage Payment Calculator</h1>
-    <p class="subtitle">Estimate your monthly home mortgage payment including Principal, Interest, Property Taxes, and Home Insurance (PITI).</p>
+    <h1>🏡 Mortgage & Home Loan Payment Calculator</h1>
+    <p class="subtitle">Estimate your total monthly house payment including Principal, Interest, Property Tax, and Home Insurance (PITI).</p>
 
     <div class="grid">
       <div>
-        <label>Home Price ($ / £ / €)</label>
-        <input type="number" id="homePrice" value="350000" min="10000" />
+        <label>Home Purchase Price ($ / ₹)</label>
+        <input type="number" id="homePrice" value="350000" min="1000" />
       </div>
       <div>
-        <label>Down Payment ($ / £ / €)</label>
-        <input type="number" id="downPayment" value="70000" min="0" />
+        <label>Down Payment (%)</label>
+        <input type="number" id="downPct" value="20" step="1" min="0" max="90" />
+      </div>
+      <div>
+        <label>Mortgage Interest Rate (% p.a.)</label>
+        <input type="number" id="mRate" value="6.5" step="0.1" min="0.1" />
       </div>
       <div>
         <label>Loan Term</label>
         <select id="loanTerm">
-          <option value="30">30 Years Fixed</option>
+          <option value="30" selected>30 Years Fixed</option>
           <option value="20">20 Years Fixed</option>
           <option value="15">15 Years Fixed</option>
           <option value="10">10 Years Fixed</option>
         </select>
       </div>
       <div>
-        <label>Interest Rate (% p.a.)</label>
-        <input type="number" id="mortRate" value="6.5" step="0.1" min="0.1" />
-      </div>
-      <div>
-        <label>Annual Property Tax ($ / £ / €)</label>
+        <label>Annual Property Tax ($ / ₹)</label>
         <input type="number" id="propTax" value="3600" min="0" />
       </div>
       <div>
-        <label>Annual Home Insurance ($ / £ / €)</label>
-        <input type="number" id="homeIns" value="1200" min="0" />
+        <label>Annual Home Insurance + HOA ($ / ₹)</label>
+        <input type="number" id="homeIns" value="1500" min="0" />
       </div>
     </div>
 
     <button class="btn-primary" onclick="calcMortgage()">⚡ Calculate Monthly Mortgage</button>
 
     <div class="result-box" id="resultBox">
-      <div class="mort-main">
+      <div class="main-banner">
         <span>Total Estimated Monthly Payment (PITI)</span>
-        <strong id="totalMonthly">$0</strong>
+        <h2 id="totalMonthlyOut">$0</h2>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><span>Principal & Interest</span><strong id="piOut">$0/mo</strong></div>
-        <div class="stat-card"><span>Property Tax + Insurance</span><strong id="tiOut">$0/mo</strong></div>
-        <div class="stat-card"><span>Total Loan Principal</span><strong id="loanPrincipalOut">$0</strong></div>
-        <div class="stat-card"><span>Total Interest Over Term</span><strong id="totalIntOut" style="color:#dc2626;">$0</strong></div>
+        <div class="s-card">
+          <small>Principal & Interest (P&I)</small>
+          <strong id="piOut">$0 / mo</strong>
+        </div>
+        <div class="s-card">
+          <small>Property Tax + Insurance</small>
+          <strong id="tiOut">$0 / mo</strong>
+        </div>
+        <div class="s-card">
+          <small>Loan Principal Amount</small>
+          <strong id="loanPrincipalOut">$0</strong>
+        </div>
+        <div class="s-card">
+          <small>Total Interest Over Term</small>
+          <strong id="totalIntOut" style="color:#d97706;">$0</strong>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>Understanding PITI in a Home Mortgage</h2>
+    <h2>What Makes Up a Monthly Mortgage Payment (PITI)?</h2>
+    <p>When budgeting for a house purchase, your monthly housing cost typically goes beyond the bank loan installment alone. Lenders refer to the four core components as <strong>PITI</strong>:</p>
     <ul>
-      <li><strong>Principal & Interest (P&I):</strong> The core monthly payment going toward paying off your borrowed home loan balance and lender interest.</li>
-      <li><strong>Taxes & Insurance (T&I):</strong> Lenders typically collect 1/12th of your annual property tax and homeowners insurance in an escrow account every month.</li>
+      <li><strong>Principal:</strong> The portion of your payment that directly reduces your outstanding mortgage loan balance.</li>
+      <li><strong>Interest:</strong> The lender's charge for borrowing the funds, calculated monthly on the remaining principal balance.</li>
+      <li><strong>Taxes (Property Tax):</strong> Annual local municipal or county real estate taxes divided into 12 monthly escrow installments.</li>
+      <li><strong>Insurance (Homeowners & PMI):</strong> Homeowners hazard insurance, plus Private Mortgage Insurance (PMI) if your down payment is under 20%.</li>
     </ul>
+
+    <h2>15-Year vs. 30-Year Fixed Mortgage Comparison</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Illustrative comparison; actual APR, closing costs, and property tax rates vary by lender and location.</p>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>30-Year Fixed Mortgage</th>
+          <th>15-Year Fixed Mortgage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monthly Payment Size</td>
+          <td>Lower monthly payment; easier cash-flow flexibility</td>
+          <td>Higher monthly payment (typically 35%–50% higher)</td>
+        </tr>
+        <tr>
+          <td>Interest Rate</td>
+          <td>Standard market fixed rate</td>
+          <td>Usually 0.50% – 0.85% lower APR than 30-year loans</td>
+        </tr>
+        <tr>
+          <td>Total Lifetime Interest</td>
+          <td>Significantly higher due to 360 monthly compounding cycles</td>
+          <td>Cuts total interest paid by more than half</td>
+        </tr>
+        <tr>
+          <td>Best Suitable For</td>
+          <td>First-time homebuyers prioritizing lower monthly obligations</td>
+          <td>Buyers with strong monthly income aiming to be debt-free faster</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Why is a 20% down payment considered a benchmark?</strong>
+      <p>Putting down at least 20% reduces your Loan-to-Value (LTV) ratio to 80%, eliminates Private Mortgage Insurance (PMI) on conventional loans, and often unlocks better interest rates.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. What is the 28/36 rule in mortgage affordability?</strong>
+      <p>Many financial planners suggest keeping your total monthly housing payment (PITI) at or below <strong>28%</strong> of gross monthly income, and all combined debt payments under <strong>36%</strong>.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are my property or mortgage figures stored anywhere?</strong>
+      <p>No. Every calculation runs locally inside your browser tab; none of your housing or financial details are saved or sent to any server.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
-  function calcMortgage() {
-    const price = parseFloat(document.getElementById('homePrice').value);
-    const down = parseFloat(document.getElementById('downPayment').value) || 0;
-    const years = parseInt(document.getElementById('loanTerm').value);
-    const rate = parseFloat(document.getElementById('mortRate').value);
-    const taxYr = parseFloat(document.getElementById('propTax').value) || 0;
-    const insYr = parseFloat(document.getElementById('homeIns').value) || 0;
+  function fmtUSD(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
 
-    if (!price || price <= down || !rate) {
-      alert("Please enter a valid Home Price (greater than Down Payment) and Interest Rate!");
+  function calcMortgage() {
+    const price = parseFloat(document.getElementById('homePrice').value) || 0;
+    const downPct = parseFloat(document.getElementById('downPct').value) || 0;
+    const annualRate = parseFloat(document.getElementById('mRate').value) || 0;
+    const years = parseInt(document.getElementById('loanTerm').value, 10) || 30;
+    const annualTax = parseFloat(document.getElementById('propTax').value) || 0;
+    const annualIns = parseFloat(document.getElementById('homeIns').value) || 0;
+
+    if (price <= 0 || annualRate <= 0 || downPct < 0 || downPct >= 100) {
+      alert("Please enter valid home price, down payment percentage, and interest rate.");
       return;
     }
 
-    const P = price - down;
-    const N = years * 12;
-    const R = rate / 12 / 100;
+    const downAmt = price * (downPct / 100);
+    const principal = price - downAmt;
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
 
-    const monthlyPI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
-    const monthlyTI = (taxYr + insYr) / 12;
+    const monthlyPI = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const monthlyTI = (annualTax + annualIns) / 12;
     const totalMonthly = monthlyPI + monthlyTI;
-    const totalInterest = (monthlyPI * N) - P;
+    const totalInterest = (monthlyPI * n) - principal;
 
-    document.getElementById('totalMonthly').innerText = "$" + Math.round(totalMonthly).toLocaleString('en-US');
-    document.getElementById('piOut').innerText = "$" + Math.round(monthlyPI).toLocaleString('en-US') + "/mo";
-    document.getElementById('tiOut').innerText = "$" + Math.round(monthlyTI).toLocaleString('en-US') + "/mo";
-    document.getElementById('loanPrincipalOut').innerText = "$" + Math.round(P).toLocaleString('en-US');
-    document.getElementById('totalIntOut').innerText = "$" + Math.round(totalInterest).toLocaleString('en-US');
+    document.getElementById('totalMonthlyOut').innerText = fmtUSD(totalMonthly) + ' / mo';
+    document.getElementById('piOut').innerText = fmtUSD(monthlyPI) + ' / mo';
+    document.getElementById('tiOut').innerText = fmtUSD(monthlyTI) + ' / mo';
+    document.getElementById('loanPrincipalOut').innerText = fmtUSD(principal);
+    document.getElementById('totalIntOut').innerText = fmtUSD(totalInterest);
     document.getElementById('resultBox').style.display = 'block';
   }
 </script>
