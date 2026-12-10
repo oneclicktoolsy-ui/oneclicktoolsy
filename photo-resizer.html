@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo & Signature KB Resizer for Sarkari Exams - OneClickToolsy</title>
-  <meta name="description" content="Resize exam photo and signature to exact 20KB, 50KB, or 100KB online for free. Best for SSC, UP Police, CTET, UPSC & Railway forms." />
+  <title>Sarkari Exam Photo & Signature Resizer (20KB - 50KB) - OneClickToolsy</title>
+  <meta name="description" content="Resize passport photo and signature to exact KB size (10KB, 20KB, 50KB) and pixel dimensions for SSC, UPSC, Railway, UPSSSC, and IBPS online forms." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -16,21 +16,21 @@
     .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; color: #0f172a; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .upload-area { border: 2px dashed #93c5fd; background: #eff6ff; padding: 2rem; text-align: center; border-radius: 12px; cursor: pointer; margin-bottom: 1.5rem; }
-    .upload-area:hover { background: #dbeafe; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #334155; }
-    input, select { width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
-    .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-    .preset-btn { background: #e2e8f0; border: none; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1e293b; }
-    .preset-btn:hover { background: #cbd5e1; }
+    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.95rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.3rem; }
+    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; padding: 0.45rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
+    .upload-box { border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 12px; padding: 1.6rem 1rem; text-align: center; cursor: pointer; margin-bottom: 1.4rem; }
+    .upload-box input { display: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input[type="number"] { width: 100%; padding: 0.72rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; text-align: center; }
-    .result-box img { max-width: 220px; max-height: 220px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 1rem auto; display: block; }
-    .download-btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 700; margin-top: 0.5rem; }
+    .result-box { display: none; margin-top: 1.8rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .result-box img { max-width: 220px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 0.8rem 0; background: #fff; }
+    .btn-download { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.96rem; margin-top: 0.5rem; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -56,57 +56,58 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🖼️ Photo & Signature KB Resizer</h1>
-    <p class="subtitle">Resize your exam photograph or signature to exact KB size (10KB – 200KB) in 1 second. 100% private — your photo never leaves your device.</p>
-
-    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-      <p style="font-size:1.1rem; font-weight:600; color:#1e40af;">📁 Click here to Select Photo or Signature (JPG / PNG)</p>
-      <p id="fileInfo" style="font-size:0.85rem; color:#64748b; margin-top:0.4rem;">No file chosen yet</p>
-      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(event)" />
-    </div>
+    <h1>🪪 Sarkari Exam Photo & Signature Resizer</h1>
+    <p class="subtitle">Resize your passport photograph or signature to exact pixel dimensions and target KB size for government job applications.</p>
 
     <div class="presets">
-      <button class="preset-btn" onclick="setPreset(20, 200, 230)">SSC / UPSC Photo (20 KB)</button>
-      <button class="preset-btn" onclick="setPreset(50, 300, 350)">UP Police / CTET Photo (50 KB)</button>
-      <button class="preset-btn" onclick="setPreset(15, 140, 60)">Exam Signature (15 KB)</button>
-      <button class="preset-btn" onclick="setPreset(100, 600, 600)">Document / Thumb (100 KB)</button>
+      <button class="preset-btn" onclick="applyPreset(200, 230, 50)">SSC / UPSC Photo (200×230 px, 50KB)</button>
+      <button class="preset-btn" onclick="applyPreset(140, 60, 20)">SSC / IBPS Signature (140×60 px, 20KB)</button>
+      <button class="preset-btn" onclick="applyPreset(240, 320, 50)">Railway / RRB Photo (240×320 px, 50KB)</button>
+      <button class="preset-btn" onclick="applyPreset(300, 100, 30)">Thumb / Declaration (300×100 px, 30KB)</button>
     </div>
 
-    <div class="controls">
+    <div class="upload-box" onclick="document.getElementById('imgInput').click()">
+      <input type="file" id="imgInput" accept="image/*" onchange="loadFile(this.files[0])" />
+      <p style="font-weight:700; color:#1e3a8a;" id="uploadLabel">📁 Click here to upload Photo or Signature (JPG / PNG)</p>
+      <small style="color:#64748b;">100% private — image stays inside your device browser</small>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Width (Pixels)</label>
+        <input type="number" id="targetW" value="200" min="20" />
+      </div>
+      <div>
+        <label>Height (Pixels)</label>
+        <input type="number" id="targetH" value="230" min="20" />
+      </div>
       <div>
         <label>Target Max Size (KB)</label>
-        <input type="number" id="targetKB" value="40" min="5" max="2000" />
-      </div>
-      <div>
-        <label>Width (Pixels - Optional)</label>
-        <input type="number" id="imgWidth" placeholder="Auto (e.g. 200)" />
-      </div>
-      <div>
-        <label>Height (Pixels - Optional)</label>
-        <input type="number" id="imgHeight" placeholder="Auto (e.g. 230)" />
+        <input type="number" id="targetKb" value="50" min="5" max="2000" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="compressImage()">⚡ Resize & Compress Image Now</button>
+    <button class="btn-primary" onclick="resizeNow()">⚡ Resize & Compress to Exact KB</button>
 
     <div class="result-box" id="resultBox">
-      <h3 style="color:#15803d;">✅ Image Resized Successfully!</h3>
-      <p id="sizeSummary" style="font-size:0.95rem; margin-top:0.3rem; font-weight:600;"></p>
-      <img id="previewImg" alt="Resized Preview" />
-      <a id="downloadLink" class="download-btn" download="OneClickToolsy-Resized.jpg">⬇️ Download Resized Image</a>
+      <p style="font-weight:700; color:#166534;" id="resMeta">Ready!</p>
+      <img id="resPreview" alt="Resized preview" />
+      <br />
+      <a id="dlBtn" class="btn-download" download="exam-photo-oneclicktoolsy.jpg">⬇️ Download Resized JPG</a>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How to Resize Photo & Signature for Sarkari Exam Forms?</h2>
-    <p>Online recruitment portals for government exams strictly reject photos or signatures that exceed the allowed file size or pixel dimensions. With OneClickToolsy's free browser-based Photo KB Resizer, you can compress any JPG or PNG image to an exact target KB limit without losing facial clarity.</p>
+    <h2>How to Resize Photo & Signature for Online Exam Forms?</h2>
+    <p>Most government recruitment portals reject uploads if the photo or signature exceeds the allowed kilobyte (KB) range or pixel aspect ratio. Our tool automatically adjusts dimensions and compresses JPEG quality in a loop to hit your target KB limit.</p>
     <ul>
-      <li><strong>Step 1:</strong> Click the upload box and select your passport photo or white-paper signature.</li>
-      <li><strong>Step 2:</strong> Choose a quick exam preset (SSC, UP Police, CTET, Signature) or enter your custom KB size and pixel dimensions.</li>
-      <li><strong>Step 3:</strong> Click <strong>Resize & Compress Image Now</strong>, verify the final KB size in the preview, and download your ready-to-upload JPG image.</li>
+      <li><strong>Step 1:</strong> Click one of the exam presets above (SSC, Railway, IBPS) or enter custom width, height, and max KB size.</li>
+      <li><strong>Step 2:</strong> Select your clear passport photo or black-ink signature on white paper.</li>
+      <li><strong>Step 3:</strong> Click <strong>Resize & Compress to Exact KB</strong> and download the ready-to-upload JPG file.</li>
     </ul>
 
-    <h2>Standard Photo & Signature Size Chart for Indian Exams</h2>
+    <h2>Standard Indian Exam Photo & Signature Size Chart</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Always verify the latest official notification PDF for exam-specific instructions.</p>
     <table class="spec-table">
       <thead>
         <tr>
@@ -118,46 +119,39 @@
       <tbody>
         <tr>
           <td>SSC (CGL, CHSL, GD, MTS)</td>
-          <td>20 KB – 50 KB (3.5 cm × 4.5 cm)</td>
-          <td>10 KB – 20 KB (4.0 cm × 2.0 cm)</td>
+          <td>20 KB – 50 KB (3.5 cm × 4.5 cm / ~200×230 px)</td>
+          <td>10 KB – 20 KB (4.0 cm × 2.0 cm / ~140×60 px)</td>
         </tr>
         <tr>
-          <td>UPSC (IAS, NDA, CDS)</td>
-          <td>20 KB – 300 KB (350×350 to 1000×1000 px)</td>
-          <td>20 KB – 300 KB (350×350 to 1000×1000 px)</td>
+          <td>RRB / Railway (NTPC, Group D)</td>
+          <td>20 KB – 50 KB (240 × 320 px, white background)</td>
+          <td>10 KB – 40 KB (140 × 60 px, running hand)</td>
         </tr>
         <tr>
-          <td>RRB (NTPC, Group D, ALP)</td>
+          <td>IBPS / SBI Banking Exams</td>
           <td>20 KB – 50 KB (200 × 230 px)</td>
-          <td>10 KB – 40 KB (140 × 60 px)</td>
+          <td>10 KB – 20 KB (140 × 60 px, black ink)</td>
         </tr>
         <tr>
-          <td>UP Police / CTET / UPTET</td>
+          <td>UPSSSC / State Teaching Exams</td>
           <td>20 KB – 50 KB (3.5 cm × 4.5 cm)</td>
-          <td>5 KB – 20 KB (3.5 cm × 1.5 cm)</td>
+          <td>10 KB – 30 KB (3.5 cm × 1.5 cm)</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Important Tips to Avoid Form Rejection</h2>
-    <ul>
-      <li><strong>Use a Plain Light Background:</strong> Always capture your passport photograph against a plain white or light-colored background without shadows.</li>
-      <li><strong>Sign on Unruled White Paper:</strong> Write your signature with a black or dark blue ballpoint pen on clean white paper and crop tightly around the edges before resizing.</li>
-      <li><strong>100% Privacy Guarantee:</strong> All image compression happens locally inside your web browser using HTML5 Canvas. Your personal photos and signatures are never uploaded to any external server.</li>
-    </ul>
-
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
-      <strong>1. How can I reduce a photo to exactly 20KB or 50KB without blurring?</strong>
-      <p>Upload your clear original image, select the 20 KB or 50 KB preset, and click Resize. Our binary-search compression algorithm automatically finds the highest possible JPEG quality that stays strictly under your target KB limit.</p>
+      <strong>1. Are my personal photos or signatures uploaded to any server?</strong>
+      <p>No. All resizing and KB compression happens locally inside your browser using HTML5 Canvas. Your files never leave your phone or laptop.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Does this tool convert PNG images to JPG automatically?</strong>
-      <p>Yes. Whether you upload a PNG, WEBP, or JPG file, the tool outputs a clean, standard JPG image with a solid white background—which is accepted by almost all government exam portals.</p>
+      <strong>2. Why should signature be in black ink on white paper?</strong>
+      <p>Most exam portals (including IBPS, SSC, and RRB) require signatures signed with a black ballpoint pen on unruled white paper so optical scanners read strokes cleanly.</p>
     </div>
     <div class="faq-item">
-      <strong>3. Are my photos stored on OneClickToolsy servers?</strong>
-      <p>No. Everything runs offline inside your browser memory once the page loads, ensuring complete security for your documents.</p>
+      <strong>3. What if my image becomes blurry at very low KB (like 15 KB)?</strong>
+      <p>Crop unnecessary background margins around your face or signature before uploading so the available KB is used strictly on the main subject.</p>
     </div>
   </div>
 </div>
@@ -172,69 +166,63 @@
 </footer>
 
 <script>
-  let originalImage = null;
-  let originalSizeKB = 0;
+  let rawFile = null;
 
-  function handleFile(e) {
-    const file = e.target.files[0];
+  function applyPreset(w, h, kb) {
+    document.getElementById('targetW').value = w;
+    document.getElementById('targetH').value = h;
+    document.getElementById('targetKb').value = kb;
+  }
+
+  function loadFile(file) {
     if (!file) return;
-    originalSizeKB = (file.size / 1024).toFixed(2);
-    document.getElementById('fileInfo').innerText = `Selected: ${file.name} (${originalSizeKB} KB)`;
+    rawFile = file;
+    document.getElementById('uploadLabel').innerText = `✅ Selected: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+  }
+
+  function resizeNow() {
+    if (!rawFile) {
+      alert("Please select an image file first.");
+      return;
+    }
+    const w = parseInt(document.getElementById('targetW').value, 10) || 200;
+    const h = parseInt(document.getElementById('targetH').value, 10) || 230;
+    const maxBytes = (parseFloat(document.getElementById('targetKb').value) || 50) * 1024;
+
     const reader = new FileReader();
-    reader.onload = function(ev) {
+    reader.onload = function (e) {
       const img = new Image();
-      img.onload = function() { originalImage = img; };
-      img.src = ev.target.result;
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let minQ = 0.05, maxQ = 0.98, bestDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        for (let i = 0; i < 10; i++) {
+          const midQ = (minQ + maxQ) / 2;
+          const dataUrl = canvas.toDataURL('image/jpeg', midQ);
+          const byteLen = Math.round((dataUrl.length - 23) * 0.75);
+          if (byteLen <= maxBytes) {
+            bestDataUrl = dataUrl;
+            minQ = midQ;
+          } else {
+            maxQ = midQ;
+          }
+        }
+
+        const finalKb = ((bestDataUrl.length - 23) * 0.75 / 1024).toFixed(1);
+        document.getElementById('resMeta').innerText = `✅ Done! New Size: ${finalKb} KB (${w} × ${h} px)`;
+        document.getElementById('resPreview').src = bestDataUrl;
+        document.getElementById('dlBtn').href = bestDataUrl;
+        document.getElementById('resultBox').style.display = 'block';
+      };
+      img.src = e.target.result;
     };
-    reader.readAsDataURL(file);
-  }
-
-  function setPreset(kb, w, h) {
-    document.getElementById('targetKB').value = kb;
-    document.getElementById('imgWidth').value = w;
-    document.getElementById('imgHeight').value = h;
-  }
-
-  function compressImage() {
-    if (!originalImage) { alert("Please select a photo or signature first!"); return; }
-    const targetKB = parseFloat(document.getElementById('targetKB').value) || 40;
-    const customW = parseInt(document.getElementById('imgWidth').value);
-    const customH = parseInt(document.getElementById('imgHeight').value);
-
-    const canvas = document.createElement('canvas');
-    let width = customW || originalImage.width;
-    let height = customH || originalImage.height;
-
-    if (!customW && !customH && width > 1000) {
-      height = Math.round((height * 1000) / width);
-      width = 1000;
-    }
-
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(originalImage, 0, 0, width, height);
-
-    let minQ = 0.05, maxQ = 0.98, bestDataUrl = canvas.toDataURL('image/jpeg', 0.5);
-    for (let i = 0; i < 10; i++) {
-      let midQ = (minQ + maxQ) / 2;
-      let dataUrl = canvas.toDataURL('image/jpeg', midQ);
-      let sizeKB = Math.round((dataUrl.length * 3) / 4) / 1024;
-      if (sizeKB <= targetKB) {
-        bestDataUrl = dataUrl;
-        minQ = midQ;
-      } else {
-        maxQ = midQ;
-      }
-    }
-
-    const finalKB = (Math.round((bestDataUrl.length * 3) / 4) / 1024).toFixed(2);
-    document.getElementById('previewImg').src = bestDataUrl;
-    document.getElementById('downloadLink').href = bestDataUrl;
-    document.getElementById('sizeSummary').innerText = `Original: ${originalSizeKB} KB → New Size: ${finalKB} KB (${width}×${height} px)`;
-    document.getElementById('resultBox').style.display = 'block';
+    reader.readAsDataURL(rawFile);
   }
 </script>
 </body>
