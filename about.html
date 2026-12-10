@@ -3,44 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loan Eligibility Calculator (Home & Personal Loan Limit) - OneClickToolsy</title>
-  <meta name="description" content="Check how much Home Loan or Personal Loan you can get based on your monthly salary, existing EMIs, interest rate, and tenure using bank FOIR rules." />
+  <title>About Us - OneClickToolsy | Free Online Utility & Finance Tools</title>
+  <meta name="description" content="Learn about OneClickToolsy—a fast, privacy-first suite of 22 free online calculators, document generators, image tools, and everyday utilities." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
     header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
     .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
     .logo span { color: #93c5fd; }
     .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
-    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
-    .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
-    .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .main-banner h2 { font-size: 2.1rem; color: #16a34a; margin-top: 0.2rem; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
-    .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
-    .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
-    .s-card strong { font-size: 1.1rem; color: #0f172a; }
-    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
-    .info-section h2:first-child { margin-top: 0; }
-    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
-    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
-    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .content-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { font-size: 1.85rem; margin-bottom: 0.5rem; color: #0f172a; }
+    .subtitle { color: var(--muted); margin-bottom: 1.6rem; font-size: 0.98rem; }
+    h2 { font-size: 1.28rem; margin: 1.6rem 0 0.7rem; color: #1e3a8a; }
+    p, li { color: #334155; font-size: 0.96rem; margin-bottom: 0.85rem; }
+    ul { padding-left: 1.35rem; margin-bottom: 1.2rem; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+    .h-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 1.1rem; }
+    .h-card strong { display: block; color: #1e3a8a; font-size: 1rem; margin-bottom: 0.3rem; }
+    .h-card span { font-size: 0.88rem; color: #475569; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.7rem 0.85rem; text-align: left; }
     .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
-    .faq-item { margin-bottom: 1rem; }
-    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
     footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
     footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
@@ -55,117 +42,65 @@
 </header>
 
 <div class="container">
-  <div class="tool-box">
-    <h1>🏦 Loan Eligibility Calculator</h1>
-    <p class="subtitle">Estimate the maximum Home Loan or Personal Loan amount banks typically approve based on your monthly income and existing EMIs.</p>
+  <div class="content-box">
+    <h1>About OneClickToolsy</h1>
+    <p class="subtitle">Simple, fast, and privacy-respecting online utilities built to solve everyday calculations, document drafts, and digital tasks in one click.</p>
 
-    <div class="grid">
-      <div>
-        <label>Net Monthly Income (₹)</label>
-        <input type="number" id="monthlyIncome" value="60000" min="5000" />
+    <p><strong>OneClickToolsy</strong> was created with a straightforward mission: everyday financial math, exam photo resizing, formal letter drafting, and quick text or unit conversions should not require heavy software downloads, account sign-ups, or invasive data collection.</p>
+
+    <div class="highlight-grid">
+      <div class="h-card">
+        <strong>🔒 Client-Side Privacy</strong>
+        <span>Calculations, image compression, and document formatting run locally inside your browser—your personal inputs are not uploaded to external servers.</span>
       </div>
-      <div>
-        <label>Existing Monthly EMIs (₹)</label>
-        <input type="number" id="existingEmi" value="5000" min="0" />
+      <div class="h-card">
+        <strong>⚡ Instant & Mobile-Ready</strong>
+        <span>Lightweight pages designed to load smoothly on both smartphones and desktop browsers without clutter.</span>
       </div>
-      <div>
-        <label>Loan Type / FOIR Limit</label>
-        <select id="loanCategory" onchange="updateDefaultRate()">
-          <option value="home">Home Loan (Up to 55% FOIR @ ~8.5%)</option>
-          <option value="personal">Personal Loan (Up to 50% FOIR @ ~12%)</option>
-          <option value="car">Car Loan (Up to 50% FOIR @ ~9.2%)</option>
-        </select>
-      </div>
-      <div>
-        <label>Interest Rate (% p.a.)</label>
-        <input type="number" id="rate" value="8.5" step="0.1" min="1" />
-      </div>
-      <div>
-        <label>Desired Tenure (Years)</label>
-        <input type="number" id="tenureYears" value="20" min="1" max="30" />
+      <div class="h-card">
+        <strong>🆓 Free Access for Everyone</strong>
+        <span>All 22 utilities are freely accessible without paywalls, supported cleanly through non-intrusive advertising.</span>
       </div>
     </div>
 
-    <button class="btn-primary" onclick="checkEligibility()">⚡ Check Maximum Loan Eligibility</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="main-banner">
-        <span>Estimated Maximum Loan Amount</span>
-        <h2 id="maxLoanOut">₹0</h2>
-      </div>
-      <div class="stats-grid">
-        <div class="s-card">
-          <small>Max Allowed Monthly EMI</small>
-          <strong id="maxEmiOut">₹0</strong>
-        </div>
-        <div class="s-card">
-          <small>FOIR Ratio Applied</small>
-          <strong id="foirOut">55%</strong>
-        </div>
-        <div class="s-card">
-          <small>Existing EMI Deducted</small>
-          <strong id="oldEmiOut" style="color:#d97706;">₹0</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-section">
-    <h2>How Do Banks Calculate Loan Eligibility (FOIR Rule)?</h2>
-    <p>Banks and housing finance companies evaluate your repayment capacity using the <strong>Fixed Obligation to Income Ratio (FOIR)</strong>. Generally, lenders allow 50% to 55% of your net monthly take-home income to go toward all combined loan EMIs.</p>
-    <ul>
-      <li><strong>Step 1:</strong> Enter your net monthly in-hand salary or average monthly business income.</li>
-      <li><strong>Step 2:</strong> Enter any ongoing EMIs (such as an existing bike, car, credit card EMI, or personal loan).</li>
-      <li><strong>Step 3:</strong> Select the loan type, expected interest rate, and tenure to see your maximum eligible principal amount.</li>
-    </ul>
-
-    <h2>Approximate Home Loan Eligibility by Monthly Salary</h2>
-    <p style="font-size:0.86rem; color:#64748b;">*Illustrative estimates assuming zero existing EMIs, 8.5% p.a. interest rate, 20-year tenure, and 50%–55% FOIR.</p>
+    <h2>What You Can Do on OneClickToolsy</h2>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Net Monthly Income</th>
-          <th>Max Comfortable EMI</th>
-          <th>Approx. Home Loan Eligibility (20 Yrs)</th>
+          <th>Tool Category</th>
+          <th>Included Utilities</th>
+          <th>Primary Audience</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>₹30,000 / month</td>
-          <td>₹15,000 – ₹16,500</td>
-          <td>~₹17.2 Lakhs – ₹19.0 Lakhs</td>
+          <td><strong>Finance & Tax Calculators</strong></td>
+          <td>Loan EMI, Loan Eligibility, Income Tax (New vs. Old), SIP & Lumpsum, FD/RD, VAT/GST, Mortgage, Salary CTC, Currency, Discount & Tip, EV Savings</td>
+          <td>Salaried professionals, homebuyers, investors, and small business owners</td>
         </tr>
         <tr>
-          <td>₹50,000 / month</td>
-          <td>₹25,000 – ₹27,500</td>
-          <td>~₹28.8 Lakhs – ₹31.6 Lakhs</td>
+          <td><strong>Document & Letter Generators</strong></td>
+          <td>Bank Application Generator, 11-Month Rent Agreement, Legal Affidavit Maker</td>
+          <td>Students, tenants, landlords, and bank account holders</td>
         </tr>
         <tr>
-          <td>₹80,000 / month</td>
-          <td>₹40,000 – ₹44,000</td>
-          <td>~₹46.0 Lakhs – ₹50.7 Lakhs</td>
+          <td><strong>Student & Exam Utilities</strong></td>
+          <td>Sarkari Exam Photo & Signature Resizer, Age & Exam Cutoff Calculator, Percentage & CGPA Marks Calculator</td>
+          <td>Competitive exam aspirants and university students</td>
         </tr>
         <tr>
-          <td>₹1,20,000 / month</td>
-          <td>₹60,000 – ₹66,000</td>
-          <td>~₹69.1 Lakhs – ₹76.0 Lakhs</td>
+          <td><strong>Daily Web & Health Tools</strong></td>
+          <td>Image Compressor, Word Counter, QR Code & Password Generator, Unit Converter, BMI Calculator, Date Calculator</td>
+          <td>Writers, developers, designers, and everyday web users</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Frequently Asked Questions (FAQs)</h2>
-    <div class="faq-item">
-      <strong>1. How can I increase my home loan eligibility?</strong>
-      <p>You can boost your eligible loan amount by adding an earning co-applicant (spouse or parent), closing small existing personal loans before applying, opting for a longer tenure (up to 25–30 years), and maintaining a credit score above 750.</p>
-    </div>
-    <div class="faq-item">
-      <strong>2. Does credit score affect loan eligibility?</strong>
-      <p>Yes. Most lenders look for a credit score of 700–750+ for quick approval and lower interest rates. A lower score can reduce your sanctioned amount or increase the interest rate.</p>
-    </div>
-    <div class="faq-item">
-      <strong>3. Is my salary or EMI information stored anywhere?</strong>
-      <p>No. Every calculation runs locally inside your browser tab. None of your financial inputs are stored or transmitted to any server.</p>
-    </div>
+    <h2>Our Editorial & Accuracy Standards</h2>
+    <p>Each tool on OneClickToolsy is accompanied by plain-language explanations, standard formulas, and practical reference tables so users understand how results are derived. While we regularly review tax slabs, banking formulas, and exam guidelines to keep tools helpful, outputs from financial and legal draft utilities should be treated as planning estimates and verified with qualified professionals or official portals where required.</p>
+
+    <h2>Get in Touch</h2>
+    <p>Have a suggestion for a new tool, noticed a bug, or want to report a broken feature? Visit our <a href="contact.html" style="color:#2563eb; font-weight:600;">Contact Page</a>—we welcome user feedback to keep improving OneClickToolsy.</p>
   </div>
 </div>
 
@@ -178,53 +113,5 @@
   <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
 </footer>
 
-<script>
-  function updateDefaultRate() {
-    const cat = document.getElementById('loanCategory').value;
-    if (cat === 'home') {
-      document.getElementById('rate').value = '8.5';
-      document.getElementById('tenureYears').value = '20';
-    } else if (cat === 'personal') {
-      document.getElementById('rate').value = '12.0';
-      document.getElementById('tenureYears').value = '5';
-    } else {
-      document.getElementById('rate').value = '9.2';
-      document.getElementById('tenureYears').value = '7';
-    }
-  }
-
-  function fmt(n) {
-    return '₹' + Math.round(n).toLocaleString('en-IN');
-  }
-
-  function checkEligibility() {
-    const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
-    const existing = parseFloat(document.getElementById('existingEmi').value) || 0;
-    const cat = document.getElementById('loanCategory').value;
-    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
-    const years = parseFloat(document.getElementById('tenureYears').value) || 0;
-
-    if (income <= 0 || annualRate <= 0 || years <= 0) {
-      alert("Please enter valid positive values for income, interest rate, and tenure.");
-      return;
-    }
-
-    const foir = cat === 'home' ? 0.55 : 0.50;
-    const maxTotalEmi = income * foir;
-    const availableEmi = Math.max(0, maxTotalEmi - existing);
-
-    const r = annualRate / 12 / 100;
-    const n = years * 12;
-    const maxLoan = availableEmi > 0
-      ? availableEmi * ((Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n)))
-      : 0;
-
-    document.getElementById('maxLoanOut').innerText = fmt(maxLoan);
-    document.getElementById('maxEmiOut').innerText = fmt(availableEmi) + ' / mo';
-    document.getElementById('foirOut').innerText = Math.round(foir * 100) + '%';
-    document.getElementById('oldEmiOut').innerText = fmt(existing) + ' / mo';
-    document.getElementById('resultBox').style.display = 'block';
-  }
-</script>
 </body>
 </html>
