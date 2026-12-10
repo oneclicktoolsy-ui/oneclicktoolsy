@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salary & Hourly Paycheck Calculator (Take-Home Pay) - OneClickToolsy</title>
-  <meta name="description" content="Convert hourly wage to annual salary or annual package to monthly, bi-weekly, weekly, and hourly take-home pay online for free." />
+  <title>CTC to In-Hand Salary Calculator (Monthly Take-Home & PF Breakdown) - OneClickToolsy</title>
+  <meta name="description" content="Calculate your exact monthly in-hand take-home salary from Annual CTC with Basic pay, EPF deduction, Professional Tax, and annual bonus breakdown." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -18,24 +18,31 @@
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.78rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; }
-    .sal-main { text-align: center; margin-bottom: 1.2rem; }
-    .sal-main span { font-size: 0.92rem; color: #166534; font-weight: 600; display: block; }
-    .sal-main strong { font-size: 2.1rem; color: #15803d; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; text-align: center; }
-    .stat-card { background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid #dcfce7; }
-    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
-    .stat-card strong { font-size: 1.12rem; color: #0f172a; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
+    .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .main-banner h2 { font-size: 2.1rem; color: #16a34a; margin-top: 0.2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
+    .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
+    .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .s-card strong { font-size: 1.08rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -49,88 +56,174 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>💼 Salary & Hourly Paycheck Calculator</h1>
-    <p class="subtitle">Convert between Hourly Rate, Monthly Salary, and Annual Package—with instant take-home pay breakdown after tax/deductions.</p>
+    <h1>💼 CTC to In-Hand Salary Calculator</h1>
+    <p class="subtitle">Convert your annual Cost to Company (CTC) offer letter package into exact monthly take-home salary after PF and tax deductions.</p>
 
     <div class="grid">
       <div>
-        <label>Pay Amount ($ / ₹ / £ / €)</label>
-        <input type="number" id="payInput" value="35" min="1" step="0.5" />
+        <label>Annual CTC Package (₹)</label>
+        <input type="number" id="annualCtc" value="800000" min="10000" />
       </div>
       <div>
-        <label>Pay Frequency</label>
-        <select id="payFreq">
-          <option value="hourly">Per Hour (Hourly Rate)</option>
-          <option value="monthly">Per Month (Monthly Salary)</option>
-          <option value="annual">Per Year (Annual CTC / Salary)</option>
+        <label>Annual Performance Bonus / Variable (₹)</label>
+        <input type="number" id="bonusAmt" value="50000" min="0" />
+      </div>
+      <div>
+        <label>Basic Salary (% of Fixed CTC)</label>
+        <select id="basicPct">
+          <option value="40">40% of Fixed CTC</option>
+          <option value="50" selected>50% of Fixed CTC (Standard)</option>
         </select>
       </div>
       <div>
-        <label>Working Hours per Week</label>
-        <input type="number" id="hoursWeek" value="40" min="1" max="100" />
+        <label>EPF (Provident Fund) Option</label>
+        <select id="pfMode">
+          <option value="full" selected>12% of Basic Pay (Standard EPF)</option>
+          <option value="capped">₹1,800 / month Statutory Cap</option>
+          <option value="none">No EPF Deduction (Contract / Freelance)</option>
+        </select>
       </div>
       <div>
-        <label>Estimated Tax / PF Deduction (%)</label>
-        <input type="number" id="taxDedPct" value="15" min="0" max="60" step="0.5" />
+        <label>Monthly Professional Tax (₹)</label>
+        <input type="number" id="profTax" value="200" min="0" max="2500" />
+      </div>
+      <div>
+        <label>Monthly Income Tax / TDS (₹)</label>
+        <input type="number" id="monthlyTds" value="0" min="0" />
       </div>
     </div>
 
-    <button class="btn-primary" onclick="calcSalary()">⚡ Calculate Take-Home Salary</button>
+    <button class="btn-primary" onclick="calcSalary()">⚡ Calculate Monthly In-Hand Salary</button>
 
     <div class="result-box" id="resultBox">
-      <div class="sal-main">
-        <span>Estimated Monthly Take-Home Pay (Net)</span>
-        <strong id="netMonthlyOut">0</strong>
+      <div class="main-banner">
+        <span>Estimated Monthly In-Hand Salary</span>
+        <h2 id="inHandOut">₹0 / mo</h2>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><span>Net Annual Income</span><strong id="netAnnualOut">0</strong></div>
-        <div class="stat-card"><span>Gross Annual Income</span><strong id="grossAnnualOut">0</strong></div>
-        <div class="stat-card"><span>Net Bi-Weekly (2 Wks)</span><strong id="netBiWeeklyOut">0</strong></div>
-        <div class="stat-card"><span>Net Hourly Rate</span><strong id="netHourlyOut">0</strong></div>
+        <div class="s-card">
+          <small>Monthly Gross Salary</small>
+          <strong id="grossMoOut">₹0</strong>
+        </div>
+        <div class="s-card">
+          <small>Total PF (Employee + Employer)</small>
+          <strong id="pfTotalOut" style="color:#d97706;">₹0 / mo</strong>
+        </div>
+        <div class="s-card">
+          <small>Total Monthly Deductions</small>
+          <strong id="dedOut" style="color:#dc2626;">₹0 / mo</strong>
+        </div>
+        <div class="s-card">
+          <small>Net Annual Take-Home</small>
+          <strong id="netYearOut" style="color:#1e3a8a;">₹0 / yr</strong>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How Annual & Hourly Salary Conversion Works</h2>
+    <h2>Why Is In-Hand Salary Lower Than Annual CTC?</h2>
+    <p><strong>Cost to Company (CTC)</strong> is the total annual expense an employer incurs on hiring you—it includes direct monthly pay as well as indirect benefits like Employer EPF contribution, gratuity, health insurance, and annual variable bonuses.</p>
     <ul>
-      <li><strong>Standard 52-Week Year:</strong> At 40 hours per week across 52 weeks (2,080 working hours/year), an hourly rate of <strong>$35/hr</strong> equals <strong>$72,800/year</strong> gross.</li>
-      <li><strong>Remote & Freelance Planning:</strong> Use the tax/deduction percentage field to estimate net in-hand pay after income tax, PF, or self-employment deductions.</li>
+      <li><strong>Gross Salary:</strong> Fixed Annual CTC minus Employer EPF contribution and Gratuity.</li>
+      <li><strong>Employee EPF (12% of Basic):</strong> Deducted directly from your monthly gross salary and deposited into your UAN Provident Fund account alongside the employer's matching 12% share.</li>
+      <li><strong>Professional Tax & Income Tax (TDS):</strong> State-levied Professional Tax (usually ₹200/month in states like Maharashtra, Karnataka, West Bengal, Gujarat, and Telangana; ₹0 in Delhi/UP) plus applicable monthly Income Tax TDS.</li>
     </ul>
+
+    <h2>Typical Indian Salary Structure Breakdown</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Exact allowance percentages vary by company HR policy and offer letter structure.</p>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Salary Component</th>
+          <th>Typical Share</th>
+          <th>Tax & Take-Home Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Basic Salary</td>
+          <td>40% – 50% of CTC</td>
+          <td>Fully taxable; determines EPF and HRA calculations</td>
+        </tr>
+        <tr>
+          <td>House Rent Allowance (HRA)</td>
+          <td>40% – 50% of Basic</td>
+          <td>Part of monthly payout; exempt under Old Tax Regime if paying rent</td>
+        </tr>
+        <tr>
+          <td>Employer + Employee EPF</td>
+          <td>12% + 12% of Basic</td>
+          <td>Deducted from CTC before monthly bank credit (builds retirement corpus)</td>
+        </tr>
+        <tr>
+          <td>Special / Flexi Allowances</td>
+          <td>Balancing component</td>
+          <td>Credited monthly with salary; generally taxable</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Why does CTC include both Employer PF and Employee PF?</strong>
+      <p>From a company's accounting view, the 12% employer PF contribution is part of your hiring cost (CTC), while your own 12% employee PF is deducted from your gross pay—so effectively 24% of Basic goes toward PF rather than monthly cash in hand.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. How can I estimate my monthly Income Tax TDS?</strong>
+      <p>Use our <strong>Income Tax Calculator</strong> on OneClickToolsy to check your annual tax liability, then divide that figure by 12 to enter in the Monthly TDS field above.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Are my salary or CTC numbers stored anywhere?</strong>
+      <p>No. All calculations execute locally inside your browser tab; none of your compensation details are saved or transmitted.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
-  function calcSalary() {
-    const amt = parseFloat(document.getElementById('payInput').value);
-    const freq = document.getElementById('payFreq').value;
-    const hrs = parseFloat(document.getElementById('hoursWeek').value) || 40;
-    const taxPct = parseFloat(document.getElementById('taxDedPct').value) || 0;
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
 
-    if (!amt || amt <= 0) {
-      alert("Please enter a valid Pay Amount!");
+  function calcSalary() {
+    const ctc = parseFloat(document.getElementById('annualCtc').value) || 0;
+    const bonus = parseFloat(document.getElementById('bonusAmt').value) || 0;
+    const basicRatio = (parseFloat(document.getElementById('basicPct').value) || 50) / 100;
+    const pfMode = document.getElementById('pfMode').value;
+    const pt = parseFloat(document.getElementById('profTax').value) || 0;
+    const tds = parseFloat(document.getElementById('monthlyTds').value) || 0;
+
+    if (ctc <= 0 || bonus < 0 || bonus >= ctc) {
+      alert("Please enter a valid Annual CTC greater than the annual bonus.");
       return;
     }
 
-    let grossAnnual = 0;
-    if (freq === 'hourly') grossAnnual = amt * hrs * 52;
-    else if (freq === 'monthly') grossAnnual = amt * 12;
-    else grossAnnual = amt;
+    const fixedAnnual = ctc - bonus;
+    const monthlyBasic = (fixedAnnual * basicRatio) / 12;
 
-    const netAnnual = grossAnnual * (1 - taxPct / 100);
-    const netMonthly = netAnnual / 12;
-    const netBiWeekly = netAnnual / 26;
-    const netHourly = netAnnual / (hrs * 52);
+    let monthlyPfEach = 0;
+    if (pfMode === 'full') monthlyPfEach = monthlyBasic * 0.12;
+    else if (pfMode === 'capped') monthlyPfEach = Math.min(1800, monthlyBasic * 0.12);
 
-    const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const monthlyGross = (fixedAnnual / 12) - monthlyPfEach;
+    const totalMonthlyDeductions = monthlyPfEach + pt + tds;
+    const monthlyInHand = Math.max(0, monthlyGross - totalMonthlyDeductions);
+    const annualTakeHome = monthlyInHand * 12;
 
-    document.getElementById('netMonthlyOut').innerText = fmt(netMonthly);
-    document.getElementById('netAnnualOut').innerText = fmt(netAnnual);
-    document.getElementById('grossAnnualOut').innerText = fmt(grossAnnual);
-    document.getElementById('netBiWeeklyOut').innerText = fmt(netBiWeekly);
-    document.getElementById('netHourlyOut').innerText = fmt(netHourly) + "/hr";
+    document.getElementById('inHandOut').innerText = fmt(monthlyInHand) + ' / mo';
+    document.getElementById('grossMoOut').innerText = fmt(monthlyGross);
+    document.getElementById('pfTotalOut').innerText = fmt(monthlyPfEach * 2) + ' / mo';
+    document.getElementById('dedOut').innerText = fmt(totalMonthlyDeductions) + ' / mo';
+    document.getElementById('netYearOut').innerText = fmt(annualTakeHome) + ' / yr';
     document.getElementById('resultBox').style.display = 'block';
   }
 </script>
