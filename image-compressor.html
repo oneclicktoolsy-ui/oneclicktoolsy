@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Online Image Compressor & WebP Converter - OneClickToolsy</title>
-  <meta name="description" content="Compress JPG, PNG, and WebP images online up to 80% smaller without losing quality. 100% private client-side image optimizer." />
+  <title>Online Image Compressor (Reduce JPG, PNG & WebP Size) - OneClickToolsy</title>
+  <meta name="description" content="Compress JPG, PNG, and WebP images online without losing visible clarity. Reduce file size by up to 80% directly in your browser for websites, emails, and forms." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -17,29 +17,34 @@
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .upload-area { border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; margin-bottom: 1.5rem; transition: 0.2s; }
-    .upload-area:hover { background: #dbeafe; }
-    .upload-area strong { display: block; font-size: 1.05rem; color: #1e3a8a; margin-bottom: 0.3rem; }
-    .upload-area span { font-size: 0.85rem; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #334155; }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
-    select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.98rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.95rem; }
+    .upload-box { border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 12px; padding: 1.7rem 1rem; text-align: center; cursor: pointer; margin-bottom: 1.4rem; }
+    .upload-box input { display: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select { width: 100%; padding: 0.72rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.5rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; text-align: center; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
-    .stat-card { background: #fff; padding: 0.9rem; border-radius: 10px; border: 1px solid #dcfce7; }
-    .stat-card span { display: block; font-size: 0.8rem; color: var(--muted); }
-    .stat-card strong { font-size: 1.15rem; color: #0f172a; }
-    .preview-img { max-width: 100%; max-height: 260px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 1rem; }
-    .btn-download { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 0.85rem 1.8rem; border-radius: 10px; font-weight: 700; font-size: 1rem; }
+    .result-box { display: none; margin-top: 1.8rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .stat-pill { background: #fff; border: 1px solid #dcfce7; padding: 0.75rem; border-radius: 8px; }
+    .stat-pill small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .stat-pill strong { font-size: 1.05rem; color: #0f172a; }
+    .result-box img { max-width: 260px; max-height: 220px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 0.6rem 0; background: #fff; }
+    .btn-download { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 0.82rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.96rem; margin-top: 0.5rem; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
-    .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
-    .info-section ul { padding-left: 1.3rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .info-section h2:first-child { margin-top: 0; }
+    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -53,34 +58,35 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🗜️ Free Online Image Compressor & WebP Converter</h1>
-    <p class="subtitle">Reduce image file size by up to 80% for websites, emails, and uploads while keeping crisp visual clarity. 100% browser-based & private.</p>
+    <h1>🗜️ Online Image Compressor (JPG / PNG / WebP)</h1>
+    <p class="subtitle">Shrink large photos and graphics for faster website loading, email attachments, and online portal uploads—right inside your browser.</p>
 
-    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-      <strong>📂 Click here to Select Image (JPG, PNG, WEBP)</strong>
-      <span id="fileNameLabel">No image selected yet</span>
-      <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
+    <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+      <input type="file" id="fileInput" accept="image/*" onchange="handleUpload(this.files[0])" />
+      <p style="font-weight:700; color:#1e3a8a;" id="fileLabel">📁 Click to select an image (JPG, PNG, WebP)</p>
+      <small style="color:#64748b;">Private client-side compression — your photos never leave your device</small>
     </div>
 
     <div class="grid">
       <div>
-        <label>Compression Quality: <span id="qualityVal" style="color:#2563eb;">75%</span></label>
-        <input type="range" id="qualityRange" min="10" max="95" value="75" oninput="document.getElementById('qualityVal').innerText = this.value + '%'" />
+        <label>Compression Quality: <span id="qVal" style="color:#2563eb;">75%</span></label>
+        <input type="range" id="qualityRange" min="15" max="95" value="75" oninput="document.getElementById('qVal').innerText = this.value + '%'" />
       </div>
       <div>
-        <label>Output Format</label>
+        <label>Output Image Format</label>
         <select id="outFormat">
-          <option value="image/jpeg">JPG (Universal Compatibility)</option>
-          <option value="image/webp">WebP (Smallest Size for Websites)</option>
+          <option value="image/jpeg" selected>JPEG (.jpg) — Best for Photos</option>
+          <option value="image/webp">WebP (.webp) — Smallest Web Size</option>
+          <option value="image/png">PNG (.png) — Lossless Graphics</option>
         </select>
       </div>
       <div>
-        <label>Max Width (Optional Resize)</label>
+        <label>Max Width Limit</label>
         <select id="maxWidth">
-          <option value="0">Keep Original Dimensions</option>
-          <option value="1920">1920px (Full HD Web)</option>
-          <option value="1280">1280px (Blog / Social)</option>
-          <option value="800">800px (Lightweight Thumbnail)</option>
+          <option value="0" selected>Keep Original Resolution</option>
+          <option value="1920">1920 px (Full HD Web)</option>
+          <option value="1280">1280 px (Blog / Social Post)</option>
+          <option value="800">800 px (Fast Email / Portal)</option>
         </select>
       </div>
     </div>
@@ -88,62 +94,119 @@
     <button class="btn-primary" onclick="compressImage()">⚡ Compress Image Now</button>
 
     <div class="result-box" id="resultBox">
-      <div class="stats-grid">
-        <div class="stat-card"><span>Original Size</span><strong id="origSizeOut">0 KB</strong></div>
-        <div class="stat-card"><span>Compressed Size</span><strong id="compSizeOut" style="color:#15803d;">0 KB</strong></div>
-        <div class="stat-card"><span>Size Saved</span><strong id="savedPctOut" style="color:#2563eb;">0%</strong></div>
+      <div class="stats-row">
+        <div class="stat-pill">
+          <small>Original Size</small>
+          <strong id="origSizeOut">0 KB</strong>
+        </div>
+        <div class="stat-pill">
+          <small>Compressed Size</small>
+          <strong id="newSizeOut" style="color:#16a34a;">0 KB</strong>
+        </div>
+        <div class="stat-pill">
+          <small>Space Saved</small>
+          <strong id="savedPctOut" style="color:#1e3a8a;">0%</strong>
+        </div>
       </div>
-      <img id="previewImg" class="preview-img" alt="Compressed preview" /><br />
-      <a id="downloadLink" class="btn-download" download="compressed-image.jpg">⬇️ Download Compressed Image</a>
+      <img id="previewImg" alt="Compressed preview" />
+      <br />
+      <a id="downloadLink" class="btn-download" download="compressed-oneclicktoolsy.jpg">⬇️ Download Compressed Image</a>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>Why Compress Images Before Uploading?</h2>
+    <h2>Why Compress Images Before Uploading to Websites or Forms?</h2>
+    <p>Modern smartphone cameras capture photos ranging from 3 MB to 10 MB per image. Compressing images reduces file weight by 50% to 85% while keeping visual sharpness intact—making web pages load faster, improving Core Web Vitals, and helping documents pass strict upload limits.</p>
     <ul>
-      <li><strong>Faster Website & SEO Boost:</strong> Converting heavy PNG/JPG photos into compressed <strong>WebP</strong> or optimized <strong>JPG</strong> improves page load speed and Google Core Web Vitals.</li>
-      <li><strong>Zero Server Uploads:</strong> Your photos are compressed locally inside your browser using HTML5 Canvas—nothing is ever uploaded or stored on any server.</li>
+      <li><strong>Step 1:</strong> Upload any JPG, PNG, or WebP file from your phone or computer.</li>
+      <li><strong>Step 2:</strong> Choose your preferred quality level (70%–80% offers the best balance of clarity and small file size) and output format.</li>
+      <li><strong>Step 3:</strong> Click <strong>Compress Image Now</strong>, verify the size reduction, and download your optimized image.</li>
     </ul>
+
+    <h2>JPEG vs. WebP vs. PNG: Which Format Should You Pick?</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Image Format</th>
+          <th>Compression Type</th>
+          <th>Best Recommended Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JPEG (.jpg)</strong></td>
+          <td>Lossy (adjustable quality)</td>
+          <td>Camera photos, portraits, exam portals, and email attachments</td>
+        </tr>
+        <tr>
+          <td><strong>WebP (.webp)</strong></td>
+          <td>Modern Lossy & Lossless</td>
+          <td>Websites, blogs, and e-commerce product pages (typically 25%–35% smaller than JPG)</td>
+        </tr>
+        <tr>
+          <td><strong>PNG (.png)</strong></td>
+          <td>Lossless</td>
+          <td>Logos, screenshots, text diagrams, and images needing transparent backgrounds</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. Are my photos uploaded to an external server during compression?</strong>
+      <p>No. Compression happens locally inside your browser using HTML5 Canvas, keeping your personal photos and scanned documents private on your device.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Why didn't my PNG file shrink much when keeping PNG format?</strong>
+      <p>Because PNG uses lossless compression, converting a large camera photo from PNG to <strong>JPEG</strong> or <strong>WebP</strong> produces dramatically smaller file sizes.</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Need an exact KB limit like 20 KB or 50 KB for a government exam form?</strong>
+      <p>Use our dedicated <strong>Sarkari Exam Photo & Signature Resizer</strong> (Tool #1) to target exact pixel dimensions and kilobyte caps automatically.</p>
+    </div>
   </div>
 </div>
 
-<footer>© 2026 OneClickToolsy • <a href="index.html" style="color:#2563eb; text-decoration:none;">Back to Home</a></footer>
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
 
 <script>
   let selectedFile = null;
 
-  function formatBytes(bytes) {
-    if (bytes < 1024) return bytes + " B";
-    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
-    return (bytes / 1048576).toFixed(2) + " MB";
-  }
-
-  function handleFileSelect(e) {
-    const file = e.target.files[0];
+  function handleUpload(file) {
     if (!file) return;
     selectedFile = file;
-    document.getElementById('fileNameLabel').innerText = `Selected: ${file.name} (${formatBytes(file.size)})`;
-    document.getElementById('resultBox').style.display = 'none';
+    document.getElementById('fileLabel').innerText = `✅ Loaded: ${file.name} (${formatBytes(file.size)})`;
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
   function compressImage() {
     if (!selectedFile) {
-      alert("Please select an image file first!");
+      alert("Please select an image file first.");
       return;
     }
 
-    const quality = parseInt(document.getElementById('qualityRange').value) / 100;
-    const mimeType = document.getElementById('outFormat').value;
-    const maxW = parseInt(document.getElementById('maxWidth').value);
-    const ext = mimeType === 'image/webp' ? 'webp' : 'jpg';
+    const quality = (parseInt(document.getElementById('qualityRange').value, 10) || 75) / 100;
+    const mime = document.getElementById('outFormat').value;
+    const maxW = parseInt(document.getElementById('maxWidth').value, 10) || 0;
 
     const reader = new FileReader();
-    reader.onload = function(event) {
+    reader.onload = function (e) {
       const img = new Image();
-      img.onload = function() {
+      img.onload = function () {
         let w = img.width;
         let h = img.height;
-
         if (maxW > 0 && w > maxW) {
           h = Math.round((h * maxW) / w);
           w = maxW;
@@ -153,28 +216,29 @@
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, w, h);
+
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
         ctx.drawImage(img, 0, 0, w, h);
 
-        canvas.toBlob(function(blob) {
-          const url = URL.createObjectURL(blob);
-          const origBytes = selectedFile.size;
-          const compBytes = blob.size;
-          const savedPct = Math.max(0, Math.round(((origBytes - compBytes) / origBytes) * 100));
+        const dataUrl = canvas.toDataURL(mime, quality);
+        const approxBytes = Math.round((dataUrl.length - (dataUrl.indexOf(',') + 1)) * 0.75);
+        const savedPct = Math.max(0, Math.round(((selectedFile.size - approxBytes) / selectedFile.size) * 100));
 
-          document.getElementById('origSizeOut').innerText = formatBytes(origBytes);
-          document.getElementById('compSizeOut').innerText = formatBytes(compBytes);
-          document.getElementById('savedPctOut').innerText = savedPct + "% Smaller";
-          document.getElementById('previewImg').src = url;
+        const ext = mime === 'image/webp' ? 'webp' : (mime === 'image/png' ? 'png' : 'jpg');
+        const dl = document.getElementById('downloadLink');
+        dl.href = dataUrl;
+        dl.download = `compressed-oneclicktoolsy.${ext}`;
 
-          const dl = document.getElementById('downloadLink');
-          dl.href = url;
-          dl.download = `oneclicktoolsy-compressed.${ext}`;
-          document.getElementById('resultBox').style.display = 'block';
-        }, mimeType, quality);
+        document.getElementById('origSizeOut').innerText = formatBytes(selectedFile.size);
+        document.getElementById('newSizeOut').innerText = formatBytes(approxBytes);
+        document.getElementById('savedPctOut').innerText = `${savedPct}% Smaller`;
+        document.getElementById('previewImg').src = dataUrl;
+        document.getElementById('resultBox').style.display = 'block';
       };
-      img.src = event.target.result;
+      img.src = e.target.result;
     };
     reader.readAsDataURL(selectedFile);
   }
