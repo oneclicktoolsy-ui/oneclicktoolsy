@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free QR Code & Strong Password Generator - OneClickToolsy</title>
-  <meta name="description" content="Generate custom QR codes for URLs, Wi-Fi, or text and create unbreakable random passwords locally inside your browser." />
+  <title>EV vs Petrol Cost & Savings Calculator (Electric Car & Scooter) - OneClickToolsy</title>
+  <meta name="description" content="Calculate electric vehicle (EV) charging cost per km, monthly fuel savings, and 5-year savings compared to petrol cars or scooters online for free." />
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -17,23 +17,23 @@
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
     h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.95rem; }
-    .tabs { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
-    .tab-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .subtitle { color: var(--muted); margin-bottom: 1.3rem; font-size: 0.95rem; }
+    .presets { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; padding: 0.42rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input[type="text"], input[type="range"], select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-    .chk-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.3rem; }
-    .chk-row label { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; cursor: pointer; margin: 0; }
+    input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
     .btn-primary:hover { background: #1d4ed8; }
-    .qr-out-box { display: none; margin-top: 1.5rem; text-align: center; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
-    .qr-out-box img { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 1rem; }
-    .btn-green { display: inline-block; background: #16a34a; color: #fff; border: none; padding: 0.75rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 0.95rem; }
-    .pass-display { display: flex; gap: 0.6rem; margin-top: 1.3rem; background: #f1f5f9; padding: 0.8rem; border-radius: 10px; border: 1px solid #cbd5e1; align-items: center; }
-    .pass-display input { margin: 0; font-family: monospace; font-size: 1.15rem; font-weight: 700; background: #fff; }
-    .strength-badge { display: inline-block; margin-top: 0.7rem; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.82rem; font-weight: 700; background: #dcfce7; color: #166534; }
+    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
+    .main-banner { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #bfdbfe; margin-bottom: 1rem; }
+    .main-banner span { font-size: 0.85rem; color: #1e40af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .main-banner h2 { font-size: 2.1rem; color: #16a34a; margin-top: 0.2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
+    .s-card { background: #fff; padding: 0.9rem; border-radius: 8px; border: 1px solid #dbeafe; text-align: center; }
+    .s-card small { color: var(--muted); font-size: 0.8rem; display: block; }
+    .s-card strong { font-size: 1.08rem; color: #0f172a; }
     .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
     .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
     .info-section h2:first-child { margin-top: 0; }
@@ -59,122 +59,125 @@
 
 <div class="container">
   <div class="tool-box">
-    <h1>🔐 QR Code & Password Generator</h1>
-    <p class="subtitle">Create instant scannable QR codes for links or text, and generate cryptographically strong passwords right in your browser.</p>
+    <h1>⚡ EV vs Petrol Running Cost & Savings Calculator</h1>
+    <p class="subtitle">Compare electric vehicle home charging costs against petrol expenses per kilometer, per month, and over 5 years.</p>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabQr" onclick="switchTab('qr')">📱 QR Code Generator</button>
-      <button class="tab-btn" id="tabPass" onclick="switchTab('pass')">🔑 Strong Password Generator</button>
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset(40, 3.5, 110, 8, 96, 45)">🛵 Electric Scooter vs Petrol Bike</button>
+      <button class="preset-btn" onclick="applyPreset(50, 35, 280, 8.5, 96, 16)">🚗 Compact EV Car vs Petrol Car</button>
+      <button class="preset-btn" onclick="applyPreset(70, 50, 380, 9, 96, 14)">🚙 Mid-Size EV SUV vs Petrol SUV</button>
     </div>
 
-    <!-- QR PANEL -->
-    <div id="qrPanel">
-      <label>Enter Website URL, Text, Phone Number, or UPI ID</label>
-      <input type="text" id="qrText" placeholder="e.g. https://oneclicktoolsy.vercel.app or Hello World" />
-
-      <div class="grid">
-        <div>
-          <label>QR Image Size</label>
-          <select id="qrSize">
-            <option value="200">200 × 200 px (Standard)</option>
-            <option value="300" selected>300 × 300 px (High Clarity)</option>
-            <option value="450">450 × 450 px (Print / Poster)</option>
-          </select>
-        </div>
-        <div>
-          <label>QR Foreground Color</label>
-          <select id="qrColor">
-            <option value="000000">Classic Black (#000000)</option>
-            <option value="1e3a8a">Royal Blue (#1E3A8A)</option>
-            <option value="065f46">Dark Emerald (#065F46)</option>
-          </select>
-        </div>
+    <div class="grid">
+      <div>
+        <label>Daily Driving Distance (km)</label>
+        <input type="number" id="dailyKm" value="50" min="1" />
       </div>
-
-      <button class="btn-primary" onclick="generateQR()">⚡ Generate QR Code</button>
-
-      <div class="qr-out-box" id="qrOutBox">
-        <img id="qrImg" alt="Generated QR Code" />
-        <br />
-        <button class="btn-green" onclick="downloadQR()">⬇️ Download QR Code (PNG)</button>
+      <div>
+        <label>EV Battery Capacity (kWh / Units)</label>
+        <input type="number" id="batteryKwh" value="35" step="0.5" min="1" />
+      </div>
+      <div>
+        <label>Real-World Range per Full Charge (km)</label>
+        <input type="number" id="evRange" value="280" min="10" />
+      </div>
+      <div>
+        <label>Home Electricity Tariff (₹ / kWh unit)</label>
+        <input type="number" id="elecRate" value="8.5" step="0.5" min="1" />
+      </div>
+      <div>
+        <label>Petrol Price (₹ / Litre)</label>
+        <input type="number" id="petrolPrice" value="96" step="0.5" min="10" />
+      </div>
+      <div>
+        <label>Comparable Petrol Mileage (km / Litre)</label>
+        <input type="number" id="petrolMileage" value="16" step="0.5" min="3" />
       </div>
     </div>
 
-    <!-- PASSWORD PANEL -->
-    <div id="passPanel" style="display:none;">
-      <label>Password Length: <span id="lenLabel">16</span> Characters</label>
-      <input type="range" id="passLen" min="8" max="32" value="16" oninput="document.getElementById('lenLabel').innerText=this.value; generatePassword();" />
+    <button class="btn-primary" onclick="calcEV()">⚡ Calculate EV Fuel Savings</button>
 
-      <div class="chk-row">
-        <label><input type="checkbox" id="incUpper" checked onchange="generatePassword()" /> Uppercase (A-Z)</label>
-        <label><input type="checkbox" id="incLower" checked onchange="generatePassword()" /> Lowercase (a-z)</label>
-        <label><input type="checkbox" id="incNum" checked onchange="generatePassword()" /> Numbers (0-9)</label>
-        <label><input type="checkbox" id="incSym" checked onchange="generatePassword()" /> Symbols (!@#$%&*)</label>
+    <div class="result-box" id="resultBox">
+      <div class="main-banner">
+        <span>Estimated 5-Year Fuel Savings</span>
+        <h2 id="fiveYrSaveOut">₹0</h2>
       </div>
-
-      <button class="btn-primary" onclick="generatePassword()">🔄 Generate New Strong Password</button>
-
-      <div class="pass-display">
-        <input type="text" id="passOutput" readonly />
-        <button class="btn-green" onclick="copyPass()">📋 Copy</button>
+      <div class="stats-grid">
+        <div class="s-card">
+          <small>EV Running Cost / km</small>
+          <strong id="evPerKmOut" style="color:#16a34a;">₹0.00</strong>
+        </div>
+        <div class="s-card">
+          <small>Petrol Running Cost / km</small>
+          <strong id="petPerKmOut" style="color:#dc2626;">₹0.00</strong>
+        </div>
+        <div class="s-card">
+          <small>Monthly EV Charging Bill</small>
+          <strong id="evMonthOut">₹0</strong>
+        </div>
+        <div class="s-card">
+          <small>Monthly Net Savings</small>
+          <strong id="monthSaveOut" style="color:#1e3a8a;">₹0</strong>
+        </div>
       </div>
-      <span class="strength-badge" id="strengthBadge">🛡️ Strength: Very Strong</span>
     </div>
   </div>
 
   <div class="info-section">
-    <h2>How to Create Secure Passwords & Scannable QR Codes?</h2>
-    <p>Whether you are sharing a website link on a flyer or securing your banking, email, and social media accounts, using clean QR codes and high-entropy random passwords protects your digital workflow.</p>
+    <h2>How Is Electric Vehicle (EV) Charging Cost Calculated?</h2>
+    <p>An electric vehicle's battery capacity is measured in <strong>kilowatt-hours (kWh)</strong>, where 1 kWh equals 1 standard unit of household electricity. Charging an EV at home typically costs less than one-fifth of running a comparable petrol vehicle.</p>
     <ul>
-      <li><strong>QR Code Best Practices:</strong> Always keep high contrast between the dark QR pattern and white background so smartphone cameras scan it instantaneously even in low light.</li>
-      <li><strong>Password Security Best Practices:</strong> Avoid reusing passwords across websites. A 14-to-16 character password mixing uppercase letters, numbers, and symbols resists automated brute-force attacks.</li>
+      <li><strong>Full Charge Cost:</strong> <code>Battery Capacity (kWh) × Electricity Rate per Unit</code> (Note: real-world wall draw is roughly 8%–10% higher due to charger conversion efficiency).</li>
+      <li><strong>EV Cost per km:</strong> <code>Full Charge Cost ÷ Real-World Range (km)</code>.</li>
+      <li><strong>Petrol Cost per km:</strong> <code>Petrol Price per Litre ÷ Mileage (km/l)</code>.</li>
     </ul>
 
-    <h2>Password Length & Brute-Force Resistance Guide</h2>
+    <h2>Electric Vehicle vs. Petrol Vehicle Ownership Comparison</h2>
+    <p style="font-size:0.86rem; color:#64748b;">*Illustrative comparison; public DC fast-charging rates are higher than domestic home charging tariffs.</p>
     <table class="spec-table">
       <thead>
         <tr>
-          <th>Password Length & Mix</th>
-          <th>Security Rating</th>
-          <th>Recommended Use Case</th>
+          <th>Parameter</th>
+          <th>Electric Vehicle (Home Charged)</th>
+          <th>Petrol Vehicle (ICE)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>8 Characters (Letters Only)</td>
-          <td>Weak</td>
-          <td>Not recommended for any login account</td>
+          <td>Energy / Fuel Cost per km (Car)</td>
+          <td>~₹1.00 – ₹1.40 / km</td>
+          <td>~₹5.50 – ₹7.50 / km</td>
         </tr>
         <tr>
-          <td>10–12 Characters (Letters + Numbers)</td>
-          <td>Moderate</td>
-          <td>Low-risk forums or temporary accounts</td>
+          <td>Energy / Fuel Cost per km (Scooter)</td>
+          <td>~₹0.25 – ₹0.35 / km</td>
+          <td>~₹1.80 – ₹2.30 / km</td>
         </tr>
         <tr>
-          <td>14–16 Characters (Full Mix + Symbols)</td>
-          <td>Strong</td>
-          <td>Primary email, banking, cloud storage, and social accounts</td>
+          <td>Routine Servicing & Parts</td>
+          <td>Lower (no engine oil, spark plugs, clutch, or gearbox)</td>
+          <td>Regular oil, filter, and clutch maintenance every 10,000 km</td>
         </tr>
         <tr>
-          <td>20+ Characters (Full Random Mix)</td>
-          <td>Maximum</td>
-          <td>Password manager master keys, servers, and crypto wallets</td>
+          <td>Best Usage Pattern</td>
+          <td>Daily commuting of 35+ km with home/office plug-in point</td>
+          <td>Frequent highway trips without charging stops</td>
         </tr>
       </tbody>
     </table>
 
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
-      <strong>1. Do QR codes generated here ever expire?</strong>
-      <p>No. Static QR codes encode your text or URL directly inside the graphic pattern, so they work permanently without any subscription or scan limits.</p>
+      <strong>1. How long does it take to recover the higher upfront price of an EV?</strong>
+      <p>If you drive 45–60 km daily, monthly fuel savings of ₹6,000–₹9,000 usually recover a ₹1.5–₹2.5 lakh upfront price difference within 2.5 to 3.5 years.</p>
     </div>
     <div class="faq-item">
-      <strong>2. Are generated passwords saved or logged on OneClickToolsy?</strong>
-      <p>Never. Passwords are generated locally inside your browser using the Web Crypto API (<code>window.crypto.getRandomValues</code>) and are never sent over the internet.</p>
+      <strong>2. Does public fast charging cost more than home charging?</strong>
+      <p>Yes. Domestic residential tariffs in India typically range from ₹6 to ₹9 per unit, whereas commercial DC fast chargers generally charge ₹15 to ₹22 per kWh plus GST.</p>
     </div>
     <div class="faq-item">
-      <strong>3. Can I print the downloaded QR code on visiting cards or posters?</strong>
-      <p>Yes. Select the <strong>450 × 450 px</strong> option before downloading for sharp, crisp edges on business cards, shop counters, and brochures.</p>
+      <strong>3. Are my vehicle or electricity inputs saved anywhere?</strong>
+      <p>No. All calculations run locally inside your browser tab; none of your inputs are saved or sent to any server.</p>
     </div>
   </div>
 </div>
@@ -189,85 +192,48 @@
 </footer>
 
 <script>
-  function switchTab(mode) {
-    document.getElementById('qrPanel').style.display = mode === 'qr' ? 'block' : 'none';
-    document.getElementById('passPanel').style.display = mode === 'pass' ? 'block' : 'none';
-    document.getElementById('tabQr').classList.toggle('active', mode === 'qr');
-    document.getElementById('tabPass').classList.toggle('active', mode === 'pass');
-    if (mode === 'pass' && !document.getElementById('passOutput').value) generatePassword();
+  function applyPreset(km, kwh, range, elec, petrol, mileage) {
+    document.getElementById('dailyKm').value = km;
+    document.getElementById('batteryKwh').value = kwh;
+    document.getElementById('evRange').value = range;
+    document.getElementById('elecRate').value = elec;
+    document.getElementById('petrolPrice').value = petrol;
+    document.getElementById('petrolMileage').value = mileage;
+    calcEV();
   }
 
-  function generateQR() {
-    const text = document.getElementById('qrText').value.trim();
-    if (!text) {
-      alert("Please enter a URL or text to generate a QR code.");
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function calcEV() {
+    const dailyKm = parseFloat(document.getElementById('dailyKm').value) || 0;
+    const kwh = parseFloat(document.getElementById('batteryKwh').value) || 0;
+    const range = parseFloat(document.getElementById('evRange').value) || 0;
+    const elec = parseFloat(document.getElementById('elecRate').value) || 0;
+    const petrol = parseFloat(document.getElementById('petrolPrice').value) || 0;
+    const mileage = parseFloat(document.getElementById('petrolMileage').value) || 0;
+
+    if (dailyKm <= 0 || kwh <= 0 || range <= 0 || elec <= 0 || petrol <= 0 || mileage <= 0) {
+      alert("Please enter valid positive values in all fields.");
       return;
     }
-    const size = document.getElementById('qrSize').value;
-    const color = document.getElementById('qrColor').value;
-    const url = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&color=${color}&data=${encodeURIComponent(text)}`;
-    const img = document.getElementById('qrImg');
-    img.crossOrigin = "anonymous";
-    img.src = url;
-    document.getElementById('qrOutBox').style.display = 'block';
-  }
 
-  async function downloadQR() {
-    const img = document.getElementById('qrImg');
-    try {
-      const resp = await fetch(img.src);
-      const blob = await resp.blob();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'oneclicktoolsy-qrcode.png';
-      a.click();
-    } catch (e) {
-      window.open(img.src, '_blank');
-    }
-  }
+    const evCostPerKm = (kwh * elec) / range;
+    const petCostPerKm = petrol / mileage;
 
-  function generatePassword() {
-    const len = parseInt(document.getElementById('passLen').value, 10);
-    let chars = '';
-    if (document.getElementById('incUpper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    if (document.getElementById('incLower').checked) chars += 'abcdefghijklmnopqrstuvwxyz';
-    if (document.getElementById('incNum').checked) chars += '0123456789';
-    if (document.getElementById('incSym').checked) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    const monthlyKm = dailyKm * 30;
+    const evMonthly = evCostPerKm * monthlyKm;
+    const petMonthly = petCostPerKm * monthlyKm;
+    const monthlySavings = Math.max(0, petMonthly - evMonthly);
+    const fiveYearSavings = monthlySavings * 60;
 
-    if (!chars) {
-      document.getElementById('incLower').checked = true;
-      chars = 'abcdefghijklmnopqrstuvwxyz';
-    }
-
-    const array = new Uint32Array(len);
-    window.crypto.getRandomValues(array);
-    let pass = '';
-    for (let i = 0; i < len; i++) {
-      pass += chars[array[i] % chars.length];
-    }
-
-    document.getElementById('passOutput').value = pass;
-    const badge = document.getElementById('strengthBadge');
-    if (len >= 14) {
-      badge.innerText = '🛡️ Strength: Very Strong';
-      badge.style.background = '#dcfce7';
-      badge.style.color = '#166534';
-    } else if (len >= 10) {
-      badge.innerText = '✅ Strength: Good';
-      badge.style.background = '#fef9c3';
-      badge.style.color = '#854d0e';
-    } else {
-      badge.innerText = '⚠️ Strength: Moderate (Use 14+ chars)';
-      badge.style.background = '#fee2e2';
-      badge.style.color = '#991b1b';
-    }
-  }
-
-  function copyPass() {
-    const out = document.getElementById('passOutput');
-    out.select();
-    navigator.clipboard.writeText(out.value);
-    alert("Password copied to clipboard!");
+    document.getElementById('evPerKmOut').innerText = '₹' + evCostPerKm.toFixed(2);
+    document.getElementById('petPerKmOut').innerText = '₹' + petCostPerKm.toFixed(2);
+    document.getElementById('evMonthOut').innerText = fmt(evMonthly);
+    document.getElementById('monthSaveOut').innerText = fmt(monthlySavings);
+    document.getElementById('fiveYrSaveOut').innerText = fmt(fiveYearSavings);
+    document.getElementById('resultBox').style.display = 'block';
   }
 </script>
 </body>
