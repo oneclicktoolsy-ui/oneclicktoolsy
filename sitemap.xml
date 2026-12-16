@@ -1,141 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage & Legal Pages -->
   <url>
-    <loc>https://oneclicktoolsy.in/</loc>
+    <loc>https://www.oneclicktoolsy.in/</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>1.0</priority>
+    <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/about.html</loc>
+    <loc>https://www.oneclicktoolsy.in/meesho-parcel-toolkit.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.7</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/contact.html</loc>
+    <loc>https://www.oneclicktoolsy.in/photo-resizer.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.7</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/privacy-policy.html</loc>
+    <loc>https://www.oneclicktoolsy.in/age-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/disclaimer.html</loc>
+    <loc>https://www.oneclicktoolsy.in/marks-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- All 22 Utility & Calculator Tools -->
-  <url>
-    <loc>https://oneclicktoolsy.in/photo-resizer.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/age-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/bank-application.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/marks-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/rent-agreement.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/bank-application.html</loc>
+    <loc>https://www.oneclicktoolsy.in/affidavit-maker.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/rent-agreement.html</loc>
+    <loc>https://www.oneclicktoolsy.in/loan-emi-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/affidavit-maker.html</loc>
+    <loc>https://www.oneclicktoolsy.in/loan-eligibility.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/emi-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/vat-tax-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/loan-eligibility.html</loc>
+    <loc>https://www.oneclicktoolsy.in/sip-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/vat-tax-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/fd-rd-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/sip-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/ev-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/fd-rd-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/income-tax-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/ev-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/mortgage-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/income-tax-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/salary-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/mortgage-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/currency-converter.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/salary-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/discount-tip-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/currency-converter.html</loc>
+    <loc>https://www.oneclicktoolsy.in/image-compressor.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/discount-tip-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/word-counter.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/image-compressor.html</loc>
+    <loc>https://www.oneclicktoolsy.in/qr-password-tool.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/word-counter.html</loc>
+    <loc>https://www.oneclicktoolsy.in/bmi-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/qr-password-tool.html</loc>
+    <loc>https://www.oneclicktoolsy.in/date-calculator.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/bmi-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/about.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://oneclicktoolsy.in/date-calculator.html</loc>
+    <loc>https://www.oneclicktoolsy.in/contact.html</loc>
     <lastmod>2026-12-16</lastmod>
-    <priority>0.8</priority>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.oneclicktoolsy.in/privacy-policy.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://www.oneclicktoolsy.in/disclaimer.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.50</priority>
   </url>
 </urlset>
