@@ -1,0 +1,47 @@
+# OneClickToolsy (www.oneclicktoolsy.in)
+
+> OneClickToolsy is a fast, free, browser-based utility platform offering 23 practical online tools for Indian e-commerce sellers, courier hubs, government exam students, small businesses, and everyday users. All tools run client-side in the browser with no signup required.
+
+## Core Tools & URLs
+
+### E-Commerce & Courier Parcel Tools
+- [Meesho & Valmo AWB Barcode Toolkit](https://www.oneclicktoolsy.in/meesho-parcel-toolkit.html): Recreate damaged or unreadable Code-128 barcodes for Meesho, Valmo, Shadowfax, Delhivery, XpressBees, and Ecom Express; bulk print A4/thermal labels; and scan parcel AWBs via camera or USB scanner with duplicate alerts and Excel CSV export.
+
+### Sarkari Exam & Student Tools
+- [Photo & Signature Resizer](https://www.oneclicktoolsy.in/photo-resizer.html): Resize exam photos and signatures to exact KB limits (20KB, 50KB, 100KB) for SSC, UPSSSC, and teaching forms.
+- [Exam Age Calculator](https://www.oneclicktoolsy.in/age-calculator.html): Calculate exact age in years, months, and days on any government exam cutoff date.
+- [Marks & CGPA Calculator](https://www.oneclicktoolsy.in/marks-calculator.html): Convert CGPA/SGPA to percentage and calculate subject-wise marks.
+- [Grade & GPA Calculator](https://www.oneclicktoolsy.in/grade-calculator.html): Compute weighted semester grades and GPA.
+- [Date & Days Calculator](https://www.oneclicktoolsy.in/date-calculator.html): Calculate exact days between two dates or add/subtract days.
+
+### Bank & Legal PDF Generators
+- [Bank Application Generator](https://www.oneclicktoolsy.in/bank-application.html): Generate ready-to-print bank letters for KYC update, mobile number change, passbook issue, and account closure.
+- [Rent Agreement Maker](https://www.oneclicktoolsy.in/rent-agreement.html): Draft standard residential and commercial shop rent agreements for stamp paper printing.
+- [Affidavit Draft Maker](https://www.oneclicktoolsy.in/affidavit-maker.html): Create legal affidavit drafts for name correction, gap year, and self-declaration.
+- [NOC Letter Generator](https://www.oneclicktoolsy.in/noc-generator.html): Generate No Objection Certificates for property, address proof, vehicle, or employment.
+- [GST Invoice Generator](https://www.oneclicktoolsy.in/gst-invoice.html): Create GST tax invoices with CGST, SGST, and IGST calculations and PDF export.
+- [Salary Slip Generator](https://www.oneclicktoolsy.in/salary-slip.html): Generate monthly employee payslips with HRA, PF, and net salary breakdown.
+
+### Loan, EMI & Finance Calculators
+- [Loan EMI Calculator](https://www.oneclicktoolsy.in/emi-calculator.html): Calculate monthly EMI, total interest, and principal amortization for home, car, or personal loans.
+- [SIP Return Calculator](https://www.oneclicktoolsy.in/sip-calculator.html): Estimate mutual fund SIP maturity amount and wealth gain.
+- [FD & RD Calculator](https://www.oneclicktoolsy.in/fd-rd-calculator.html): Calculate Fixed Deposit and Recurring Deposit maturity returns.
+- [GST Calculator](https://www.oneclicktoolsy.in/gst-calculator.html): Add or remove 5%, 12%, 18%, or 28% GST from any amount.
+- [Income Tax Calculator](https://www.oneclicktoolsy.in/income-tax-calculator.html): Compare Old vs New Indian income tax regimes.
+- [Discount & Tip Calculator](https://www.oneclicktoolsy.in/discount-tip-calculator.html): Calculate sale discounts and split bills.
+
+### Global & Daily Utility Tools
+- [QR & Barcode Generator](https://www.oneclicktoolsy.in/qr-barcode-generator.html): Generate instant QR codes for UPI, URLs, Wi-Fi, and product barcodes.
+- [Strong Password Generator](https://www.oneclicktoolsy.in/password-generator.html): Create secure random passwords with custom length and characters.
+- [Word & Character Counter](https://www.oneclicktoolsy.in/word-counter.html): Count words, characters, sentences, and reading time in real time.
+- [BMI Health Calculator](https://www.oneclicktoolsy.in/bmi-calculator.html): Calculate Body Mass Index and healthy weight range.
+- [Currency Converter](https://www.oneclicktoolsy.in/currency-converter.html): Convert INR, USD, EUR, GBP, AED, and major currencies.
+- [EV Charging Cost Calculator](https://www.oneclicktoolsy.in/ev-calculator.html): Compare electric vehicle charging cost per km with petrol and diesel.
+
+## Site Information
+- [Homepage](https://www.oneclicktoolsy.in/)
+- [About Us](https://www.oneclicktoolsy.in/about.html)
+- [Contact](https://www.oneclicktoolsy.in/contact.html)
+- [Privacy Policy](https://www.oneclicktoolsy.in/privacy.html)
+- [Terms & Conditions](https://www.oneclicktoolsy.in/terms.html)
+- [Disclaimer](https://www.oneclicktoolsy.in/disclaimer.html)
