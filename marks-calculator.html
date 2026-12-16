@@ -21,6 +21,8 @@
     .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
     .tab-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 0.52rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
     input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
@@ -36,4 +38,227 @@
     .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
     .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
     .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
-    .spec-table th
+    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
+    <a href="index.html" class="back-btn">← All 22 Tools</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tool-box">
+    <h1>📊 Marks Percentage, CGPA & Negative Marking Calculator</h1>
+    <p class="subtitle">Compute exact exam percentage, convert CGPA to percentage, or calculate competitive exam net score with negative marking.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('pct', this)">Marks to Percentage</button>
+      <button class="tab-btn" onclick="switchTab('cgpa', this)">CGPA to Percentage</button>
+      <button class="tab-btn" onclick="switchTab('neg', this)">Negative Marking Score</button>
+    </div>
+
+    <!-- Tab 1: Marks Percentage -->
+    <div id="tab-pct" class="tab-panel active">
+      <div class="grid">
+        <div>
+          <label>Marks Obtained</label>
+          <input type="number" id="marksObt" placeholder="e.g. 435" step="any" />
+        </div>
+        <div>
+          <label>Maximum / Total Marks</label>
+          <input type="number" id="marksMax" placeholder="e.g. 500" step="any" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcPct()">⚡ Calculate Percentage</button>
+    </div>
+
+    <!-- Tab 2: CGPA to Percentage -->
+    <div id="tab-cgpa" class="tab-panel">
+      <div class="grid">
+        <div>
+          <label>Your CGPA (Out of 10)</label>
+          <input type="number" id="cgpaVal" placeholder="e.g. 8.4" step="0.01" min="0" max="10" />
+        </div>
+        <div>
+          <label>Conversion Formula</label>
+          <select id="cgpaFactor">
+            <option value="9.5">CBSE / Standard (CGPA × 9.5)</option>
+            <option value="10">Direct 10-Point Scale (CGPA × 10)</option>
+            <option value="9.0">9.0 Multiplier (CGPA × 9.0)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcCgpa()">⚡ Convert CGPA to Percentage</button>
+    </div>
+
+    <!-- Tab 3: Negative Marking -->
+    <div id="tab-neg" class="tab-panel">
+      <div class="grid">
+        <div>
+          <label>Correct Answers</label>
+          <input type="number" id="correctQ" placeholder="e.g. 78" min="0" />
+        </div>
+        <div>
+          <label>Wrong Answers</label>
+          <input type="number" id="wrongQ" placeholder="e.g. 12" min="0" />
+        </div>
+        <div>
+          <label>Marks per Correct Answer</label>
+          <input type="number" id="posMark" value="2" step="any" />
+        </div>
+        <div>
+          <label>Negative Penalty per Wrong</label>
+          <select id="negPenalty">
+            <option value="0.25">1/4th (0.25 of positive mark)</option>
+            <option value="0.3333333">1/3rd (0.33 of positive mark)</option>
+            <option value="0.5">1/2 (0.50 of positive mark)</option>
+            <option value="0">No Negative Marking (0)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="calcNeg()">⚡ Calculate Net Exam Score</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <p style="font-size:0.85rem; color:#1e40af; font-weight:700; text-transform:uppercase;" id="resTitle">Result</p>
+      <div class="big-score" id="resMain">0.00%</div>
+      <p class="sub-detail" id="resSub"></p>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Formulas Used in This Calculator</h2>
+    <ul>
+      <li><strong>Percentage Formula:</strong> <code>(Marks Obtained ÷ Total Marks) × 100</code></li>
+      <li><strong>CBSE CGPA Formula:</strong> <code>CGPA × 9.5</code> (Always verify your university's official conversion certificate if applying for government jobs).</li>
+      <li><strong>Negative Marking Net Score:</strong> <code>(Correct × Positive Marks) − (Wrong × Penalty Fraction × Positive Marks)</code></li>
+    </ul>
+
+    <h2>Common Exam Negative Marking Schemes</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Exam Name</th>
+          <th>Marks per Question</th>
+          <th>Negative Marking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SSC CGL / CHSL / MTS</td>
+          <td>+2 Marks</td>
+          <td>1/4th (−0.50 Marks)</td>
+        </tr>
+        <tr>
+          <td>UPSC Civil Services Prelims</td>
+          <td>+2 Marks</td>
+          <td>1/3rd (−0.66 Marks)</td>
+        </tr>
+        <tr>
+          <td>RRB NTPC / Group D</td>
+          <td>+1 Mark</td>
+          <td>1/3rd (−0.33 Marks)</td>
+        </tr>
+        <tr>
+          <td>IBPS / SBI PO & Clerk</td>
+          <td>+1 Mark</td>
+          <td>1/4th (−0.25 Marks)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-item">
+      <strong>1. How many decimal places should I enter in government exam forms?</strong>
+      <p>Most portals like SSC and IBPS ask you to round off percentage up to two decimal places (e.g., 74.67%) without rounding up to the next integer.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. What if my university does not provide a CGPA-to-percentage formula?</strong>
+      <p>Many recruitment boards instruct candidates to multiply CGPA by 9.5 or 10 as specified in the notification PDF when no university conversion rule exists.</p>
+    </div>
+  </div>
+</div>
+
+<!-- OneClickToolsy Adsterra Native Banner -->
+<div style="margin: 24px auto; max-width: 960px; padding: 0 16px; text-align: center;">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/dd152832daefcc63e58ee50c74196585"></script>
+  <div id="container-dd152832daefcc63e58ee50c74196585"></div>
+</div>
+
+<footer>
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="contact.html">Contact</a> |
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('resultBox').style.display = 'none';
+  }
+
+  function showResult(title, main, sub) {
+    document.getElementById('resTitle').innerText = title;
+    document.getElementById('resMain').innerText = main;
+    document.getElementById('resSub').innerText = sub;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+
+  function calcPct() {
+    const obt = parseFloat(document.getElementById('marksObt').value);
+    const max = parseFloat(document.getElementById('marksMax').value);
+    if (isNaN(obt) || isNaN(max) || max <= 0) {
+      alert("Please enter valid marks obtained and maximum marks.");
+      return;
+    }
+    const pct = (obt / max) * 100;
+    const div = pct >= 60 ? "First Division" : pct >= 45 ? "Second Division" : pct >= 33 ? "Third Division" : "Below Passing";
+    showResult("Aggregate Percentage", pct.toFixed(2) + "%", `${obt} out of ${max} Marks • ${div}`);
+  }
+
+  function calcCgpa() {
+    const cgpa = parseFloat(document.getElementById('cgpaVal').value);
+    const factor = parseFloat(document.getElementById('cgpaFactor').value);
+    if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+      alert("Please enter a valid CGPA between 0 and 10.");
+      return;
+    }
+    const pct = cgpa * factor;
+    showResult("Equivalent Percentage", pct.toFixed(2) + "%", `CGPA ${cgpa.toFixed(2)} × ${factor}`);
+  }
+
+  function calcNeg() {
+    const c = parseInt(document.getElementById('correctQ').value || 0, 10);
+    const w = parseInt(document.getElementById('wrongQ').value || 0, 10);
+    const pos = parseFloat(document.getElementById('posMark').value || 1);
+    const pen = parseFloat(document.getElementById('negPenalty').value || 0);
+
+    const positiveScore = c * pos;
+    const deducted = w * pos * pen;
+    const net = positiveScore - deducted;
+    const attempted = c + w;
+    const accuracy = attempted > 0 ? ((c / attempted) * 100).toFixed(1) : "0.0";
+
+    showResult(
+      "Net Competitive Exam Score",
+      net.toFixed(2) + " Marks",
+      `Positive: +${positiveScore.toFixed(2)} | Negative: −${deducted.toFixed(2)} | Accuracy: ${accuracy}%`
+    );
+  }
+</script>
+</body>
+</html>
