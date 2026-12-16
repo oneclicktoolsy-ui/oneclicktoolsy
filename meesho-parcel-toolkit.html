@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meesho & Valmo AWB Barcode Scanner, Generator & Tracker - OneClickToolsy</title>
+  <meta name="description" content="Free All-in-One Meesho & Valmo AWB barcode scanner, Code-128 label generator, and courier tracking details decoder with Excel CSV export." />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 12px; color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    header { text-align: center; margin-bottom: 18px; }
+    header h1 { font-size: 1.5rem; color: #38bdf8; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; color: #94a3b8; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: #1e293b; padding: 6px; border-radius: 12px; border: 1px solid #334155; }
+    .tab-btn {
+      flex: 1; padding: 11px 10px; border: none; border-radius: 8px; background: transparent;
+      color: #94a3b8; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active { background: #0284c7; color: #ffffff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 0.86rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #f8fafc; font-size: 0.95rem; outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: #38bdf8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button, .file-label {
+      flex: 1; min-width: 130px; padding: 11px 14px; border: none; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center; transition: 0.2s;
+    }
+    .btn-green { background: #22c55e; color: #052e16; }
+    .btn-red { background: #ef4444; color: #fff; }
+    .btn-blue { background: #3b82f6; color: #fff; }
+    .btn-yellow { background: #eab308; color: #422006; }
+    .btn-purple { background: #a855f7; color: #fff; }
+    .btn-gray { background: #475569; color: #f8fafc; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="file"] { display: none; }
+
+    /* Scanner */
+    #reader { width: 100%; border-radius: 8px; overflow: hidden; background: #020617; }
+    .status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; background: #0f172a; border-left: 4px solid #38bdf8; }
+    .status.dup { border-left-color: #f59e0b; color: #fcd34d; }
+    .status.ok { border-left-color: #22c55e; color: #86efac; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+    .del-btn { background: transparent; color: #f87171; min-width: auto; padding: 4px 8px; }
+
+    /* Generator */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .barcode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .label-box { background: #fff; color: #000; border-radius: 8px; padding: 12px 8px; text-align: center; border: 1px dashed #94a3b8; }
+    .label-header { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
+    .label-box svg { max-width: 100%; height: auto; }
+    .dl-png { margin-top: 8px; background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; padding: 5px 10px; font-size: 0.78rem; min-width: auto; }
+
+    /* Decoder */
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .detail-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px; }
+    .detail-label { font-size: 0.74rem; color: #94a3b8; text-transform: uppercase; margin-bottom: 3px; }
+    .detail-value { font-size: 0.96rem; font-weight: 700; color: #f8fafc; word-break: break-all; }
+    .track-btn {
+      display: inline-block; text-align: center; text-decoration: none; padding: 11px 14px;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem; flex: 1; min-width: 160px;
+    }
+
+    .guide { font-size: 0.86rem; color: #cbd5e1; line-height: 1.6; }
+    .guide h2 { font-size: 1.05rem; color: #38bdf8; margin-bottom: 8px; }
+    .guide ul { padding-left: 18px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .card { border: none; background: #fff; padding: 0; }
+      .label-box { border: 1px solid #000; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link no-print">&larr; Back to OneClickToolsy</a>
+    <header class="no-print">
+      <h1>Meesho & Courier AWB Parcel Toolkit</h1>
+      <p>Scan Labels, Generate Scannable Code-128 Barcodes & Check Courier Tracking Details</p>
+    </header>
+
+    <!-- 3-in-1 Navigation Tabs -->
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('scanTab', this)">1. Scan Parcel</button>
+      <button class="tab-btn" onclick="switchTab('genTab', this)">2. Generate Barcode</button>
+      <button class="tab-btn" onclick="switchTab('detailTab', this)">3. Code Details & Track</button>
+    </div>
+
+    <!-- TAB 1: SCANNER -->
+    <div id="scanTab" class="tab-panel active no-print">
+      <div class="card">
+        <div id="reader"></div>
+        <div class="btn-row">
+          <button id="startBtn" class="btn-green" onclick="startScanner()">Start Camera</button>
+          <button id="stopBtn" class="btn-red" onclick="stopScanner()" disabled>Stop Camera</button>
+          <label class="file-label btn-blue">
+            Scan From Photo
+            <input type="file" accept="image/*" onchange="scanImageFile(event)" />
+          </label>
+        </div>
+        <div id="statusBox" class="status">Ready to scan Meesho / Valmo AWB barcode or QR code.</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Scanned Parcels</strong>
+          <span style="background:#0284c7; padding:3px 10px; border-radius:999px; font-size:0.82rem; font-weight:700;">Total: <span id="totalCount">0</span></span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-yellow" onclick="exportCSV()">Download Excel (CSV)</button>
+          <button class="btn-purple" onclick="copyAllAWB()">Copy All AWBs</button>
+          <button class="btn-gray" onclick="clearAllScans()">Clear List</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>AWB / QR Data</th><th>Courier</th><th>Time</th><th>Action</th></tr>
+            </thead>
+            <tbody id="scanTableBody">
+              <tr><td colspan="5" style="text-align:center; color:#64748b;">No parcels scanned yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BARCODE GENERATOR -->
+    <div id="genTab" class="tab-panel">
+      <div class="card no-print">
+        <label for="awbGenInput">Enter AWB Number(s) — One per line for Bulk:</label>
+        <textarea id="awbGenInput" rows="3" placeholder="VL0086338303363">VL0086338303363</textarea>
+        <div class="grid-3">
+          <div>
+            <label for="topTitle">Label Top Text</label>
+            <input type="text" id="topTitle" value="VALMO / MEESHO AWB" />
+          </div>
+          <div>
+            <label for="barHeight">Height</label>
+            <select id="barHeight">
+              <option value="55">Medium (55px)</option>
+              <option value="75" selected>Standard (75px)</option>
+              <option value="95">Tall (95px)</option>
+            </select>
+          </div>
+          <div>
+            <label for="barWidth">Width</label>
+            <select id="barWidth">
+              <option value="1.5">Compact (1.5)</option>
+              <option value="2" selected>Standard (2.0)</option>
+              <option value="2.5">Wide (2.5)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-green" onclick="generateBarcodes()">Generate Barcode</button>
+          <button class="btn-blue" onclick="window.print()">Print Labels</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong class="no-print">Generated Scannable Barcodes</strong>
+        <div id="barcodeContainer" class="barcode-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CODE DETAILS & LIVE TRACKING -->
+    <div id="detailTab" class="tab-panel no-print">
+      <div class="card">
+        <label for="detailInput">Enter or Paste AWB / QR Code to Check Details:</label>
+        <div class="btn-row" style="margin-top:0;">
+          <input type="text" id="detailInput" value="VL0086338303363" placeholder="e.g. VL0086338303363" style="flex:2;" />
+          <button class="btn-green" onclick="analyzeCode()">Check Details</button>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Courier Partner</div>
+            <div class="detail-value" id="dCourier" style="color:#38bdf8;">Valmo (Meesho Logistics)</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Code / AWB Value</div>
+            <div class="detail-value" id="dCode">VL0086338303363</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Prefix & Length</div>
+            <div class="detail-value" id="dMeta">Prefix: VL | 15 Chars</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Format Type</div>
+            <div class="detail-value" id="dFormat">Code-128 Alphanumeric</div>
+          </div>
+        </div>
+
+        <p id="dNote" style="margin-top:12px; font-size:0.86rem; color:#cbd5e1;"></p>
+        <div class="btn-row" id="dTrackBtns"></div>
+      </div>
+    </div>
+
+    <!-- SEO & AdSense Friendly Guide -->
+    <div class="card guide no-print">
+      <h2>All-in-One Meesho & Courier AWB Tool Features</h2>
+      <ul>
+        <li><strong>Parcel Barcode & QR Scanner:</strong> Scan Valmo, Shadowfax, Delhivery, XpressBees, and Ekart labels using mobile camera or photo upload with automatic duplicate alert and Excel CSV export.</li>
+        <li><strong>Damaged Label Barcode Generator:</strong> Recreate crisp, scannable Code-128 barcodes for damaged shipping labels in single or bulk mode and download PNG or print directly.</li>
+        <li><strong>Instant AWB & Code Analyzer:</strong> Identify courier partner prefixes (<code>VL</code> for Valmo, <code>SF</code> for Shadowfax, <code>FMPC</code> for Ekart) and open official tracking pages in one click.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+      if (tabId === "genTab") generateBarcodes();
+      if (tabId === "detailTab") analyzeCode();
+    }
+
+    function detectCourier(code) {
+      const upper = code.toUpperCase().replace(/\s+/g, "");
+      if (/^VL\d{10,15}$/.test(upper)) return { name: "Valmo (Meesho)", prefix: "VL", note: "Meesho's in-house logistics network (Valmo).", url: `https://www.valmo.in/track?awb=${encodeURIComponent(upper)}`, label: "Track on Valmo" };
+      if (/^SF\d{9,14}[A-Z]*$/.test(upper)) return { name: "Shadowfax", prefix: "SF", note: "Meesho / e-commerce shipment via Shadowfax.", url: `https://tracker.shadowfax.in/#/track/${encodeURIComponent(upper)}`, label: "Track on Shadowfax" };
+      if (/^(FMPC|FMPP|MYEP|EK)\d+/.test(upper)) return { name: "Ekart Logistics", prefix: upper.slice(0, 4), note: "Shipment handled by Ekart Logistics.", url: `https://ekartlogistics.com/shipmenttrack/${encodeURIComponent(upper)}`, label: "Track on Ekart" };
+      if (/^(13|14)\d{10,13}$/.test(upper)) return { name: "Delhivery / XpressBees", prefix: upper.slice(0, 2), note: "Numeric AWB format used by Delhivery or XpressBees.", url: `https://www.delhivery.com/track/package/${encodeURIComponent(upper)}`, label: "Track on Delhivery" };
+      if (/^[A-Z]{2}\d{9}IN$/.test(upper)) return { name: "India Post", prefix: upper.slice(0, 2), note: "Speed Post / Registered Parcel code.", url: "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx", label: "Track on India Post" };
+      return { name: "Multi-Courier / QR", prefix: upper.slice(0, 2) || "N/A", note: "Use universal tracker below to check live status.", url: `https://t.17track.net/en#nums=${encodeURIComponent(upper)}`, label: "Universal Track" };
+    }
+
+    // --- TAB 1: SCANNER ---
+    let html5QrCode;
+    let scannedList = JSON.parse(localStorage.getItem("meesho_toolkit_scans") || "[]");
+    let lastCode = "", lastTime = 0;
+
+    function playBeep(dup = false) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = dup ? "sawtooth" : "sine";
+        osc.frequency.value = dup ? 280 : 920;
+        gain.gain.value = 0.15;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, dup ? 250 : 120);
+      } catch (e) {}
+    }
+
+    function setStatus(msg, type = "") {
+      const box = document.getElementById("statusBox");
+      box.textContent = msg;
+      box.className = "status " + type;
+    }
+
+    function handleScan(text) {
+      const clean = text.trim();
+      const now = Date.now();
+      if (clean === lastCode && now - lastTime < 2000) return;
+      lastCode = clean; lastTime = now;
+
+      if (scannedList.some(i => i.code === clean)) {
+        playBeep(true);
+        return setStatus("Duplicate AWB skipped: " + clean, "dup");
+      }
+      const info = detectCourier(clean);
+      const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      scannedList.unshift({ code: clean, courier: info.name, time: timeStr });
+      document.getElementById("detailInput").value = clean;
+      saveAndRender();
+      playBeep(false);
+      setStatus("Scanned (" + info.name + "): " + clean, "ok");
+    }
+
+    function startScanner() {
+      html5QrCode = new Html5Qrcode("reader");
+      html5QrCode.start({ facingMode: "environment" }, { fps: 15, qrbox: { width: 250, height: 130 } }, handleScan)
+        .then(() => {
+          document.getElementById("startBtn").disabled = true;
+          document.getElementById("stopBtn").disabled = false;
+          setStatus("Camera active — point at barcode or QR code.");
+        }).catch(() => setStatus("Camera permission denied or unavailable.", "dup"));
+    }
+
+    function stopScanner() {
+      if (!html5QrCode) return;
+      html5QrCode.stop().then(() => {
+        document.getElementById("startBtn").disabled = false;
+        document.getElementById("stopBtn").disabled = true;
+        setStatus("Camera stopped.");
+      });
+    }
+
+    function scanImageFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      new Html5Qrcode("reader").scanFile(file, true)
+        .then(handleScan)
+        .catch(() => setStatus("No barcode/QR found in photo. Try a clearer image.", "dup"));
+    }
+
+    function deleteScan(idx) { scannedList.splice(idx, 1); saveAndRender(); }
+    function clearAllScans() { if (scannedList.length && confirm("Clear all scanned records?")) { scannedList = []; saveAndRender(); } }
+
+    function saveAndRender() {
+      localStorage.setItem("meesho_toolkit_scans", JSON.stringify(scannedList));
+      document.getElementById("totalCount").textContent = scannedList.length;
+      const tbody = document.getElementById("scanTableBody");
+      if (!scannedList.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">No parcels scanned yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = scannedList.map((item, i) => `
+        <tr>
+          <td>${scannedList.length - i}</td>
+          <td><strong>${item.code}</strong></td>
+          <td>${item.courier}</td>
+          <td>${item.time}</td>
+          <td><button class="del-btn" onclick="deleteScan(${i})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function copyAllAWB() {
+      if (!scannedList.length) return setStatus("Nothing to copy.", "dup");
+      const txt = scannedList.map((item, i) => `${i + 1}. ${item.code} (${item.courier})`).join("\n");
+      navigator.clipboard.writeText(txt).then(() => setStatus("Copied " + scannedList.length + " AWBs!", "ok"));
+    }
+
+    function exportCSV() {
+      if (!scannedList.length) return setStatus("Scan at least 1 parcel first.", "dup");
+      let csv = "S.No,AWB_Code,Courier,Scan_Time\n";
+      scannedList.forEach((item, i) => { csv += `${scannedList.length - i},"${item.code}","${item.courier}","${item.time}"\n`; });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = `meesho-scans-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    // --- TAB 2: BARCODE GENERATOR ---
+    function generateBarcodes() {
+      const raw = document.getElementById("awbGenInput").value.trim();
+      const topTitle = document.getElementById("topTitle").value.trim();
+      const height = parseInt(document.getElementById("barHeight").value, 10);
+      const width = parseFloat(document.getElementById("barWidth").value);
+      const container = document.getElementById("barcodeContainer");
+      if (!raw) return;
+
+      const codes = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      container.innerHTML = "";
+      codes.forEach((code, idx) => {
+        const box = document.createElement("div");
+        box.className = "label-box";
+        if (topTitle) box.innerHTML += `<div class="label-header">${topTitle}</div>`;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.id = "bc-" + idx;
+        box.appendChild(svg);
+
+        const btn = document.createElement("button");
+        btn.className = "dl-png no-print";
+        btn.textContent = "Download PNG";
+        btn.onclick = () => downloadPNG(svg, code, topTitle);
+        box.appendChild(btn);
+        container.appendChild(box);
+
+        try {
+          JsBarcode(svg, code, { format: "CODE128", lineColor: "#000", width, height, displayValue: true, fontSize: 15, fontOptions: "bold", margin: 6 });
+        } catch (e) {
+          box.innerHTML = `<p style="color:red;">Invalid: ${code}</p>`;
+        }
+      });
+    }
+
+    function downloadPNG(svgEl, code, title) {
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      const url = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const topH = title ? 24 : 0;
+        canvas.width = img.width + 20; canvas.height = img.height + topH + 14;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (title) { ctx.fillStyle = "#000"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(title, canvas.width / 2, 18); }
+        ctx.drawImage(img, 10, topH + 4);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = `${code}-barcode.png`; a.href = canvas.toDataURL("image/png"); a.click();
+      };
+      img.src = url;
+    }
+
+    // --- TAB 3: CODE DETAILS ---
+    function analyzeCode() {
+      const raw = document.getElementById("detailInput").value.trim();
+      if (!raw) return;
+      const info = detectCourier(raw);
+      document.getElementById("dCourier").textContent = info.name;
+      document.getElementById("dCode").textContent = raw;
+      document.getElementById("dMeta").textContent = `Prefix: ${info.prefix} | ${raw.length} Chars`;
+      document.getElementById("dFormat").textContent = raw.startsWith("http") ? "URL / Web Link" : (/^\d+$/.test(raw) ? "Numeric Barcode" : "Alphanumeric Code-128 / QR");
+      document.getElementById("dNote").textContent = info.note;
+      document.getElementById("dTrackBtns").innerHTML = `
+        <a href="${info.url}" target="_blank" rel="noopener" class="track-btn btn-yellow">${info.label} &rarr;</a>
+        <a href="https://t.17track.net/en#nums=${encodeURIComponent(raw)}" target="_blank" rel="noopener" class="track-btn btn-gray">Check on 17TRACK</a>
+      `;
+    }
+
+    saveAndRender();
+    generateBarcodes();
+    analyzeCode();
+  </script>
+</body>
+</html>
