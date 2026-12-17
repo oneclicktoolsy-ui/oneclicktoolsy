@@ -4,43 +4,74 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy - OneClickToolsy</title>
-  <meta name="description" content="Read the Privacy Policy for OneClickToolsy covering client-side browser processing, cookies, Google AdSense advertising disclosures, and user privacy rights." />
+  <meta name="description" content="Read the Privacy Policy for OneClickToolsy covering client-side browser processing, cookies, third-party advertising disclosures, and user privacy rights." />
+  <link rel="canonical" href="https://www.oneclicktoolsy.in/privacy-policy.html" />
   <style>
-    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; }
-    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
-    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    :root { --primary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --soft-bg: #f8fafc; }
+    body.dark { --bg: #070d19; --card: #0f172a; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b; --soft-bg: #111827; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; transition: background 0.2s, color 0.2s; }
+
+    /* Sticky Glass Navbar */
+    .topbar { background: rgba(9,15,31,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.09); padding: 0.9rem 1.5rem; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 9px; font-size: 1.28rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
+    .logo-badge { background: linear-gradient(135deg, #3b82f6, #10b981); width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
     .logo span { color: #93c5fd; }
-    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
-    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .content-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    h1 { font-size: 1.85rem; margin-bottom: 0.4rem; color: #0f172a; }
-    .updated-date { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-    h2 { font-size: 1.25rem; margin: 1.6rem 0 0.65rem; color: #1e3a8a; }
-    p, li { color: #334155; font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .back-btn { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 700; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 0.42rem 0.98rem; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
+    .back-btn:hover, .theme-btn:hover { background: #2563eb; border-color: #2563eb; }
+
+    /* Modern SaaS Hero Header */
+    .page-hero { background: radial-gradient(circle at top right, #2563eb 0%, #1e3a8a 48%, #090f1f 100%); color: #fff; padding: 2.3rem 1.5rem 4.4rem; text-align: center; }
+    .page-hero-inner { max-width: 760px; margin: 0 auto; }
+    .cat-pill { display: inline-block; background: rgba(16,185,129,0.18); border: 1px solid rgba(110,231,183,0.4); color: #a7f3d0; font-size: 0.78rem; font-weight: 700; padding: 4px 13px; border-radius: 999px; margin-bottom: 0.7rem; letter-spacing: 0.03em; }
+    .page-hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 800; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+    .page-hero p { color: #cbd5e1; font-size: 0.96rem; max-width: 620px; margin: 0 auto; }
+
+    /* Overlapping Floating Card */
+    .container { max-width: 850px; margin: -2.9rem auto 2.5rem; padding: 0 1rem; position: relative; z-index: 10; }
+    .content-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.2rem; box-shadow: 0 16px 40px rgba(15,23,42,0.1); }
+    .updated-date { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem; }
+    h2 { font-size: 1.25rem; margin: 1.6rem 0 0.65rem; color: var(--text); }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.8rem; }
     ul { padding-left: 1.35rem; margin-bottom: 1rem; }
-    a.ext-link { color: #2563eb; text-decoration: underline; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
-    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
+    code { background: var(--soft-bg); border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; font-size: 0.88em; color: var(--text); }
+    a.ext-link { color: var(--primary); text-decoration: underline; font-weight: 600; }
+
+    /* Framed Ad Box & Dark Footer */
+    .ad-box { margin: 28px auto; max-width: 850px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 12px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); text-align: center; }
+    .ad-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    footer { background: #090f1f; color: #cbd5e1; text-align: center; padding: 2.2rem 1rem; font-size: 0.9rem; margin-top: 3rem; }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 0.55rem; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar">
   <div class="nav">
-    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
-    <a href="index.html" class="back-btn">← All 22 Tools</a>
+    <a href="index.html" class="logo"><span class="logo-badge">⚡</span> OneClick<span>Toolsy</span></a>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      <a href="index.html" class="back-btn">← All 23 Tools</a>
+    </div>
   </div>
-</header>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="cat-pill">🔒 Privacy & Data Protection</span>
+    <h1>Privacy Policy</h1>
+    <p>How OneClickToolsy handles client-side browser processing, cookies, third-party advertising, and your privacy rights.</p>
+  </div>
+</section>
 
 <div class="container">
   <div class="content-box">
-    <h1>Privacy Policy</h1>
     <p class="updated-date">Last Updated: December 2026</p>
 
-    <p>At <strong>OneClickToolsy</strong> (accessible at <code>https://oneclicktoolsy.vercel.app</code>), protecting visitor privacy is a core design principle. This Privacy Policy explains what information is collected, how our browser-based tools handle user inputs, and how third-party advertising and analytics services operate on this website.</p>
+    <p>At <strong>OneClickToolsy</strong> (accessible at <code>https://www.oneclicktoolsy.in</code>), protecting visitor privacy is a core design principle. This Privacy Policy explains what information is collected, how our browser-based tools handle user inputs, and how third-party advertising and analytics services operate on this website.</p>
 
     <h2>1. Client-Side Tool Processing (No Server Storage of Tool Inputs)</h2>
     <p>Most calculators, image resizers, image compressors, text counters, and document generators on OneClickToolsy execute locally inside your web browser using client-side JavaScript and HTML5 Canvas:</p>
@@ -54,10 +85,10 @@
     <p>Like most standard websites, OneClickToolsy and its hosting provider may collect non-personally identifiable server log data—such as IP addresses, browser type, Internet Service Provider (ISP), date/time stamps, referring/exit pages, and device screen metrics—to diagnose technical issues, prevent abuse, and analyze aggregate traffic trends.</p>
 
     <h2>3. Cookies and Web Beacons</h2>
-    <p>OneClickToolsy uses cookies and browser local storage where necessary to remember basic interface preferences and support third-party advertising and analytics partners. You can disable or clear cookies at any time through your individual browser settings.</p>
+    <p>OneClickToolsy uses cookies and browser local storage where necessary to remember basic interface preferences (such as dark or light mode) and support third-party advertising and analytics partners. You can disable or clear cookies at any time through your individual browser settings.</p>
 
-    <h2>4. Google AdSense & Third-Party Advertising Partners</h2>
-    <p>We use <strong>Google AdSense</strong> and approved third-party ad networks to display advertisements that keep our 22 tools free for everyone:</p>
+    <h2>4. Third-Party Advertising Partners (Adsterra & Google AdSense)</h2>
+    <p>We use approved third-party ad networks (such as <strong>Adsterra</strong> and <strong>Google AdSense</strong>) to display advertisements that keep our 23 tools free for everyone:</p>
     <ul>
       <li>Third-party vendors, including Google, use cookies (such as the DoubleClick cookie) to serve ads based on a user's prior visits to OneClickToolsy or other websites on the Internet.</li>
       <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites across the web.</li>
@@ -78,14 +109,34 @@
   </div>
 </div>
 
+<!-- OneClickToolsy Adsterra Native Banner -->
+<div class="ad-box">
+  <div class="ad-label">Sponsored Recommendations</div>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/dd152832daefcc63e58ee50c74196585"></script>
+  <div id="container-dd152832daefcc63e58ee50c74196585"></div>
+</div>
+
 <footer>
   <a href="index.html">Home</a> |
   <a href="about.html">About</a> |
   <a href="contact.html">Contact</a> |
   <a href="privacy-policy.html">Privacy Policy</a> |
   <a href="disclaimer.html">Disclaimer</a>
-  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy (www.oneclicktoolsy.in). All rights reserved.</p>
 </footer>
 
+<script>
+  const tBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('oct_theme') === 'dark') {
+    document.body.classList.add('dark');
+    tBtn.textContent = '☀️';
+  }
+  tBtn.onclick = () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('oct_theme', isDark ? 'dark' : 'light');
+    tBtn.textContent = isDark ? '☀️' : '🌙';
+  };
+</script>
 </body>
 </html>
