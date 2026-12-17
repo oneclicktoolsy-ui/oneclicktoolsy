@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oneclicktoolsy.in/sitemap.xml
+Sitemap: https://www.oneclicktoolsy.in/sitemap.xml
