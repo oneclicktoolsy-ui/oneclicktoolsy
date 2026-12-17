@@ -5,59 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Income Tax Calculator India (New vs Old Tax Regime Comparison) - OneClickToolsy</title>
   <meta name="description" content="Compare Indian Income Tax liability under the New Tax Regime vs Old Tax Regime with standard deduction, Section 80C/80D deductions, 87A rebate, and 4% cess." />
+  <link rel="canonical" href="https://www.oneclicktoolsy.in/income-tax-calculator.html" />
   <style>
-    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; }
-    .nav { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
+    :root { --primary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --input-bg: #ffffff; --soft-bg: #f8fafc; }
+    body.dark { --bg: #070d19; --card: #0f172a; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b; --input-bg: #1e293b; --soft-bg: #111827; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.2s, color 0.2s; }
+
+    /* Sticky Glass Navbar */
+    .topbar { background: rgba(9,15,31,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.09); padding: 0.9rem 1.5rem; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 9px; font-size: 1.28rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
+    .logo-badge { background: linear-gradient(135deg, #3b82f6, #10b981); width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
     .logo span { color: #93c5fd; }
-    .back-btn { color: #fff; text-decoration: none; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 6px; }
-    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-    h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .back-btn { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 700; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); padding: 0.42rem 0.98rem; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
+    .back-btn:hover, .theme-btn:hover { background: #2563eb; border-color: #2563eb; }
+
+    /* Modern SaaS Hero Header */
+    .tool-hero { background: radial-gradient(circle at top right, #2563eb 0%, #1e3a8a 48%, #090f1f 100%); color: #fff; padding: 2.3rem 1.5rem 4.4rem; text-align: center; }
+    .tool-hero-inner { max-width: 760px; margin: 0 auto; }
+    .cat-pill { display: inline-block; background: rgba(16,185,129,0.18); border: 1px solid rgba(110,231,183,0.4); color: #a7f3d0; font-size: 0.78rem; font-weight: 700; padding: 4px 13px; border-radius: 999px; margin-bottom: 0.7rem; letter-spacing: 0.03em; }
+    .tool-hero h1 { font-size: clamp(1.55rem, 3.6vw, 2.2rem); font-weight: 800; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+    .tool-hero p { color: #cbd5e1; font-size: 0.96rem; max-width: 620px; margin: 0 auto; }
+
+    /* Overlapping Floating Tool Card */
+    .container { max-width: 850px; margin: -2.9rem auto 2.5rem; padding: 0 1rem; position: relative; z-index: 10; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; box-shadow: 0 16px 40px rgba(15,23,42,0.1); }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
-    input, select { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
-    .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .result-box { display: none; margin-top: 1.8rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.5rem; }
-    .winner-banner { text-align: center; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; margin-bottom: 1.1rem; font-size: 0.98rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+    input, select { width: 100%; padding: 0.75rem; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; background: var(--input-bg); color: var(--text); }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .btn-primary { width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 0.98rem; border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(37,99,235,0.28); }
+    .btn-primary:hover { opacity: 0.95; }
+
+    /* Result Box */
+    .result-box { display: none; margin-top: 1.8rem; background: var(--soft-bg); border: 1px solid #93c5fd; border-radius: 14px; padding: 1.5rem; }
+    .winner-banner { text-align: center; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 0.75rem 1rem; border-radius: 10px; font-weight: 700; margin-bottom: 1.1rem; font-size: 0.98rem; }
     .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .regime-card { background: #fff; padding: 1.1rem; border-radius: 10px; border: 1px solid #dbeafe; }
-    .regime-card h3 { font-size: 1rem; color: #1e3a8a; margin-bottom: 0.4rem; }
-    .regime-tax { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; }
-    .regime-meta { font-size: 0.84rem; color: #475569; line-height: 1.5; }
-    .info-section { margin-top: 2.5rem; background: #fff; padding: 1.8rem; border-radius: 14px; border: 1px solid var(--border); }
-    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: #0f172a; }
+    .regime-card { background: var(--card); padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); }
+    .regime-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 0.4rem; }
+    .regime-tax { font-size: 1.75rem; font-weight: 800; color: var(--text); margin-bottom: 0.4rem; }
+    .regime-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* Info Section & Card FAQs */
+    .info-section { margin-top: 2.2rem; background: var(--card); padding: 1.8rem; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .info-section h2 { font-size: 1.25rem; margin: 1.4rem 0 0.7rem; color: var(--text); }
     .info-section h2:first-child { margin-top: 0; }
-    .info-section p, .info-section li { color: #475569; font-size: 0.94rem; margin-bottom: 0.6rem; }
+    .info-section p, .info-section li { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.6rem; }
     .info-section ul { padding-left: 1.3rem; margin-bottom: 1rem; }
     .spec-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.9rem; }
     .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
-    .spec-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
-    .faq-item { margin-bottom: 1rem; }
-    .faq-item strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
-    footer a { color: #2563eb; text-decoration: none; margin: 0 0.4rem; }
+    .spec-table th { background: var(--soft-bg); color: var(--text); font-weight: 700; }
+    .faq-item { background: var(--soft-bg); border: 1px solid var(--border); border-left: 4px solid #2563eb; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.9rem; }
+    .faq-item strong { color: var(--text); display: block; margin-bottom: 0.25rem; font-size: 0.96rem; }
+    .faq-item p { margin-bottom: 0; font-size: 0.92rem; }
+
+    /* Framed Ad Box & Dark Footer */
+    .ad-box { margin: 28px auto; max-width: 850px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 12px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); text-align: center; }
+    .ad-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    footer { background: #090f1f; color: #cbd5e1; text-align: center; padding: 2.2rem 1rem; font-size: 0.9rem; margin-top: 3rem; }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 0.55rem; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar">
   <div class="nav">
-    <a href="index.html" class="logo">OneClick<span>Toolsy</span></a>
-    <a href="index.html" class="back-btn">← All 22 Tools</a>
+    <a href="index.html" class="logo"><span class="logo-badge">⚡</span> OneClick<span>Toolsy</span></a>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      <a href="index.html" class="back-btn">← All 23 Tools</a>
+    </div>
   </div>
-</header>
+</nav>
+
+<section class="tool-hero">
+  <div class="tool-hero-inner">
+    <span class="cat-pill">💰 Loan, EMI & Finance Utility</span>
+    <h1>🏛️ Income Tax Calculator (New vs. Old Regime)</h1>
+    <p>Compare your annual income tax liability side-by-side under India's New Tax Regime and Old Tax Regime including 4% cess.</p>
+  </div>
+</section>
 
 <div class="container">
   <div class="tool-box">
-    <h1>🏛️ Income Tax Calculator (New vs. Old Regime)</h1>
-    <p class="subtitle">Compare your annual income tax liability side-by-side under India's New Tax Regime and Old Tax Regime including 4% cess.</p>
-
     <div class="grid">
       <div>
         <label>Gross Annual Income (₹)</label>
@@ -103,13 +137,13 @@
     <h2>New Tax Regime vs. Old Tax Regime: Which One Should You Choose?</h2>
     <p>In India, taxpayers can choose between the simplified <strong>New Tax Regime</strong> (default regime with lower slab rates and zero tax up to ₹12 lakh taxable income for resident individuals under Section 87A rebate rules, plus ₹75,000 standard deduction for salaried employees) and the <strong>Old Tax Regime</strong> (higher slab rates but allows exemptions like HRA, LTA, Section 80C, 80D, and home loan interest under Section 24b).</p>
     <ul>
-      <li><strong>When New Regime Wins:</strong> If you have minimal tax-saving investments or do not claim large HRA/home loan interest deductions.</li>
+      <li><strong>When New Regime Wins:</strong> Generally when you have minimal tax-saving investments or do not claim large HRA/home loan interest deductions.</li>
       <li><strong>When Old Regime Wins:</strong> Typically when your combined deductions (HRA + Section 80C ₹1.5L + Section 80D + Section 24b home loan interest) exceed ₹3.75–₹4.25 lakhs annually.</li>
       <li><strong>Health & Education Cess:</strong> A flat <strong>4% cess</strong> is added on top of net income tax payable under both regimes.</li>
     </ul>
 
     <h2>Key Differences Between New and Old Tax Regimes</h2>
-    <p style="font-size:0.86rem; color:#64748b;">*Reflects standard resident individual rules; verify applicable Financial Year / Assessment Year provisions with a Chartered Accountant.</p>
+    <p style="font-size:0.86rem; color:var(--muted);">*Reflects standard resident individual rules; verify applicable Financial Year / Assessment Year provisions with a Chartered Accountant.</p>
     <table class="spec-table">
       <thead>
         <tr>
@@ -145,7 +179,7 @@
     <h2>Frequently Asked Questions (FAQs)</h2>
     <div class="faq-item">
       <strong>1. Can salaried employees switch between New and Old regimes every year?</strong>
-      <p>Yes. Individuals without business or professional income can freely choose the more beneficial regime every financial year while filing their ITR before the due date.</p>
+      <p>Yes. Individuals without business or professional income can generally choose the more beneficial regime every financial year while filing their ITR before the due date.</p>
     </div>
     <div class="faq-item">
       <strong>2. Is employer NPS contribution (Section 80CCD(2)) allowed in the New Tax Regime?</strong>
@@ -159,7 +193,8 @@
 </div>
 
 <!-- OneClickToolsy Adsterra Native Banner -->
-<div style="margin: 24px auto; max-width: 960px; padding: 0 16px; text-align: center;">
+<div class="ad-box">
+  <div class="ad-label">Sponsored Recommendations</div>
   <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/dd152832daefcc63e58ee50c74196585"></script>
   <div id="container-dd152832daefcc63e58ee50c74196585"></div>
 </div>
@@ -170,10 +205,23 @@
   <a href="contact.html">Contact</a> |
   <a href="privacy-policy.html">Privacy Policy</a> |
   <a href="disclaimer.html">Disclaimer</a>
-  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy. All rights reserved.</p>
+  <p style="margin-top: 0.6rem;">© 2026 OneClickToolsy (www.oneclicktoolsy.in). All rights reserved.</p>
 </footer>
 
 <script>
+  // Dark Mode Toggle
+  const tBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('oct_theme') === 'dark') {
+    document.body.classList.add('dark');
+    tBtn.textContent = '☀️';
+  }
+  tBtn.onclick = () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('oct_theme', isDark ? 'dark' : 'light');
+    tBtn.textContent = isDark ? '☀️' : '🌙';
+  };
+
   function fmt(n) {
     return '₹' + Math.round(n).toLocaleString('en-IN');
   }
