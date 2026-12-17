@@ -5,43 +5,41 @@
 ## Core Tools & URLs
 
 ### E-Commerce & Courier Parcel Tools
-- [Meesho & Valmo AWB Barcode Toolkit](https://www.oneclicktoolsy.in/meesho-parcel-toolkit.html): Recreate damaged or unreadable Code-128 barcodes for Meesho, Valmo, Shadowfax, Delhivery, XpressBees, and Ecom Express; bulk print A4/thermal labels; and scan parcel AWBs via camera or USB scanner with duplicate alerts and Excel CSV export.
+- [Meesho & Valmo AWB Barcode Toolkit](https://www.oneclicktoolsy.in/meesho-parcel-toolkit.html): Recreate damaged or unreadable Code-128 barcodes for Meesho, Valmo, Shadowfax, Delhivery, XpressBees, and Ecom Express; bulk print labels; and scan parcel AWBs with duplicate alerts and Excel CSV export.
 
 ### Sarkari Exam & Student Tools
 - [Photo & Signature Resizer](https://www.oneclicktoolsy.in/photo-resizer.html): Resize exam photos and signatures to exact KB limits (20KB, 50KB, 100KB) for SSC, UPSSSC, and teaching forms.
 - [Exam Age Calculator](https://www.oneclicktoolsy.in/age-calculator.html): Calculate exact age in years, months, and days on any government exam cutoff date.
-- [Marks & CGPA Calculator](https://www.oneclicktoolsy.in/marks-calculator.html): Convert CGPA/SGPA to percentage and calculate subject-wise marks.
-- [Grade & GPA Calculator](https://www.oneclicktoolsy.in/grade-calculator.html): Compute weighted semester grades and GPA.
-- [Date & Days Calculator](https://www.oneclicktoolsy.in/date-calculator.html): Calculate exact days between two dates or add/subtract days.
+- [Marks & CGPA Calculator](https://www.oneclicktoolsy.in/marks-calculator.html): Convert CGPA to percentage and calculate subject-wise exam marks instantly.
+- [Date & Days Calculator](https://www.oneclicktoolsy.in/date-calculator.html): Calculate exact days between two dates or add/subtract days for exam schedules and deadlines.
 
 ### Bank & Legal PDF Generators
 - [Bank Application Generator](https://www.oneclicktoolsy.in/bank-application.html): Generate ready-to-print bank letters for KYC update, mobile number change, passbook issue, and account closure.
-- [Rent Agreement Maker](https://www.oneclicktoolsy.in/rent-agreement.html): Draft standard residential and commercial shop rent agreements for stamp paper printing.
-- [Affidavit Draft Maker](https://www.oneclicktoolsy.in/affidavit-maker.html): Create legal affidavit drafts for name correction, gap year, and self-declaration.
-- [NOC Letter Generator](https://www.oneclicktoolsy.in/noc-generator.html): Generate No Objection Certificates for property, address proof, vehicle, or employment.
-- [GST Invoice Generator](https://www.oneclicktoolsy.in/gst-invoice.html): Create GST tax invoices with CGST, SGST, and IGST calculations and PDF export.
-- [Salary Slip Generator](https://www.oneclicktoolsy.in/salary-slip.html): Generate monthly employee payslips with HRA, PF, and net salary breakdown.
+- [Rent Agreement Maker](https://www.oneclicktoolsy.in/rent-agreement.html): Draft standard residential and commercial shop rent agreements ready for stamp paper printing.
+- [Affidavit Draft Maker](https://www.oneclicktoolsy.in/affidavit-maker.html): Create clean legal affidavit drafts for name correction, gap year, and self-declaration.
 
 ### Loan, EMI & Finance Calculators
-- [Loan EMI Calculator](https://www.oneclicktoolsy.in/emi-calculator.html): Calculate monthly EMI, total interest, and principal amortization for home, car, or personal loans.
-- [SIP Return Calculator](https://www.oneclicktoolsy.in/sip-calculator.html): Estimate mutual fund SIP maturity amount and wealth gain.
-- [FD & RD Calculator](https://www.oneclicktoolsy.in/fd-rd-calculator.html): Calculate Fixed Deposit and Recurring Deposit maturity returns.
-- [GST Calculator](https://www.oneclicktoolsy.in/gst-calculator.html): Add or remove 5%, 12%, 18%, or 28% GST from any amount.
-- [Income Tax Calculator](https://www.oneclicktoolsy.in/income-tax-calculator.html): Compare Old vs New Indian income tax regimes.
-- [Discount & Tip Calculator](https://www.oneclicktoolsy.in/discount-tip-calculator.html): Calculate sale discounts and split bills.
+- [Loan EMI Calculator](https://www.oneclicktoolsy.in/loan-emi-calculator.html): Calculate monthly EMI, total interest payable, and principal breakdown for home, car, or personal loans.
+- [Loan Eligibility Calculator](https://www.oneclicktoolsy.in/loan-eligibility.html): Check maximum home or personal loan amount you qualify for based on income and existing EMIs.
+- [Mortgage Calculator](https://www.oneclicktoolsy.in/mortgage-calculator.html): Calculate monthly mortgage payments including Principal, Interest, Property Tax, and Home Insurance (PITI).
+- [SIP Return Calculator](https://www.oneclicktoolsy.in/sip-calculator.html): Estimate mutual fund SIP maturity value and wealth gain over your investment horizon.
+- [FD & RD Calculator](https://www.oneclicktoolsy.in/fd-rd-calculator.html): Calculate Fixed Deposit and Recurring Deposit maturity amounts with quarterly compounding.
+- [GST & VAT Tax Calculator](https://www.oneclicktoolsy.in/vat-tax-calculator.html): Add or remove GST / VAT (5%, 12%, 18%, 28% or custom rate) from any price in one click.
+- [Income Tax Calculator](https://www.oneclicktoolsy.in/income-tax-calculator.html): Compare Old vs New Indian income tax regimes including standard deduction, Section 80C/80D, 87A rebate, and 4% cess.
+- [CTC to In-Hand Salary Calculator](https://www.oneclicktoolsy.in/salary-calculator.html): Calculate monthly take-home salary from annual CTC after PF, Professional Tax, and TDS deductions.
+- [Discount & Tip Calculator](https://www.oneclicktoolsy.in/discount-tip-calculator.html): Calculate final sale price after single or stacked discounts and split restaurant bills with tips.
 
 ### Global & Daily Utility Tools
-- [QR & Barcode Generator](https://www.oneclicktoolsy.in/qr-barcode-generator.html): Generate instant QR codes for UPI, URLs, Wi-Fi, and product barcodes.
-- [Strong Password Generator](https://www.oneclicktoolsy.in/password-generator.html): Create secure random passwords with custom length and characters.
-- [Word & Character Counter](https://www.oneclicktoolsy.in/word-counter.html): Count words, characters, sentences, and reading time in real time.
-- [BMI Health Calculator](https://www.oneclicktoolsy.in/bmi-calculator.html): Calculate Body Mass Index and healthy weight range.
-- [Currency Converter](https://www.oneclicktoolsy.in/currency-converter.html): Convert INR, USD, EUR, GBP, AED, and major currencies.
-- [EV Charging Cost Calculator](https://www.oneclicktoolsy.in/ev-calculator.html): Compare electric vehicle charging cost per km with petrol and diesel.
+- [QR Code & Password Generator](https://www.oneclicktoolsy.in/qr-password-tool.html): Generate custom downloadable QR codes for URLs/UPI and cryptographically secure random passwords.
+- [Image Compressor](https://www.oneclicktoolsy.in/image-compressor.html): Compress JPG, PNG, and WebP images without losing visual clarity directly in your browser.
+- [Word & Character Counter](https://www.oneclicktoolsy.in/word-counter.html): Count words, characters, sentences, paragraphs, and reading time in real time with text case conversion.
+- [BMI Health Calculator](https://www.oneclicktoolsy.in/bmi-calculator.html): Calculate Body Mass Index and healthy weight range in Metric or Imperial units.
+- [Currency Converter](https://www.oneclicktoolsy.in/currency-converter.html): Convert INR, USD, EUR, GBP, AED, and major global currencies with live mid-market exchange rates.
+- [EV Charging Cost Calculator](https://www.oneclicktoolsy.in/ev-calculator.html): Compare electric vehicle charging cost per km, monthly bill, and 5-year savings against petrol vehicles.
 
 ## Site Information
 - [Homepage](https://www.oneclicktoolsy.in/)
 - [About Us](https://www.oneclicktoolsy.in/about.html)
 - [Contact](https://www.oneclicktoolsy.in/contact.html)
-- [Privacy Policy](https://www.oneclicktoolsy.in/privacy.html)
-- [Terms & Conditions](https://www.oneclicktoolsy.in/terms.html)
+- [Privacy Policy](https://www.oneclicktoolsy.in/privacy-policy.html)
 - [Disclaimer](https://www.oneclicktoolsy.in/disclaimer.html)
